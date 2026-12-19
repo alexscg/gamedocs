@@ -1,0 +1,73 @@
+---
+title: "Apparent Quality"
+slug: /quality
+sidebar_label: "Apparent Quality"
+---
+
+import Jump from '@site/src/components/Jump';
+
+import Simulator from '@site/src/components/Simulator';
+
+**Items without a quality attribute skip the roll.** They keep their usual name and properties and receive no grade or modifier. For tier 1–3 items with quality, materials set base durability. Roll once per item when crafting finishes. The maker’s current skill in the final craft determines the risk of Inferior work. The recipe’s unlock score also affects the chance of Superior work. Apply the durability modifier once. The item keeps its grade through storage, trade and later skill changes.
+
+**Same potter, different recipes.** At Pottery 90, a [Bowl](./tier-3.mdx#pottery) that unlocked at 0 has a 2.5% chance of being Superior. A Glazed Crock that just unlocked at 90 has a 1.34% chance. Mining and Stoneworking still govern access to the recipe. For a bowl with 100 base uses, the village pays 4.4 MU for every grade.
+
+| Name in inventory | Apparent Quality | Durability | Uses | Village offer |
+| --- | --- | --- | --- | --- |
+| Inferior Bowl | Inferior | 75% of base | 75 | 4.4 MU |
+| Bowl | Normal | 100% of base | 100 | 4.4 MU |
+| Superior Bowl | Superior | 125% of base | 125 | 4.4 MU |
+
+**Naming.** Prefix the item name with “Inferior” or “Superior”. A normal item keeps its ordinary name. For a base life of 160 uses, the three outcomes are 120, 160 and 200 uses. Each modifier applies once to the material’s base durability.
+
+## Apparent Quality by recipe and skill {#apparent-quality-by-recipe-and-skill}
+
+**Trial formula.** **S** is the current manufacturing skill and **U** is the recipe’s unlock score. Below U, the recipe stays locked. Check all other requirements before rolling. A training cap leaves the 100-point scale unchanged. For a recipe available at 0, every 10 points below 100 halves the Superior chance. Higher unlock scores make that decline steeper. Round only for display.
+
+$$
+\begin{aligned}
+P_{\mathrm{Inferior}} &= \frac{0.80}{1+(S/15)^4}\\[4pt]
+P_{\mathrm{Superior}} &= 0.05\cdot 2^{-\frac{100-S}{10}\left(1+\frac{U}{100}\right)}\\[4pt]
+P_{\mathrm{Normal}} &= 1-P_{\mathrm{Inferior}}-P_{\mathrm{Superior}}
+\end{aligned}
+$$
+
+| Recipe | Unlock | Skill | Inferior | Normal | Superior |
+| --- | --- | --- | --- | --- | --- |
+| Bowl | 0 | 0 | 80.000% | 19.995% | 0.005% |
+| Bowl | 0 | 10 | 66.804% | 33.186% | 0.010% |
+| Bowl | 0 | 25 | 9.178% | 90.794% | 0.028% |
+| Bowl | 0 | 50 | 0.643% | 99.201% | 0.156% |
+| Milk Jug | 50 | 50 | 0.643% | 99.330% | 0.028% |
+| Bowl | 0 | 75 | 0.128% | 98.988% | 0.884% |
+| Milk Jug | 50 | 75 | 0.128% | 99.501% | 0.372% |
+| Bowl | 0 | 90 | 0.062% | 97.438% | 2.500% |
+| Glazed Crock | 90 | 90 | 0.062% | 98.599% | 1.340% |
+| Glazed Crock | 90 | 95 | 0.050% | 97.362% | 2.588% |
+| Embroidered Cloak | 100 | 100 | 0.040% | 94.960% | 5.000% |
+
+<Jump id="interactive" />
+
+<Simulator name="quality" title="Apparent Quality by recipe and skill" />
+
+**Why barter matters.** A buyer choosing between two fresh bowls made from the same clay gets 50 more uses from a Superior Bowl than an Inferior Bowl. A potter can sell the Inferior Bowl to the village for cash and offer the Superior Bowl to a neighbor. Both players can see the item’s materials, grade and remaining uses.
+
+<Jump id="from-skill-25-through-75-over-90-of-graded-items-are-normal" />
+
+**From skill 25 through 75, over 90% of graded items are Normal** and fewer than 1% are Superior. At skill 100, every eligible recipe has a **5% chance of Superior**. That averages one Superior item per 20 graded items, with a fresh roll each time. The Embroidered Cloak unlocks at Tailoring 100 and uses the same formula as a Bowl at Pottery 100. Mastery has no score. [D35](./decisions.mdx#d35) covers how to grade eligible Mastery items.
+
+## Properties affected by ingredients {#properties-affected-by-ingredients}
+
+| Product | Properties set by ingredient levels |
+| --- | --- |
+| Chest | Capacity and durability |
+| Hoe | Productivity and durability |
+| Coat | Warmth and durability |
+| Boat | Speed and durability |
+| Bread | Minutes of hunger removed at the loaf’s municipal value |
+| Machinery | Efficiency and maintenance interval |
+| Building | Durability and appearance |
+
+The ±25% modifier applies only to durability on items with quality. Consumables and intermediate components without quality keep their ingredient-based properties. A permitted ingredient change affects bread’s [nourishment](./hunger.mdx#food-relief-d44d) through its municipal value. Apparent Quality adds no food bonus or penalty. The rules for combining ingredient levels and grading eligible Mastery items remain open.
+
+[All interactive tools](./intro.mdx#tools)

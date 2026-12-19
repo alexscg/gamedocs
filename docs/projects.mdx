@@ -1,0 +1,86 @@
+---
+title: "Town Hall & project recipes"
+slug: /projects
+sidebar_label: "Town Hall & project recipes"
+---
+
+import Jump from '@site/src/components/Jump';
+
+<Jump id="town-hall-infrastructure-projects" />
+
+**Town Hall → Infrastructure Projects.** Show all six projects from day one, including locked recipes. Each entry shows its status, prerequisites, village progress and the player’s share. Select a project to see the required, received and remaining quantities for MU and each material. A locked project accepts nothing until enough other projects have opened.
+
+<Jump id="project-open-projects-needed-earliest-opening" />
+
+| Project | Open projects needed | Earliest opening |
+| --- | ---: | --- |
+| Bridge, Port, Expedition Lodge, Canals and Waterworks | 0 | First |
+| Mountain Mines | 1 | Second |
+| University | 2 | Third |
+
+## How contributions work {#how-contributions-work}
+
+**A contribution is a vote.** Select MU or a listed item, enter a quantity and confirm. Anyone can contribute repeatedly to several eligible projects at once. Only the remaining amount can be accepted. If two people offer the last nails, deduct and credit only what each actually supplies. Full rows close. There is no separate construction ballot, approval percentage, voting deadline or labor requirement. [Citizenship petitions](./citizenship.mdx#citizens-can-vote-on-petitions-as-soon-as-they-join) keep their own voting rules.
+
+<Jump id="completion-and-opening" />
+
+**Completion and opening.** The last required contribution immediately closes the recipe and changes its status to **Completed · Opens tomorrow**. At the next [midnight EST (UTC−5)](./inactivity.mdx#the-calendar-day-changes-at-midnight-est), the structure appears and its benefits, skills, recipes and dependencies become available. Each opening counts once toward other recipes, population growth and plot releases. Several projects can open together.
+
+**Fixed costs.** Every project has its own recipe. Its cost stays the same in any construction order. Opening another project preserves all quantities and percentages already credited. A village with Waterworks at 85% keeps that progress when its Bridge opens.
+
+**Two openings in one night.** If the Bridge and Port fill on the first day, both open at midnight. The resident cap rises from 50 to 85, and the village releases both sets of new plots. Mountain Mines and the University can now accept contributions. Any two open projects qualify for the University, even if nobody has contributed to the Mines.
+
+## Project bills of materials {#project-bills-of-materials}
+
+**Recipes for the first playtest.** Each project needs the stated MU payment and every material listed. At the [current municipal prices](./materials.mdx#project-sample-inputs-and-mu-each-sample-mu), each row’s goods are worth as much as its cash requirement. The six recipes together require **200,000 MU and goods worth 200,000 MU**. Adjust individual recipes after [in-game testing](./tests.mdx#t98) based on player experience.
+
+<Jump id="project-and-required-mu-materials-to-contribute-upgrade-afte" />
+
+| Project and required MU | Materials to contribute | Upgrade after opening |
+| --- | --- | --- |
+| Expedition Lodge · **20,000 MU** | 2,440 stone, 2,160 pine planks, 400 wool cloth, 160 storage jars | More wildlife orders |
+| Bridge · **25,000 MU** | 6,200 stone, 600 oak beams, 500 iron nails, 200 building stone | Engineered reinforcement |
+| Canals and Waterworks · **30,000 MU** | 9,600 stone, 360 oak beams, 180 floor tiles, 420 iron nails | Engineered sluice |
+| Port · **35,000 MU** | 5,880 stone, 2,520 pine planks, 840 oak beams, 280 linen cord | Harbor crane |
+| Mountain Mines · **40,000 MU** | 8,880 stone, 960 oak beams, 640 iron plates, 720 iron nails | Mine lift |
+| University · **50,000 MU** | 6,300 stone, 200 timber frames, 180 floor tiles, 240 plain linen, 40 worktables | Advanced machines and workshops |
+
+**Materials and upgrades.** Goods satisfy only their own recipe rows. The Bridge requires both 6,200 ordinary stone and 200 building stone. Extra ordinary stone cannot fill the building stone row. Extra MU cannot cover missing materials. Upgrades are separate from the initial build.
+
+## Rewards and dividends {#rewards-and-dividends}
+
+**Contribution shares.** For each player and project, add all accepted MU across sessions to the [municipal value of accepted goods](./materials.mdx#project-sample-inputs-and-mu-each-sample-mu). Divide that total by the full recipe value and multiply by 100 to show the player’s share. Village progress uses the same calculation across all contributors. Check exact quantities for completion, even when the display rounds to 100%.
+
+<Jump id="dividend-d28" />
+
+**Dividend (D28).** Every contributor, regardless of rank, earns **10% of their own contribution** to the completed project. Calculate each player’s Dividend separately using only what the project accepted from that player across all sessions.
+
+**Personal Dividend in MU = 0.10 × (the player’s accepted MU + the municipal value of that player’s accepted goods).**
+
+Pay each contributor once when the last requirement is filled, even if they are offline. Use the exact contribution value. The project cost and the rounded share shown at Town Hall play no part in the payout. The payment leaves the player’s vote share and recipe progress intact. The [midnight opening](#completion-and-opening) grants access without issuing a second payment.
+
+| Bridge requirement | Required | Received | Remaining |
+| --- | ---: | ---: | ---: |
+| MU | 25,000 | 18,000 | 7,000 |
+| Stone | 6,200 | 6,200 | 0 |
+| Oak beams | 600 | 400 | 200 |
+| Iron nails | 500 | 300 | 200 |
+| Building stone | 200 | 100 | 100 |
+
+<Jump id="town-hall-shows-71-52-complete" />
+
+**Town Hall shows 71.52% complete.** The village has received 18,000 MU plus goods worth 17,760 MU toward a 50,000 MU Bridge. One player contributed 100 iron nails worth 11.8 MU each and 320 MU in cash. Their personal contribution totals 1,500 MU, or **3% of the whole project**.
+
+**Dividends at completion.** If that player contributes nothing more, they receive **150 MU** (10% × 1,500 MU). A second player who contributed 200 MU to the same Bridge receives **20 MU** (10% × 200 MU).
+
+## Titles and plaques {#titles-and-plaques}
+
+**Contributor titles (D28B).** At completion, rank contributors separately for each infrastructure project by the exact [value of their accepted MU and goods](#rewards-and-dividends). Each of the top 10 earns **Distinguished Citizen**. Everyone tied for tenth place counts as a top 10 finisher, even if more than ten players qualify (D28D). A character who finishes in the top 10 on three distinct projects earns **Founder Citizen**. Count each project once, however many deliveries the player made. Show the higher title beside the player’s name on [citizenship applications](./citizenship.mdx#what-voters-see).
+
+**Commemorative plaques (D28C).** When a project opens, its plaque lists every contributor’s name and final share, including contributors outside the top 10. Keep those entries permanently. If a character reaches the [31-day inactivity reset](./inactivity.mdx#full-days-of-inactivity-player-status-and-consequences-villa), add their dates of birth and death to every plaque that bears their name. Use the server’s calendar for both dates. Birth is the day the character was created. Death is the day the character reached 31 full days without a login. The original project standings stay fixed.
+
+**Civic reputation.** Contributions across projects build a player’s standing in the village. Reputation may matter for future political roles. Current citizenship requirements, voting rights and ballot weights stay the same.
+
+<Jump id="recipe-check" />
+
+**Recipe check.** The prerequisites allow **384 orders** when projects open one at a time. Every required input can be produced locally in each order. The Port needs no ship, the University needs no machine or feast, and Mountain Mines needs no cave mineral. Opening several projects together still requires every prerequisite to be met before contributions begin.

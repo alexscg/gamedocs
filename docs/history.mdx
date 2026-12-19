@@ -1,0 +1,111 @@
+---
+title: "Decision history"
+slug: /history
+sidebar_label: "Decision history"
+---
+
+import Jump from '@site/src/components/Jump';
+
+## Village activity and abandonment {#village-activity-and-abandonment}
+- [x] <Jump id="h01" /> **H01** Count one login day per date. Restart personal inactivity at every login and village inactivity after any local player activity.
+- [x] <Jump id="h02" /> **H02** Apply the 7-, 21- and 31-day timeline to starter villages. Reset returning players only when their own inactivity reaches 31 full days.
+- [x] <Jump id="h03" /> **H03** Apply Abandoned at 7 days, Oblivion at 21 and cleanup at 31 to developed villages too.
+- [x] <Jump id="h04" /> **H04** End citizenship and ownership of all local property when a village resets or is removed, even for residents active elsewhere.
+- [x] <Jump id="d09" /> **D09** Count one login day per [EST calendar date](./inactivity.mdx#the-calendar-day-changes-at-midnight-est), starting at midnight (UTC−5). Every login restarts personal inactivity.
+- [x] <Jump id="d10" /> **D10** Discard all work left in the village without refunds at [day 31 cleanup](./inactivity.mdx#at-31-full-days). Players active elsewhere keep their skills and personal inventory.
+- [x] <Jump id="d11" /> **D11** At [day 31](./inactivity.mdx#full-days-of-inactivity-player-status-and-consequences-villa), reseed only if at least 75% of villages are closed to automatic placement and more than 20% of all players have no citizenship. Otherwise remove the village.
+
+## Membership and voting {#membership-and-voting}
+- [x] <Jump id="h05" /> **H05** Keep the resident place through sick and coma. At 31 full days, release it and all plots, clear current rosters and applications, preserve the dated commemorative plaques and restart the player as a newcomer.
+- [x] <Jump id="h06" /> **H06** Require at least 66% of votes cast for citizenship petitions, with one exception. A visitor’s individual petition requires 33% after seven qualifying days. Exclude abstentions.
+- [x] <Jump id="d15" /> **D15** Reserve a resident place for every [caravan member](./starting-villages.mdx#caravan-petitions) during the seven-day petition vote. Land stays available for purchase.
+- [x] <Jump id="d15b" /> **D15B** Process [competing petitions](./citizenship.mdx#first-come-first-served-d15b) in submission order, earliest first. Keep the [capacity checks](./citizenship.mdx#if-nobody-votes-approve-a-citizenship-petition-when-there-is) and test submission order in [T07](./tests.mdx#t07).
+- [x] <Jump id="d18" /> **D18** Villages do not advertise. Show each [applicant’s name](./citizenship.mdx#citizenship-petitions-and-votes), title if held, top three skills, last village and time as a citizen there. Show **Freeman** without a duration for applicants who have never held citizenship.
+- [x] <Jump id="d19" /> **D19** Count one [qualifying visitor day](./citizenship.mdx#qualifying-days) per EST date when the visitor uses any tier 1 skill in that village. Keep all earned days across gaps on both routes.
+- [x] <Jump id="d20" /> **D20** Allow one [pending citizenship petition](./citizenship.mdx#citizenship-petitions-and-votes) per player across all villages, including individual, visitor and caravan applications.
+- [x] <Jump id="d20b" /> **D20B** After [rejection](./citizenship.mdx#citizenship-petitions-and-votes), each applicant must wait seven days before reapplying to the same village. They can apply elsewhere immediately.
+- [x] <Jump id="d21" /> **D21** Let citizens [vote on petitions from the day they join](./citizenship.mdx#citizens-can-vote-on-petitions-as-soon-as-they-join). Keep the seven-day activity check.
+- [x] <Jump id="d22" /> **D22** Allow [one citizenship at a time](./moving.mdx). Clear all debts before accepting. Sell all remaining plots to the original village at 80% of standard buyback or surrender them for 0 MU. Clear and relist every returned plot.
+- [x] <Jump id="d22b" /> **D22B** Give every applicant [one week to accept citizenship](./moving.mdx) from the direct offer or petition approval. The entire caravan shares one deadline.
+- [x] <Jump id="h07" /> **H07** Set the starter village cap at 50 residents and the six increases that raise it to 240.
+- [x] <Jump id="d12" /> **D12** End [automatic placement](./starting-villages.mdx#automatic-placement-ends-when-the-first-major-project-opens) when the first project opens at midnight EST. Before then, place a whole party together only if the village and session have room. [D13](#d13) covers founding.
+- [x] <Jump id="d13" /> **D13** Keep [caravans of 2–10](./starting-villages.mdx) together. [Found a village](./growth.mdx) at 90% average occupancy with an 80% floor, or under Exception A or B. No minimum founding group is required.
+- [x] <Jump id="d14" /> **D14** Use the [usual placement rules](./starting-villages.mdx#arrival) for late arrivals and players who disconnect before placement. Neither gets a special reconnect window or priority in a friend’s village.
+- [x] <Jump id="h08" /> **H08** Expand the village with each major project and offer smaller central plots and larger outlying plots.
+- [x] <Jump id="h09" /> **H09** Limit ownership to three plots, with skill, seniority, project and mortgage checks at purchase.
+
+## Land ownership and availability {#land-ownership-and-availability}
+- [x] <Jump id="h10" /> **H10** Start players without land and sell fixed plots of all three sizes at one price, first come, first served.
+- [x] <Jump id="d16" /> **D16** [List new plots for sale](./land-survey.mdx#new-plots-go-on-sale-at-opening) when the project opens at midnight EST, without a server restart.
+- [x] <Jump id="d23" /> **D23** Require an unlocked tier 2 skill for the [first plot](./plots.mdx#buying-a-plot). Set the common price at 120,000 MU with 50% down and a [fixed 4% fee over 26 weeks](./mortgages.mdx). Collect 2,400 MU weekly.
+- [x] <Jump id="d23b" /> **D23B** Set [weekly tax and payment deadlines](./mortgages.mdx#plot-status-weekly-payment-if-the-payment-remains-overdue) at 240 MU per paid-off plot, 21 days for mortgage arrears and 56 days for tax arrears. Reduce overdue time in proportion to payments. Set [municipal buyback](./mortgages.mdx#selling-back-to-the-municipality) at 90% of land plus 50% of permanent materials.
+- [x] <Jump id="d24" /> **D24** Set [sale rules](./mortgages.mdx) for municipal buybacks and future player sales. The village pays for land and structures and clears the plot. A player receives the intact property on payment confirmation and needs the right skills to run its equipment.
+- [x] <Jump id="d24b" /> **D24B** [Voluntary surrender](./mortgages.mdx#returning-a-property) pays 0 MU. Confiscation pays the municipal value of land and structures less the outstanding mortgage or overdue property tax. Both return an empty plot to the village.
+- [x] <Jump id="d24c" /> **D24C** If the mortgage exceeds the [confiscation value](./mortgages.mdx#confiscation-for-arrears), pay 0 MU and clear the remaining mortgage debt. For a fully paid plot, deduct overdue property tax.
+- [x] <Jump id="d30" /> **D30** Use the [trial construction and upgrade quantities](./plots.mdx#structures-on-private-property-d30) for structures on private plots. A basic foundation uses 40 ordinary stone per standard section. Owners can build without a mason.
+- [x] <Jump id="d51" /> **D51** Defer letting invited friends work on a player’s behalf across all professions to [P09](./plans.mdx#land-ownership-and-availability).
+
+## Village projects and trade {#village-projects-and-trade}
+- [x] <Jump id="h11" /> **H11** Allow contributions to the four starting projects before the Bridge opens.
+- [x] <Jump id="h12" /> **H12** Count each player’s accepted share of a project as their vote. The citizenship voting thresholds apply only to petitions.
+- [x] <Jump id="d25" /> **D25** Let players choose projects through [contributions at Town Hall](./projects.mdx#how-contributions-work). Construction has no separate ballot, deadline or approval threshold.
+- [x] <Jump id="d26" /> **D26** Use the same [Town Hall process](./projects.mdx#town-hall-infrastructure-projects) for all six projects. Several may receive contributions and open together.
+- [x] <Jump id="h13" /> **H13** Accept contributions to [Mountain Mines after any one opening and the University after any two](./projects.mdx#project-open-projects-needed-earliest-opening).
+- [x] <Jump id="h14" /> **H14** Retire construction cost increases based on project order. [D27](#d27) fixes the recipe for each project.
+- [x] <Jump id="d27" /> **D27** Keep each [project recipe](./projects.mdx#project-and-required-mu-materials-to-contribute-upgrade-afte) fixed regardless of order. Other projects retain their progress when a building opens.
+- [x] <Jump id="d28" /> **D28** At project completion, pay each contributor a [one-time Dividend](./projects.mdx#rewards-and-dividends) equal to **10% of their own contribution** in MU and goods. Recognize contributors permanently, award titles and build civic reputation.
+- [x] <Jump id="d28b" /> **D28B** Award [Distinguished Citizen](./projects.mdx#titles-and-plaques) for a top 10 finish on one infrastructure project and **Founder Citizen** for top 10 finishes on three distinct projects. Every contributor receives the [10% personal Dividend](./projects.mdx#dividend-d28).
+- [x] <Jump id="d28c" /> **D28C** After a [31-day personal reset](./inactivity.mdx#full-days-of-inactivity-player-status-and-consequences-villa), preserve the character’s name and share on every commemorative plaque. Add the server dates of character creation and reset as birth and death.
+- [x] <Jump id="d28d" /> **D28D** Give every contributor tied for tenth place in the [project rankings](./projects.mdx#titles-and-plaques) full credit toward both titles. Compare exact contribution values.
+- [x] <Jump id="d08" /> **D08** Use [individual trial costs and quantities](./projects.mdx#project-and-required-mu-materials-to-contribute-upgrade-afte). Filling every row completes construction. No separate labor credits are required.
+- [x] <Jump id="d33" /> **D33** Apply [mortgage repayments](./infrastructure.mdx#mortgage-payments-contribute-0-mu-to-infrastructure-d33) exclusively to the owner’s debt. Infrastructure receives 0 MU from them.
+- [x] <Jump id="d33b" /> **D33B** Fund construction with direct [MU and item contributions](./projects.mdx#how-contributions-work). Cap each requirement, close the recipe when full and [open at the next midnight EST](./projects.mdx#completion-and-opening).
+- [x] <Jump id="d29" /> **D29** Keep [repeat orders](./infrastructure.mdx#project-what-opens-for-everyone-what-keeps-people-working) for food, tools, furniture and building materials at the Bridge, and provisions, repair parts and vessels at the Port. Measure demand in [T18](./tests.mdx#t18).
+
+## Starter kit and the village economy {#starter-kit-and-the-village-economy}
+- [x] <Jump id="h15" /> **H15** Give every resident the [same starting equipment](./starter-kit.mdx#tier-1-skill-included-in-every-kit-where-to-work-without-lan) and make municipal sales the main income source.
+- [x] <Jump id="d31" /> **D31** Give every player the same [universal starter kit](./starter-kit.mdx#tier-1-skill-included-in-every-kit-where-to-work-without-lan) with ready-to-eat food and supplies for all six tier 1 skills, regardless of starting scores.
+- [x] <Jump id="h16" /> **H16** Apply 1.00×, 1.10× and 1.20× to work added at tiers 1–3. Keep one municipal offer per eligible recipe and material combination across all Apparent Quality grades.
+- [x] <Jump id="d03" /> **D03** Keep [municipal field fees](./crops.mdx#municipal-field-fees-d03) and free access to other shared facilities. Use [private equipment costs](./prices.mdx#municipal-purchases-and-equipment-costs) based on 120 full uses.
+- [x] <Jump id="d04" /> **D04** Follow [Mining](./resources.mdx) for Logging, Fishing and Hunting. Follow [Farming](./crops.mdx) for [Animal husbandry](./livestock.mdx) and [stocked ponds](./livestock.mdx#stocked-ponds). Count each [milk, wool or meat output](./livestock.mdx#milk-wool-and-meat) once. Use the [five-sheep example](./livestock.mdx#five-sheep-at-30) and [carp yields](./work-time.mdx#pond-yields-to-test) to test the [calculator](./earnings.mdx). Feed costs, pen sizes, care intervals and yields are trial values.
+- [x] <Jump id="d05" /> **D05** Check each [recipe](./production.mdx#recipe-requirements) at its own unlock point. Several recipes can make the same item. Players may trade for the exact ingredients while meeting the recipe’s own requirements. Follow the [listed quantities and permitted substitutions or mixtures](./ingredient-rules.mdx#ingredient-choices).
+- [x] <Jump id="d06" /> **D06** Buy [eligible tier 1–3 goods](./prices.mdx#municipal-store-inventory) on demand, including rare minerals and farm-raised young. Buy wild captures through wildlife orders from day one.
+- [x] <Jump id="d07" /> **D07** Retire the Mastery pricing floor and tier multiplier. [Mastery recipes](./mastery.mdx) have individual costs and no standing municipal offer. Players set their trade terms.
+- [x] <Jump id="t26" /> **T26** Verified equal net earnings for the ten [material swaps](./materials.mdx#pricing-a-permitted-variation) in the original tests at 10, 15 and 20 points per tier. Eight still have municipal offers. The two vessel swaps now compare part costs only.
+- [x] <Jump id="h17" /> **H17** Keep the initial earnings dip when opening a new skill at 0. Compare earnings within a tier at similar recipe scores and investment.
+- [x] <Jump id="h18" /> **H18** Use recurring installments to pay off land. [D33](./infrastructure.mdx#mortgage-payments-contribute-0-mu-to-infrastructure-d33) supersedes the original construction contribution.
+- [x] <Jump id="h19" /> **H19** Require scheduled installments and let players pay extra principal to finish sooner.
+- [x] <Jump id="d32" /> **D32** Keep [installments due offline](./starter-kit.mdx#first-purchase) and allow an optional prepaid reserve. Keep early principal payments separate.
+- [x] <Jump id="d02" /> **D02** Use shared resource locations, overlapping types, size and richness for gathering. Roll once for success using current skill, then choose the resource. Success reaches 100% at 95.
+- [x] <Jump id="d47" /> **D47** After a successful gather, use 25%, 10%, 4% and 1.6% for positions 2–5 before skill and richness adjustments. The primary resource gets the remainder. Eligible items at the same level split their share equally.
+- [x] <Jump id="t72" /> **T72** Verified the [resource odds for D47](./resource-odds.mdx#compare-resource-odds-by-richness) against the [earnings calculator](./earnings.mdx) in 2,895 eligible cases. Shares total 100% per success, common items remain available at 100 and eligible Lodge pairs split evenly.
+- [x] <Jump id="d01" /> **D01** Allow [one planted crop](./crops.mdx) to advance offline until it needs care or ripens. Supplied automation may provide care. Harvest, sale and replanting require player action.
+
+## Barter and tool durability {#barter-and-tool-durability}
+- [x] <Jump id="h20" /> **H20** Apply the same weightless inventory rules to all goods and remove hauling and freight jobs.
+- [x] <Jump id="h21" /> **H21** Connect local barter and the Bridge market to recurring demand for tools made by other trades.
+- [x] <Jump id="h22" /> **H22** Use ingredient levels for base properties and the direct manufacturing skill for Apparent Quality. Inferior reduces durability by 25%, normal leaves the name and durability unchanged, and Superior adds 25%.
+
+## Skills and progression {#skills-and-progression}
+- [x] <Jump id="h23" /> **H23** Open the starting skill pool to every player and unlock additional skills village-wide through infrastructure.
+- [x] <Jump id="h24" /> **H24** Map the 27 local skills, three project skills and four Mastery disciplines to the [six village projects](./project-skills.mdx#village-project-trainable-skills-opened-other-benefits-and-c).
+- [x] <Jump id="h25" /> **H25** Smelt tungsten ore into a tungsten ingot at Mining 100 and Smelting 90.
+- [x] <Jump id="d40" /> **D40** Open the [special forest](./special-resources.mdx#the-expedition-lodge-opens-the-special-forest) with the Expedition Lodge. Any tier 2 unlock qualifies. Concentrate better sources of existing resources there and reserve the additional harvests for the forest alone.
+- [x] <Jump id="d40b" /> **D40B** Add [32 special forest resources](./special-resources.mdx#what-players-find), eight each for animals, fish, plants and minerals. Unlock one per category every 10 points from 10 to 80 on a matching tier 2 route. The Lodge alone supplies project access. Sell for 11–18 MU each.
+- [x] <Jump id="d41" /> **D41** Use one of each of the nine surface ores for [Legendary Alloy](./materials.mdx#legendary-alloy-253-mu-per-batch) at Mining 100 and Smelting 100. The standard offer is 253 MU per batch.
+- [ ] <Jump id="h26" /> **H26** ~~Choose an ore mix for the Smelting 90 recipe.~~ **Cancelled**
+- [x] <Jump id="h27" /> **H27** Keep training caps separate from point loss. Disable affected recipes immediately and free a trained slot only after full abandonment.
+- [x] <Jump id="h28" /> **H28** Check all [384 valid sequential opening orders](./projects.mdx#recipe-check) for dependencies on unfinished projects. All six trial recipes use locally available inputs.
+- [x] <Jump id="h30" /> **H30** Earn Mastery through achievements without points or slots. Classify recipes as Prosperity or Discovery. Either level can come first.
+- [x] <Jump id="d42" /> **D42** Approve all 35 [catalog additions](./items.mdx#reading-the-tables) and their [trial prices](./tier-1.mdx), including [mineral fertilizer](./tier-2.mdx#stoneworking) and the other eleven 20-point additions.
+- [x] <Jump id="d42c" /> **D42C** Set [three machine grades](./machinery.mdx) at 50,000, 100,000 and 200,000 MU. Check 80, 90 and 100 separately for the builder’s qualifying Tier 3 skill and the operator’s profession. Only the loom operator needs Tailoring.
+- [x] <Jump id="d42b" /> **D42B** Finalize [75 machinery recipes for 25 professions](./catalog.mdx#profession-grade-1-grade-2-grade-3) under Mastery I. Approve each parts list, operating skill, benefit and upgrade path. Credit the named predecessor at 100% and split the balance equally between parts and MU. Keep the builder and operator checks separate.
+- [x] <Jump id="d43" /> **D43** Award [practice](./skills.mdx#practice-and-progression-d43b) only for personal actions while online. Split Farming checks equally between manual planting and manual harvest. Automation and offline work earn nothing.
+- [x] <Jump id="d43b" /> **D43B** Target [35 hours of work from 30 to 80](./skills.mdx#practice-and-progression-d43b) on the same curve in tiers 1–3. Higher-level materials raise the chance of a gain and shorten expected training time. [Retraining](./retraining.mdx#give-up-points) uses the current score alone. [Farming](./crops.mdx#farming-practice) keeps the 50/50 split. [P02](./plans.mdx#p02) covers Mastery.
+
+## Hunger and food {#hunger-and-food}
+- [x] <Jump id="h29" /> **H29** Make hunger reduce harvesting and production progressively while keeping players alive and able to work.
+- [x] <Jump id="d44" /> **D44** Pause [hunger](./hunger.mdx) at logout and resume at login, even if a crop grows or receives automated care.
+- [x] <Jump id="d44b" /> **D44B** Keep the [hunger clock](./hunger.mdx) running throughout online play, including idle time and automated work. Pause it only while offline.
+- [x] <Jump id="d44c" /> **D44C** Use the [seven hunger stages](./hunger.mdx) for playtesting. Players become Peckish at 5 online hours, first lose productivity and practice at 8, and reach Starving at 14 hours. Check the thresholds in [T66](./tests.mdx#t66).
+- [x] <Jump id="d44d" /> **D44D** Use [15 MU per hour of nourishment](./hunger.mdx#food-relief-d44d) at four minutes per MU. Raw fish give 25% of the matching basic dried portion. Hunger stops at zero. Players cannot save excess fullness. Check portions in [T67](./tests.mdx#t67).

@@ -1,0 +1,27 @@
+---
+title: "Retraining & skill caps"
+slug: /retraining
+sidebar_label: "Retraining & skill caps"
+---
+
+import Jump from '@site/src/components/Jump';
+
+**Set a training cap.** Each skill has a slider from 0 to 100. Training stops at the selected score. Lowering the cap preserves earned points. Raising it allows training to resume under the usual rules. A player who wants a particular recipe can stop at its threshold.
+
+<Jump id="give-up-points" />
+
+**Give up points.** A separate action lets the player choose how many earned points to keep. Preview the affected items and routes before confirming. Keeping any points uses a slot. Giving up the entire skill resets it to zero and frees that slot. A newly opened branch costs no slot until trained. Basic level 1 outputs remain usable at zero. Retraining follows the same curve from the score kept. Someone who drops Mining from 90 to 20 trains at the same rate as any miner at 20 doing the same work. Past scores grant no bonus or penalty.
+
+**Check recipes against current scores.** Immediately disable each recipe whose requirements no longer hold, including recipes farther along the chain and in Mastery. Keep scores and occupied slots in dependent skills. Keep earned achievements and learned blueprints through retraining. Other qualifying routes continue to work. Restore access when the player meets the requirements again. Existing goods and purchased plots stay with the player.
+
+**Example.** A player with Logging, Sawmilling and Boatbuilding at 100 lowers the Sawmilling training cap to 80. They can still make a reinforced hull until they actually give up points. To [try this in Practice](./skill-planner.mdx), select Boatbuilding, leave Logging and Boatbuilding at 100 and lower the Sawmilling score.
+
+| Sawmilling points kept | Effect on Boatbuilding | Sawmilling slot |
+| ---: | --- | --- |
+| 100 | All eight entries remain available, including the punt. | In use |
+| 90 | The reinforced hull is unavailable. The fishing boat remains available. | In use |
+| 80 | The fishing boat also becomes unavailable. The standard boat hull remains available. | In use |
+| 79 | The entire Boatbuilding route closes. Its score stays at 100. | In use |
+| 0 | The route stays closed. The player can train another skill in the freed slot. | Free |
+
+Carpentry also loses its Sawmilling recipes below 80. A player with Fletchery at 80 can still use that route for qualifying items such as a tool handle or trimmed shelf.

@@ -1,0 +1,70 @@
+---
+title: "Citizenship & voting"
+slug: /citizenship
+sidebar_label: "Citizenship & voting"
+---
+
+import Jump from '@site/src/components/Jump';
+
+<Jump id="the-first-opening-changes-admissions" />
+
+**The first opening changes admissions.** At midnight EST, the first project to open ends automatic placement and starts admission votes. If only the Port opens that night, the village grows to 65 places. The working rule lets applicants petition in person for a local vote before the Bridge opens. The Bridge adds global applications and trade whenever it opens. Neither a new resident place nor an approved petition guarantees a plot.
+
+## Visiting another village {#visiting-another-village}
+
+**Proposed travel time.** A player can walk to another village or travel by boat between villages with ports. Test a journey of about **two in-game hours** under ideal conditions. A player can arrive on foot even if the destination has no Bridge. Visitors choose whether to settle.
+
+<Jump id="destination-standard-individual-or-caravan-visitor-who-plays" />
+
+| Destination | Standard individual or caravan | Visitor who plays in the village |
+| --- | --- | --- |
+| No projects open | Automatic placement for new arrivals if the whole group fits. | After 3 qualifying days, offer citizenship without a vote if there is room. |
+| At least one project open, Bridge closed | Apply in person. Approval requires 66% of votes cast. | After 7 qualifying days, offer an individual petition requiring 33% of votes cast. |
+| Bridge open, whether first or later | Local and global applications are open. Approval requires 66% of votes cast. | After 7 qualifying days, the same 33% threshold applies. |
+
+<Jump id="qualifying-days" />
+
+**Qualifying days.** A visitor earns one day in the destination village the first time they use any tier 1 skill there on an [EST calendar date](./inactivity.mdx#the-calendar-day-changes-at-midnight-est). Mining, Logging, Fishing, Hunting, Farming and Animal husbandry all count. A completed attempt counts even if it yields nothing. Further actions and logins that day add no extra credit. Travel or a login alone earns no visitor credit.
+
+**Missed days never erase progress.** Both the three-day offer and the seven-day petition use the visitor’s accumulated days in that village. For example, fishing on Monday, planting on Wednesday and mining on Saturday earn three days. Each visitor earns their own credit and can decline an offer and keep visiting. Visitors cannot vote on citizenship petitions or buy land. They can contribute to eligible projects at Town Hall.
+
+**If the first project opens during a visit**, keep the qualifying days already earned. A visitor with two days needs five more before filing an individual petition at the 33% threshold. Citizens who already joined keep their status. Opening the Bridge later never restarts a stay or a pending vote.
+
+## Citizenship petitions and votes {#citizenship-petitions-and-votes}
+
+**Villages do not advertise.** They post no recruitment notices or lists of professions they need. The Bridge lets players submit petitions from other villages.
+
+<Jump id="what-voters-see" />
+
+**What voters see.** Each individual or visitor petition shows the applicant’s in-game name and their three highest-scoring skills. Display the applicant’s title beside their name when they have one. A caravan petition shows these details for each member, with one vote on the entire group.
+
+## Applicant information {#applicant-information}
+
+**Previous citizenship.** Show the applicant’s current village and how many days they have been a citizen there. If they have already left, show their most recent village and the duration of that citizenship. Exclude [seniority carried over](./moving.mdx#carry-half-of-the-current-credited-days-into-the-new-village) from earlier villages. For an applicant who has never held citizenship, show **Freeman** and omit the duration field.
+
+| Applicant | Top three skills | Citizenship |
+| --- | --- | --- |
+| Mara | Mining, Smelting, Blacksmithing | Stoneford · 42 days |
+| Rowan | Logging, Fishing, Farming | Freeman |
+
+**One pending petition per player.** An individual application, a qualifying visitor petition or membership in a caravan petition uses the same allowance across all villages. Every member must be free to apply before the group can submit. After rejection, each applicant must wait seven days to reapply to that village, even by another route. They may apply elsewhere immediately.
+
+<Jump id="first-come-first-served-d15b" />
+
+**First come, first served (D15B).** When eligible petitions compete for the same available resident places, the village gives priority to the earliest submission. Use one order for individual, visitor and caravan petitions. A caravan has one submission time for the whole group. If timestamps match, use the order in which the server received the petitions. Each petition still follows its own voting deadline, approval threshold and [capacity checks](#if-nobody-votes-approve-a-citizenship-petition-when-there-is).
+
+## Capacity and ballots {#capacity-and-ballots}
+
+**Reserve places for the entire caravan.** Open the vote only if there is an unreserved resident place for every member. Hold those places until the vote closes or the group withdraws. After approval, recheck capacity and each member’s debts before the whole caravan accepts together. Rejection or withdrawal releases the places. Individual petitions reserve no places.
+
+<Jump id="citizens-can-vote-on-petitions-as-soon-as-they-join" />
+
+**Citizens can vote on petitions as soon as they join.** Every citizen active within the last seven days may cast one vote on each open petition, including a vote already underway. There is no minimum length of citizenship. Visitors cannot vote. Each petition runs for seven days from submission, after any qualifying stay. The village returns a decision at the deadline regardless of turnout.
+
+**Standard individual and caravan petitions require at least 66% approval.** A visitor who completes seven qualifying days of active play in the destination village needs **at least 33% approval** on their own petition. Residents are free to abstain. Divide yes votes by the total of yes and no votes. Exclude abstentions and missed ballots. Compare the exact result with the applicable threshold before rounding.
+
+<Jump id="if-nobody-votes-approve-a-citizenship-petition-when-there-is" />
+
+**If nobody votes, approve a citizenship petition when there is room.** Check capacity when offering citizenship or opening a petition and again at the decision. Exclude places held for other caravans. Count a caravan’s own reserved places toward its admission. If there are too few places, return “Village full” by the deadline. Only citizenship petitions receive automatic approval with zero votes.
+
+**Example.** Of 30 eligible residents, 4 vote yes, 6 vote no and 20 abstain. Support is 4 out of 10, or 40%. With room available, a qualifying visitor’s petition passes. A standard individual or caravan petition fails with the same votes. If all 30 abstain, any citizenship petition passes by default provided there is room.

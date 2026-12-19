@@ -1,0 +1,67 @@
+---
+title: "Animal husbandry & ponds"
+slug: /livestock
+sidebar_label: "Animal husbandry & ponds"
+---
+
+import Jump from '@site/src/components/Jump';
+
+**Keep the adults and collect one output per occupied place.** Start with a flock and feed at a communal pen. For the trial, keepers can buy breeding stock for unlocked species at the village store or trade with other players. A keeper with Animal husbandry 20 can use live wild quail to start a domestic flock. The [Catching rules](./items.mdx#shared-sources) also let keepers raise goats and pheasants from eligible Lodge captures.
+
+## A keeper’s cycle {#a-keepers-cycle}
+
+1. **Stock and feed the pen.** Choose one species and assign each adult to raise a young animal or supply an unlocked milk or wool recipe. Check the recipe and the number of adults it needs before committing. Reserve the full ration up front. The adults stay in the pen until collection.
+
+2. **Return for care.** Each wait starts when the previous action finishes. If water is due after 60 seconds and the keeper returns late, the next wait starts when the keeper finishes watering. A second feeding uses the rest of the original ration.
+
+3. **Collect by hand.** Each breeding place yields one young animal in the trial. Sell it, keep it for a future cycle or use it in an eligible recipe. A place assigned to milk or wool supplies one care input instead. The adult remains available next cycle. Test how proficiency above the species’ unlock score affects yield, as for crops.
+
+**Offline care and practice follow [Farming](./crops.mdx).** The current cycle advances to the next uncovered action or waits ready for collection. Prepared care can run while the keeper is away. Nothing spoils, sells, collects or restarts automatically. Manual start and collection each carry half the normal Animal husbandry practice credit. Hunger and training caps apply. Waiting, intermediate care, automation and offline time earn no skill points.
+
+## Pen sizes, care and earnings to test {#pen-sizes-care-and-earnings-to-test}
+
+Each row models one pen at the species’ unlock score. The pen sizes are trial quantities. Allow seven seconds for each visit to the whole pen, including the first feeding, each care action and collection. The ration includes water and costs **10% of one animal’s sale price per occupied place**. Fewer animals reduce feed and output proportionally. The schedule stays the same.
+
+| Species · score | Places | Waits and care in seconds | Total time | Feed (MU) | Gap vs. Mining |
+| --- | ---: | --- | ---: | ---: | ---: |
+| Chickens · 0 | 5 | 100 | 114 s | 0.50 | −0.9% |
+| Domestic quail · 20 | 5 | 125 | 139 s | 1.00 | +0.7% |
+| Sheep · 30 | 5 | 60 → water → 90 | 171 s | 1.50 | −2.6% |
+| Pigs · 40 | 15 | 75 → water → 105 | 201 s | 6.00 | +0.1% |
+| Goats · 50 | 15 | 90 → water → 120 | 231 s | 7.50 | −1.1% |
+| Cows · 60 | 15 | 100 → water → 130 | 251 s | 9.00 | −0.1% |
+| Ostrich · 70 | 25 | 60 → water → 90 → feed → 120 | 298 s | 17.50 | +0.2% |
+| Pheasants · 80 | 25 | 75 → water → 100 → feed → 120 | 323 s | 20.00 | +0.3% |
+| Himalayan sheep · 90 | 25 | 90 → water → 110 → feed → 120 | 348 s | 22.50 | +0.6% |
+| Highland Yak · 100 | 25 | 90 → water → 120 → feed → 145 | 383 s | 25.00 | +0.2% |
+
+**How to read the gap.** Compare a full pen with [Mining](./resources.mdx) at the same score on a Normal deposit. Use Rocky through 30, Metallic from 40 to 60 and Radiant from 70. Count misses and the full mix of ores. As in the field trial, allow other paid work for half the free wait, here at that Mining rate. The model assumes prompt visits and excludes setup, tool wear and extra travel. The larger pens at 40 and 70 reflect access to higher resource levels. Test how often players actually find them.
+
+<Jump id="five-sheep-at-30" />
+
+**Five sheep at 30.** Feed the flock, wait 60 seconds, water, wait 90 seconds and collect. Three visits take 21 seconds. Five young sheep sell for 15 MU, leaving **13.50 MU** after feed. Over 171 seconds that is **284.21 MU/hour** from sheep alone. Working 75 seconds at Mining’s 531 MU/hour adds 11.0625 MU, bringing the combined rate to **517.11 MU/hour**. The 2.6% gap depends on that other work. With [private pen equipment](./prices.mdx#municipal-purchases-and-equipment-costs), deduct 0.10 MU per cycle for wear. The same session then earns **515 MU/hour**, about 3% below Mining. These figures describe the full cycle. For the [±5% balance test](./prices.mdx#balance-within-each-tier), count the keeper’s 21 seconds of work and the miner’s 75 seconds separately.
+
+## Milk, wool and meat {#milk-wool-and-meat}
+
+**One place can supply only one recipe at a time.** For example, five sheep can raise two lambs, supply two wool inputs for one wool cloth and supply one milk input for one sheep milk. The keeper must qualify for both crafts. A care input records the use of an adult for one cycle. It has no separate sale price. [Skill and recipe requirements](./items.mdx#proposed-item-requirements-for-levels-2-and-3) still apply, including Animal husbandry 80 to open these routes.
+
+| Craft | Care inputs for one finished unit |
+| --- | --- |
+| Dairying · cows | 1 for cow milk, 2 for cream or 3 for butter |
+| Dairying · other herds | 1 goat for goat milk, 1 sheep for sheep milk or 1 Highland Yak for rich milk |
+| Textile production · sheep | 1 for wool yarn, 2 for wool cloth or felt, 3 for heavy wool |
+| Textile production · Himalayan sheep | 3 for fine wool cloth or 4 for patterned wool |
+
+**Value care once.** In the [Dairying table](./tier-2.mdx#dairying), one cow cycle replaces a 6 MU animal sale. Cow milk sells for 7.10 MU, so processing adds 1.10 MU. For a keeper doing both jobs, count the 7.10 MU sale and deduct 0.60 MU of feed once. The missed 6 MU sale has already been counted in the processing comparison. Include both the pen time and the seven seconds of dairy work.
+
+**Butchery consumes the animal.** Each recipe gives one batch of meat. When it names a hide or pelt, split 1 MU from the batch for one byproduct. Rabbit cuts and a pelt divide 2.10 MU into 1.10 and 1.00. Beef and a hide divide 13.70 MU into 12.70 and 1.00. Prime beef keeps the entire 15.90 MU because the recipe lists no hide. Only listed ingredients can enter the next recipe.
+
+## Stocked ponds {#stocked-ponds}
+
+<Jump id="r07-preparing-stock-and-raising-fish" />
+
+**R07 · Preparing stock and raising fish.** Local Fishing uses the gathering rules. Pond keeping opens through Aquaculture at Fishing 80 with Canals and Waterworks. To prepare stock, use one fish of the matching species. To raise fish, supply one prepared batch, bought or made personally. A raw fish cannot replace that batch. Check [the two skill requirements](./items.mdx#pond-trial) separately. The [stock recipes](./tier-2.mdx#aquaculture) take 14 seconds each. The [pond trial](./work-time.mdx#pond-yields-to-test) starts with prepared stock. It uses Farming’s care and offline rules, with half the tending credit at manual stocking and half at collection.
+
+Stock and feed the pond in seven seconds, wait 21 seconds, then collect by hand in seven seconds. One prepared batch and one wheat grow fish of the same species. Eat individual fish raw, sell them at the wild price, process them or prepare more stock when qualified. Pay for feed and pond wear once. For the trial, carry the fractional part of each harvest forward for that pond and species so players receive whole fish.
+
+**Carp example.** Ten harvests yield 95 carp in total. At 5 MU each, average sales are 47.50 MU per cycle. Subtract 17 MU for stock, 2 MU for wheat and 1 MU for wear to leave **27.50 MU per 35 seconds**. Preparing stock yourself adds the input fish, preparation time and wear in place of the 17 MU purchase.

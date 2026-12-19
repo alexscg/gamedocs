@@ -1,0 +1,27 @@
+---
+title: "Land survey & plot releases"
+slug: /land-survey
+sidebar_label: "Land survey & plot releases"
+---
+
+import Jump from '@site/src/components/Jump';
+
+import Simulator from '@site/src/components/Simulator';
+
+Each project adds new plots when it opens. The milestone determines how many open. The project can influence which sizes open and where. A Bridge might add shopfronts along the market road, while Canals and Waterworks might open more farmland.
+
+<Jump id="new-plots-go-on-sale-at-opening" />
+
+**New plots go on sale at opening.** At the midnight when a project opens, the village marks the new boundaries, posts signs and lists the plots for purchase in the running server. Existing lots stay in place. No server restart is needed. One approach for testing is to identify sites during world generation and leave them as ordinary terrain until release.
+
+<Jump id="survey-for-playtesting" />
+
+**Survey for playtesting.** Move the slider from the starter village to six projects. Dots show parcels released at the selected stage. The survey tests one plot per resident place, including owned plots. It starts with 15 small, 20 medium and 15 large plots and ends with 72 small, 96 medium and 72 large plots. Use [world-generation tests](./tests.mdx#t14) to decide the final counts, dimensions and mix.
+
+<Jump id="interactive" />
+
+<Simulator name="land-survey" title="Rimebridge land survey" />
+
+**A plot count is separate from a population cap.** At the second milestone the illustration adds 20 plots, for 85 total. If five existing owners buy second properties, only 15 of those new plots remain for other buyers. Test both a busy village with shortages and a developed village with few residents.
+
+[All interactive tools](./intro.mdx#tools)

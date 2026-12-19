@@ -1,0 +1,48 @@
+---
+title: "Gathering resources"
+slug: /resources
+sidebar_label: "Gathering resources"
+---
+
+import Jump from '@site/src/components/Jump';
+
+**At 30 points, a player gathers something on 7 out of 10 attempts on average.** Use 30 as the starting benchmark for a chosen trade. A player trying an untrained skill at 0 succeeds half the time. At 95, every eligible attempt yields a resource. The same curve applies to **Mining, Logging, Fishing and Hunting**.
+
+## Where to find resources {#where-to-find-resources}
+
+Everyone sees the same resources in the same places. A beginner and a veteran can work the same rock. The veteran has better odds of extracting something and of finding higher-level ore. Both can return to Rocky deposits for stone, tin and iron.
+
+Resources occur across the landscape and in concentrated areas. Farther from the village center, richer targets become more common. Climbing a mountain improves the chances of finding rich surface deposits. Swimming toward the deeper center of a lake improves the chances of finding rich fishing spots. The Mountain Mines project separately opens the caves for Deep Mining.
+
+**Type determines the possible outputs.** The percentages below are starting shares of targets across the landscape. Local concentrations vary with terrain. The ranges include both endpoints, so two types can supply the same resource.
+
+<Jump id="skill-levels-14-35-levels-48-45-levels-710-20" />
+
+| Skill | Levels 1–4 · 35% | Levels 4–8 · 45% | Levels 7–10 · 20% |
+| --- | --- | --- | --- |
+| Mining | Rocky | Metallic | Radiant |
+| Logging | Common | Scarce | Exotic |
+| Fishing | Ordinary | Elusive | Exotic |
+| Hunting | Ordinary | Elusive | Exotic |
+
+<Jump id="resource-levels-follow-the-catalog" />
+
+**Resource levels follow the catalog.** These levels describe materials within a skill. Starting resources are level 1. Divide the other unlock scores by 10 to get levels 2 through 10. At 20 points, players can gather tin ore from Rocky deposits, poplar logs from Common trees, bluegill from Ordinary fishing spots and wild quail from Ordinary hunting grounds. Rocky deposits span stone through copper. Metallic deposits range from copper through platinum. Radiant deposits range from gold through tungsten.
+
+**Size controls capacity.** Use a rock for Mining, a stand of trees for Logging, a fishing spot for Fishing and a patch of hunting ground for Hunting. The first eligible attempt sets a shared random capacity of **5–8** attempts for Small, **9–13** for Medium and **14–21** for Large. Changing players never resets it. Each hunt is a new encounter within that patch.
+
+<Jump id="richness-changes-the-mix-after-a-success" />
+
+**Richness changes the mix after a success.** Poor, Normal and Enriched targets use **0.7×, 1.0× and 1.3×** respectively. At Mining 40, copper accounts for 2.8% of successful finds on Poor Rocky deposits, 4% on Normal and 5.2% on Enriched. Geography determines which targets appear. Once a player selects one, distance and elevation give no extra multiplier.
+
+**Finding cedar in the [special forest](./special-resources.mdx#the-expedition-lodge-opens-the-special-forest).** Enriched stands of Exotic trees grow closer together in the forest. At Logging 80, cedar accounts for 32.5% of successful finds on an Enriched Exotic stand anywhere in the world (25% × 1.3). A logger benefits by spending less time searching between stands. The same [resource odds](./resource-odds.mdx) apply on either side of the forest boundary.
+
+## How a gathering attempt works {#how-a-gathering-attempt-works}
+
+1. **Check eligibility.** Find the outputs that both the target and the player’s skill allow. Apply project requirements too. If none qualify, show the requirement and block the attempt before it costs anything.
+
+2. <Jump id="roll-once-for-success" /> **Roll once for success.** Use the player’s current score in the gathering skill. A completed attempt uses one chance from the target and one use of the equipped tool, even on a miss. A miss gives no item or payment but still counts as practice.
+
+3. **Choose one eligible resource.** After a success, use the target’s type, richness and the player’s skill to draw one resource from the distribution below. If only one resource qualifies, award it every time. There is no second failure roll.
+
+**At Mining 40**, a Metallic rock gives copper on 85% of attempts and nothing on 15%. At Mining 70, gold is the only possible success on a Radiant rock. At Mining 95 a Radiant rock always yields something, but tungsten still requires Mining 100.

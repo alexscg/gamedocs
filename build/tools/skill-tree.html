@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rimebridge skill tree</title><link rel="stylesheet" href="./tools.css"><script defer src="./frame.js"></script></head>
+<body><main>
+<div id="rb-village-crafts" role="group" aria-label="Rimebridge skill tree and slot planner">
+  <style>
+    #rb-village-crafts{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:var(--font-size-base);color:var(--foreground);--rbt-lane:5.6%;--rbt-twin:12%}
+    #rb-village-crafts .rbt-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:calc(var(--font-size-base)*.7)}
+    #rb-village-crafts .rbt-summary{display:grid;gap:calc(var(--font-size-base)*.5)}
+    #rb-village-crafts .rbt-stage{position:relative;display:grid;align-items:center;grid-template-columns:repeat(4,minmax(0,1fr));min-width:0;gap:calc(var(--font-size-base)*.8) var(--rbt-lane)}
+    #rb-village-crafts .rbt-stage.rbt-trio,#rb-village-crafts .rbt-axis.rbt-trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+    #rb-village-crafts .rbt-stage.rbt-slim{grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--font-size-base)*.8) var(--rbt-twin)}
+    #rb-village-crafts .rbt-band{grid-column:1/-1;font-weight:500}
+    #rb-village-crafts .rbt-levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--rbt-twin);text-align:center;align-items:end}
+    #rb-village-crafts .rbt-port,#rb-village-crafts .rbt-axis>span,#rb-village-crafts .rbt-picker{min-width:0;overflow-wrap:anywhere}
+    #rb-village-crafts .rbt-port{display:grid;grid-template-columns:minmax(0,1fr)}
+    #rb-village-crafts .rbt-band:not(:first-child){margin-block-start:calc(.5 * var(--font-size-base))}
+    #rb-village-crafts .rbt-stage.rbt-fork{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--font-size-base) var(--rbt-twin)}
+    #rb-village-crafts .rbt-picker[hidden]{display:none}
+    #rb-village-crafts .rbt-stage.rbt-unlocks{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:calc(var(--font-size-base)*.7) 10%}
+    #rb-village-crafts .rbt-wires{position:absolute;inset:0;display:block;pointer-events:none;inline-size:100%;block-size:100%;width:100%;height:100%;overflow:hidden;color:var(--muted-foreground)}
+    #rb-village-crafts .rbt-node{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:calc(var(--font-size-base)*.25);min-width:0;overflow-wrap:anywhere}
+    #rb-village-crafts .rbt-caption{text-align:center}
+    #rb-village-crafts .rbt-project{font-weight:500}
+    #rb-village-crafts .rbt-axis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--rbt-lane);text-align:center;font-weight:500}
+    #rb-village-crafts .rbt-axis.rbt-duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rbt-twin)}
+    #rb-village-crafts .rbt-axis.rbt-pair{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:10%;text-align:left}
+    #rb-village-crafts .rbt-axis[hidden]{display:none}
+    #rb-village-crafts .rbt-flag{display:inline-block;width:.64em;height:.64em;margin-inline-end:.4em;border-radius:50%;background:var(--viz-series-2);vertical-align:.04em}
+    #rb-village-crafts .rbt-mark{font-weight:500}
+    #rb-village-crafts .rbt-keyline{display:flex;flex-wrap:wrap;gap:calc(var(--font-size-base)*.5) var(--font-size-base);align-items:center}
+    #rb-village-crafts .rbt-aux{text-align:center;overflow-wrap:anywhere}
+    #rb-village-crafts [hidden]{display:none !important}
+  </style>
+  <div class="rbt-head">
+    <div class="viz-controls" aria-label="Tree view" role="group">
+      <button type="button" class="btn" id="rbt-all" aria-pressed="true">Full tree · 30 + 4</button>
+      <button type="button" class="btn" id="rbt-home" aria-pressed="false">Base · 27</button>
+      <button type="button" class="btn" id="rbt-fork" aria-pressed="false">Branches</button>
+      <button type="button" class="btn" id="rbt-more" aria-pressed="false">Projects · 6</button>
+    </div>
+    <div class="viz-controls" aria-label="Maximum skill slots" role="group">
+      <span>Limit</span>
+      <button type="button" data-limit="9" class="btn" aria-pressed="false">9</button>
+      <button type="button" data-limit="10" class="btn" aria-pressed="false">10</button>
+      <button type="button" data-limit="12" class="btn" aria-pressed="true">12</button>
+      <button type="button" data-limit="15" class="btn" aria-pressed="false">15</button>
+      <button type="button" data-limit="18" class="btn" aria-pressed="false">18</button>
+    </div>
+  </div>
+  <div class="rbt-summary">
+    <div class="rbt-head tabular-nums" id="rbt-state" aria-live="polite" aria-atomic="true">
+      <span id="rbt-used"></span><span id="rbt-finished"></span>
+    </div>
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="7" aria-label="Occupied slots"><div class="progress-bar" style="width:58.33%"></div></div>
+    <div class="text-small text-muted" id="rbt-detail" aria-live="polite">Windmill · Seven builder skills with traded parts. The University opens Machinery.</div>
+  </div>
+  <div class="rbt-picker" id="rbt-picker" hidden>
+    <label class="form-label">Explore a branch
+      <select class="form-select" id="rbt-source"></select>
+    </label>
+  </div>
+  <div class="rbt-keyline text-small">
+    <span id="rbt-mark-label"><span class="rbt-flag" aria-hidden="true"></span>Requires a village project</span>
+    <span class="text-muted" id="rbt-guidance">Arrows show training routes and skills used in recipes.</span>
+  </div>
+  <div class="rbt-axis" id="rbt-axis"></div>
+  <div class="rbt-stage" id="rbt-map" role="group" aria-label="Village production paths"></div>
+  <div class="text-small text-muted" id="rbt-key"></div>
+  <div id="rbt-minerals" hidden>
+    <table class="table table-sm" aria-label="Minerals in the mountain caves">
+      <thead><tr><th>Mineral</th><th class="text-end">Deep Mining</th><th class="text-end">Mining</th></tr></thead>
+      <tbody>
+        <tr><td>Beryllium</td><td class="text-end">0</td><td class="text-end">80</td></tr>
+        <tr><td>Magnesium</td><td class="text-end">20</td><td class="text-end">80</td></tr>
+        <tr><td>Radium</td><td class="text-end">30</td><td class="text-end">80</td></tr>
+        <tr><td>Vanadium</td><td class="text-end">40</td><td class="text-end">80</td></tr>
+        <tr><td>Chromium</td><td class="text-end">50</td><td class="text-end">80</td></tr>
+        <tr><td>Cobalt</td><td class="text-end">60</td><td class="text-end">80</td></tr>
+        <tr><td>Molybdenum</td><td class="text-end">70</td><td class="text-end">80</td></tr>
+        <tr><td>Palladium</td><td class="text-end">80</td><td class="text-end">80</td></tr>
+        <tr><td>Osmium</td><td class="text-end">90</td><td class="text-end">90</td></tr>
+        <tr><td>Iridium</td><td class="text-end">100</td><td class="text-end">100</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<script>
+(() => {
+  const root=document.getElementById('rb-village-crafts');
+  const get=s=>root.querySelector(s);
+  const area=get('#rbt-map'), axis=get('#rbt-axis'), note=get('#rbt-detail');
+  const all=get('#rbt-all'), home=get('#rbt-home'), more=get('#rbt-more');
+  const fork=get('#rbt-fork'), source=get('#rbt-source');
+  const limits=Array.from(root.querySelectorAll('[data-limit]'));
+  const defs=[
+    ["Mining",1,1,2,"Stone & ore","Tin ore unlocks at Mining 20. Mining 80 opens Stoneworking and Smelting, plus Deep Mining when Mountain Mines is complete."],
+    ["Stoneworking",2,1,1,"Stone tools & materials","Branches into Masonry and Pottery."],
+    ["Masonry",3,2,1,"Foundations & arches","Use shaped stone for buildings, infrastructure, and Engineering foundations."],
+    ["Smelting",2,2,1,"Ingots & alloys","Smelting 80 opens Blacksmithing and the ingot route to Alloying. Legendary Alloy requires Mining 100, Smelting 100 and one of each of the nine surface ores."],
+    ["Blacksmithing",3,4,1,"Tools & weapons","Produces tools and weapons, and supplies metal fittings for Machinery."],
+    ["Logging",1,3,2,"Logs","Poplar logs unlock at Logging 20. Logging 80 opens Sawmilling and Fletchery. Both can supply Carpentry."],
+    ["Sawmilling",2,4,1,"Planks, boards & beams","Spruce boards supply chests and canoes. Sawmilling 80 opens local Boatbuilding without a project."],
+    ["Carpentry",3,5,1,"Furniture & frames","Turn boards or carved parts into different goods. Timber frames supply Machinery, Engineering and Shipbuilding."],
+    ["Farming",1,5,2,"Crops","Grow apples from the start and wheat at Farming 20. Apples can supply a cider press. Waterworks improve yields and add watercress and lotus root."],
+    ["Milling",2,5,1,"Flour","Turns grain into flour."],
+    ["Baking",3,6,1,"Bread","Bake bread to sell on its own or supply a feast."],
+    ["Animal husbandry",1,7,2,"Livestock","Raise domestic quail at Animal husbandry 20. Keepers can buy live birds from hunters without training Catching."],
+    ["Dairying",2,7,1,"Milk","Drink fresh milk, sell it, or turn it into cheese."],
+    ["Cheesemaking",3,8,1,"Cheese · Longer fullness","Cheese keeps players full longer than milk and can go into a feast."],
+    ["Textile production",2,6,1,"Wool cloth & linen","Weave wool from sheep or turn flax into linen. Both use one Textile production slot."],
+    ["Tailoring",3,7,1,"Clothing & sails","Make clothing or sails. Either Carpentry route works for a sailing vessel with a purchased timber frame."],
+    ["Butchery",2,8,1,"Meat & hides","Process local livestock and game for meat and hides. The Lodge adds wild goat cuts and wild pheasant portions."],
+    ["Leatherworking",3,9,1,"Leather goods","Any hide works. Only belts and work gloves accept pelts. Builders can buy leather fittings."],
+    ["Fishing",1,10,1,"Fresh fish","Catch bluegill at Fishing 20. Eat fish raw for 25% of basic dried nourishment, preserve them or raise them in ponds. Fishing 80 opens Aquaculture with Canals and Waterworks."],
+    ["Cooking",3,10,1,"Meat & fish dishes","Choose a dish and follow one recipe. The four hearty stews share Cooking 50 and Butchery 80."],
+    ["Food preservation",2,10,1,"Preserved food","Dry any one fish at Food preservation 0 after Fishing 80. Lodge items include dried wild goat and smoked pheasant."],
+    ["Alloying",3,3,1,"Steel & alloy parts","Each route opens at 80 in its source skill. One Alloying slot supplies Engineering, Machinery and Shipbuilding."],
+    ["Deep Mining",2,2,1,"Mountain Mines","Mining 80 and Mountain Mines open ten minerals. The cave route into Alloying opens at Deep Mining 80."],
+    ["Boatbuilding",3,6,1,"Local boats & hulls","Sawmilling 80 opens the route to eight local boats and hulls, including a poplar punt at Boatbuilding 20. No Port needed. Shipbuilding and ocean travel require a Port."],
+    ["Pottery",3,1,1,"Ceramics","Supplies bowls for cooks and storage jars for preserved food."],
+    ["Fletchery",2,3,1,"Wooden goods & sets","Each set requires a specific wood. Fletchery 80 opens Carpentry. A shipbuilder with Carpentry 70 can fit a purchased timber frame."],
+    ["Machinery",4,4,1,"Windmills · University","The University opens Machinery. A grade 2 windmill takes seven builder skills with traded parts. Choose learned blueprints in the preview."],
+    ["Hunting",1,9,1,"Game & fowl","Wild quail unlock at Hunting 20. The Lodge adds wild goat and wild pheasant encounters to the existing trades."],
+    ["Catching",2,9,1,"Live animals","Hunting 80 opens Catching. Live wild quail unlock at Catching 20. The Lodge adds two more species."],
+    ["Shipbuilding",4,6,2,"Ships & submarines · Port","The Port opens Shipbuilding. The trawler supports Prosperity and the submarine opens Discovery. A sailing vessel uses the Tailoring route and Carpentry 70 via Sawmilling or Fletchery. A submarine needs the Boatbuilding route, Deep-sea fishing and Alloying."],
+    ["Engineering",4,2,1,"Machines · University","Combine a stone foundation, timber frame and structural steel. Engineering opens with the University."],
+    ["Culinary",4,8,2,"Feasts · University","The University opens Culinary. Feast levels await group rules. Bread, cheese and ordinary cooked meals are local. A seafood feast can use an imported catch."],
+    ["Aquaculture",2,12,1,"Canals and Waterworks","Raise purchased stock at Fishing 80 with Waterworks and the species’ Aquaculture score. Aquaponics opens at 50. Aquaculture 80 and the Port open Deep-sea fishing."],
+    ["Deep-sea fishing",3,12,1,"Ocean catch · Port","Aquaculture 80 and the Port open ocean fishing. Eat the catch raw at quarter nourishment or trade it for feasts and provisions. Submarine builders must know Deep-sea fishing themselves."]
+  ];
+  const paths=[[0,1,2],[0,1,24],[0,3,4],[0,3,21],[5,25],[5,25],[5,6,7],[8,9,10],[11,12,13],[11,14,15],[11,16,17],[11,16,19],[18,20,19],[27,28]];
+  const windmill=[0,3,4,5,6,7,21,26];
+  const engineering=[0,1,2,3,21,5,6,7,30];
+  const products=paths.map(path=>[path]);
+  products[6].push([5,25,7]);
+  products[9].push([8,14,15]);
+  products[10].push([27,16,17]);
+  products[11].push([27,16,19],[27,20,19]);
+  
+  const boatPath=[5,6,23];
+  products.push([boatPath]);
+  const feasts=[...products[11],...products[12]].map(dish=>[...new Set([...products[7][0],...products[8][0],...dish,31])]);
+
+  const oceanPath=[18,32,33];
+  const seafoodFeast=[...products[7][0],...products[8][0],...oceanPath,31];
+  const provisions=[...oceanPath,29];
+  const suppliers=new Map([
+    [31,[[19,'Meat or fish dish'],[10,'Bread'],[13,'Cheese'],[33,'Seafood feast · Ocean catch']]],
+    [30,[[2,'Stone foundation'],[7,'Timber frame'],[21,'Structural steel']]],
+    [26,[[21,'Structural steel'],[4,'Metal fittings'],[7,'Timber frame']]],
+    [29,[[21,'Metalwork · Submarine 90'],[7,'Sailing vessel · 70'],[23,'Submarine · Required route 100'],[15,'Sailing vessel · Required route 80'],[17,'Fittings · Tradable'],[33,'Submarine · Personal skill 80']]],
+    [19,[[20,'Preserved game, fowl & fish'],[16,'Fresh meat']]],
+    [28,[[27,'Game & fowl']]]
+  ]);
+
+  const shipsVia=via=>products[9].flatMap(cloth=>products[10].map(leather=>[...new Set([...boatPath,7,...cloth,...leather,0,via,21,29])]));
+  const ordinaryShips=shipsVia(3),caveShips=shipsVia(22),ships=[...ordinaryShips,...caveShips];
+  const submarineCore=[3,22].map(via=>[...boatPath,0,via,21,...oceanPath,29]);
+  const submarines=submarineCore.flatMap(path=>products[10].map(leather=>[...path,...leather]));
+  const sailCore=products[9].flatMap(cloth=>products[6].map(wood=>[...wood,...cloth,29]));
+  const tiers=['Gather & Grow','Process & Craft','Make & Finish','Mastery'];
+  const masteryEdges=[30,26,29,31].flatMap(id=>suppliers.get(id).map(([from])=>[from,id]));
+  const fullRows=[[1,3],[1],[2],[3],[4],[4,2],[5],[5],[6,2],[6],[8],[8,2],[8],[10],[7],[7],[9],[9],[12],[11],[11],[3],[2],[6],[1],[4],[4],[10,2],[10],[7,2],[2],[10,2],[12],[12]];
+  const tradeEdges=[[0,3],[0,1],[5,6],[5,25],[8,9],[11,12],[8,14],[11,14],[11,16],[27,16],[18,20],[27,20],[27,28],[18,32],[0,22],[3,4],[3,21],[22,21],[1,2],[1,24],[6,7],[25,7],[9,10],[12,13],[14,15],[16,17],[16,19],[20,19],[6,23],[32,33]];
+  const treeEdges=[...tradeEdges,...masteryEdges];
+  const masteryIDs=new Set(masteryEdges.flat());
+  for(let level=3;level>=2;level--)for(const [a,b] of tradeEdges)if(defs[b][1]===level&&masteryIDs.has(b))masteryIDs.add(a);
+  const masteryRows=new Map([...masteryIDs].map(i=>[i,fullRows[i]]));
+  const tierNames=n=>tiers[n-1]+' · '+defs.filter((d,i)=>d[1]===n&&(mode!=='base'||!projectOf(i))).length;
+  const masterOption=document.createElement('option');
+  masterOption.value='mastery';
+  masterOption.textContent='Mastery · All four supply chains';
+  source.append(masterOption);
+  for(const [j,tier] of tiers.entries()){
+    const group=document.createElement('optgroup');
+    group.label=tier;
+    defs.map((_,id)=>id).filter(id=>defs[id][1]===j+1).sort((a,b)=>fullRows[a][0]-fullRows[b][0]).forEach(id=>{
+      const option=document.createElement('option');
+      option.value=String(id);
+      option.textContent=defs[id][0];
+      group.append(option);
+    });
+    source.append(group);
+  }
+  source.value='mastery';
+  const gates=[["Bridge",1,[],"Global trade and barter","Remote citizenship petitions"],["Port",1,["Deep-sea fishing","Shipbuilding"],"Travel between ports","Boatbuilding works locally"],["Expedition Lodge",1,[],"8 wildlife items + 32 forest finds","Any tier 2 unlock opens the forest. Harvest at 10–80 on the matching route."],["Canals and Waterworks",1,["Aquaculture"],"Farming benefits","Watercress, lotus root and higher yields"],["Mountain Mines",2,["Deep Mining"],"Mountain caves","Second route into Alloying"],["University",3,["Engineering","Machinery","Culinary"]]];
+  const chosen=new Set(windmill.map(i=>defs[i][0]));
+  let cap=12,mode='full',small=false,frame=0;
+  let watch=null,focusSkill=null;
+  const mapped=new Map();
+  const nodes=new Map(),edges=[],inputs=[];
+  const svgNS='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(svgNS,'svg');
+  svg.setAttribute('class','rbt-wires');
+  svg.setAttribute('aria-hidden','true');
+  svg.setAttribute('preserveAspectRatio','none');
+  svg.setAttribute('width','100%');
+  svg.setAttribute('height','100%');
+  const make=(name,css,value)=>{
+    const e=document.createElement(name);
+    if(css)e.className=css;
+    if(value!==undefined)e.textContent=value;
+    return e;
+  };
+  function put(id,col,row,span=1,wide=1) {
+    const n=make('div','rbt-node');
+    n.style.gridColumn=col+' / span '+wide;
+    n.style.gridRow=row+' / span '+span;
+    area.append(n);
+    nodes.set(id,n);
+    return n;
+  }
+  function addSkill(node,name,info) {
+    const holder=make('div','rbt-port');
+    const control=make('button','btn viz-tile',name);
+    control.type='button';
+    const index=defs.findIndex(d=>d[0]===name);
+    const trace=()=>{
+      if(focusSkill!==index){focusSkill=index;queueDraw()}
+    };
+    const clearTrace=()=>{
+      if(focusSkill===index){focusSkill=null;queueDraw()}
+    };
+    control.addEventListener('pointerenter',trace);
+    control.addEventListener('pointerleave',clearTrace);
+    control.addEventListener('focus',trace);
+    control.addEventListener('blur',clearTrace);
+    control.addEventListener('click',()=>{
+      if(chosen.has(name))chosen.delete(name);else chosen.add(name);
+      const related=edges.filter(([a,b])=>skillId(a)===index||skillId(b)===index);
+      const from=related.filter(([a,b])=>skillId(b)===index).map(([a])=>skillId(a)).filter(id=>typeof id==='number');
+      const to=related.filter(([a,b])=>skillId(a)===index).map(([,b])=>skillId(b)).filter(id=>typeof id==='number');
+      const incoming=from.length?'From '+from.map(nameOf).join(', '):'';
+      const outgoing=to.length?'To '+to.map(nameOf).join(', '):'';
+      note.textContent=[name,defs[index][1]===4?'Mastery · 0 slots':'',info,incoming,outgoing].filter(Boolean).join(' · ');
+      update();
+    });
+    holder.append(control);
+    const project=projectOf(defs.findIndex(d=>d[0]===name));
+    if(project)control.setAttribute('aria-label',name+(defs[index][1]===4?' · Mastery · zero slots':'')+' · Requires '+project);
+    node.append(holder);
+    node.port=holder;
+    inputs.push({control,name});
+  }
+  const projectOf=id=>{
+    const match=gates.find(g=>g[2].includes(defs[id][0]));
+    return match?match[0]:'';
+  };
+  const nameOf=k=>typeof k==='number'?defs[k][0]:k;
+  const flag=()=>{
+    const dot=make('span','rbt-flag');
+    dot.setAttribute('aria-hidden','true');
+    return dot;
+  };
+  function tagged(node,id,caption){
+    const meta=make('span','text-small text-muted rbt-caption');
+    if(projectOf(id))meta.append(flag());
+    meta.append(make('span','',caption));
+    node.append(meta);
+  }
+  function drawSkill(id,col,row,span=1,caption,customKey){
+    const def=defs[id],n=put(customKey===undefined?id:customKey,col,row,span);
+    mapped.set(customKey===undefined?id:customKey,id);
+    addSkill(n,def[0],def[5]);
+    if(caption!==null)tagged(n,id,caption||def[4]);
+    else if(projectOf(id))tagged(n,id,projectOf(id));
+    return n;
+  }
+  function sourceLabel(key,col,row,title,sub){
+    const n=put(key,col,row);
+    n.append(make('span','rbt-mark rbt-aux',title));
+    if(sub)n.append(make('span','text-small text-muted rbt-aux',sub));
+    return n;
+  }
+  function section(row,title){
+    const head=make('div','rbt-band',title);
+    head.style.gridRow=String(row);
+    area.append(head);
+  }
+  const precursor=id=>treeEdges.filter(pair=>pair[1]===id).map(pair=>pair[0]);
+  const material=(a,b)=>{
+    const supply=suppliers.get(b);
+    const choice=supply&&supply.find(([i])=>i===a);
+    if(choice)return choice[1];
+    if(a===8&&b===14)return 'Flax for linen';
+    if(a===11&&b===14)return 'Wool for cloth';
+    if(a===27&&b===20)return 'Game and fowl';
+    if(a===18&&b===20)return 'Fresh fish';
+    if(a===18&&b===32)return 'Fishing 80';
+    if(a===32&&b===33)return 'Aquaculture 80';
+    if(a===6&&b===7)return 'Boards for furniture';
+    if(a===6&&b===23)return 'Boards for boats';
+    if(a===25&&b===7)return 'Carved parts';
+    if(a===3&&b===21)return 'Ingots';
+    if(a===22&&b===21)return 'Cave minerals';
+    return '';
+  };
+  const handoff=(id,detail)=>projectOf(id)&&detail?detail+' · '+projectOf(id):detail||defs[id][4];
+  function fullMap(base) {
+    const ids=defs.map((d,i)=>i).filter(i=>!base||!projectOf(i));
+    const pos=id=>fullRows[id];
+    const sorted=ids.slice().sort((a,b)=>defs[a][1]-defs[b][1]||pos(a)[0]-pos(b)[0]);
+    if(small) {
+      let row=1;
+      for(let level=1;level<(base?3:4);level++){
+        const pairs=treeEdges.filter(([a,b])=>defs[a][1]===level&&ids.includes(a)&&ids.includes(b));
+        const present=new Set(pairs.flat());
+        const head=make('div','rbt-band rbt-levels');
+        head.style.gridRow=String(row++);
+        head.append(make('span','',tiers[level-1]),make('span','',tiers[level]));
+        area.append(head);
+        const key=id=>'lane-'+level+'-'+id;
+        const shown=sorted.filter(i=>present.has(i));
+        const occupied=[...new Set(shown.map(i=>pos(i)[0]))].sort((a,b)=>a-b);
+        for(const i of shown){
+          const [start,span=1]=pos(i),col=defs[i][1]===level?1:2;
+          const height=occupied.filter(y=>y>=start&&y<start+span).length;
+          drawSkill(i,col,row+occupied.indexOf(start),height,col===1&&level>1?null:undefined,key(i));
+        }
+        for(const [a,b] of pairs)edges.push([key(a),key(b)]);
+        row+=occupied.length;
+      }
+    }else{
+      sorted.forEach(id=>drawSkill(id,defs[id][1],...pos(id)));
+      for(const edge of treeEdges)if(nodes.has(edge[0])&&nodes.has(edge[1]))edges.push(edge);
+    }
+    get('#rbt-key').textContent=base?'27 skills before construction. Boatbuilding is local. The University opens Engineering, Machinery and Culinary. The Port opens Shipbuilding.':'30 skills · 4 Masteries with no slots. I · Prosperity and II · Discovery classify recipes. Either can come first.';
+  }
+  function drawMastery(){
+    if(small){
+      [2,21,4,7,23,15,17,33,19,10,13].forEach((id,i)=>drawSkill(id,1,i+1));
+      drawSkill(30,2,1,2);drawSkill(26,2,3,2);drawSkill(29,2,5,3);drawSkill(31,2,8,4);
+      edges.push(...masteryEdges);
+    }else{
+      for(const [id,[row,span]] of masteryRows)drawSkill(id,defs[id][1],row,span);
+      for(const [a,b] of treeEdges)if(nodes.has(a)&&nodes.has(b))edges.push([a,b]);
+    }
+    get('#rbt-key').textContent='Trained slots · Windmill 7 with traded parts or 12 from scratch · Advanced machine 8 · Sailing vessel 12–13 · Submarine 12, or 9 with traded fittings · Feast 8–9 · Seafood feast 9 · Voyage provisions 3';
+  }
+  function drawBranch(id){
+    const before=precursor(id).map(a=>[a,material(a,id)]);
+    const after=treeEdges.filter(pair=>pair[0]===id).map(pair=>[pair[1],material(id,pair[1])]);
+
+    
+
+    const isMaster=defs[id][1]===4;
+    function paired(list,incoming,start,alias){
+      const col=incoming?2:1;
+      const key=alias||id;
+      drawSkill(id,col,start,list.length,undefined,key);
+      list.forEach(([i,detail],j)=>{
+        if(typeof i==='string')sourceLabel(i,1,start+j,i,'80 points');
+        else drawSkill(i,3-col,start+j,1,handoff(i,detail));
+        edges.push(incoming?[i,key]:[key,i]);
+      });
+    }
+    if(before.length&&after.length){
+      section(1,before.length>1?'Input routes · either source':'Input route');
+      paired(before,true,2);
+      section(before.length+2,'Supplies');
+      paired(after,false,before.length+3,'again-'+id);
+    }else if(before.length){
+      section(1,isMaster?'Skills used across recipes':before.length>1?'Input routes · either source':'Input route');
+      paired(before,true,2);
+    }else{
+      section(1,'Supplies');
+      paired(after,false,2);
+    }
+    const gate=projectOf(id);
+    const qualifier=({8:'Waterworks add crops and improve yields.',27:'The Lodge adds wild goat and wild pheasant recipes.',28:'The Lodge adds two live captures.',21:'One score covers both routes. The cave route requires Mountain Mines.',25:'All 12 outputs share one score.',22:'Mountain caves contain ten minerals.',26:'M10-2 converts a grain mill. Build with Blacksmithing 90, Alloying 70 and Carpentry 70. Operate with Milling 90.',29:'Sailing vessel · Tailoring 80 and Carpentry 70 via Tailoring. Submarine · Boatbuilding 100, Deep-sea fishing 80 and Alloying 90 via Boatbuilding.',31:'Use a cooked dish or an ocean catch alongside bread and cheese.',33:'Training Aquaculture requires Canals and Waterworks. Submarine builders must know Deep-sea fishing.'})[id]||'';
+    const trade=gate?'Village project · '+gate+'. ':'';
+    const type=isMaster?'Mastery uses no slots. Each recipe requires its own unlock and current scores.':defs[id][1]===1?'Available from the start.':'Each training route opens at 80 in its previous skill.';
+    get('#rbt-key').textContent=trade+type+(qualifier?' '+qualifier:'');
+  }
+  function drawGates(){
+    let row=1;
+    gates.forEach(([project,minimum,skills,benefit,detail],i)=>{
+      const key='p'+i,n=put(key,1,row,skills.length+(benefit?1:0));
+      n.append(make('span','rbt-project',project),make('span','text-small text-muted',minimum===1?'Eligible first':minimum===2?'Second or later':'Third or later'));
+      if(benefit){
+        const benefitKey='benefit-'+i;
+        const target=put(benefitKey,2,row++);
+        target.append(make('span','rbt-mark',benefit),make('span','text-small text-muted',detail));
+        edges.push([key,benefitKey]);
+      }
+      skills.forEach(skill=>{
+        const id=defs.findIndex(d=>d[0]===skill);
+        const level=defs[id][1];
+        const hint=id===29?'Submarine · Boatbuilding route, Deep-sea fishing and Alloying':id===33?'Aquaculture 80 · Requires Canals and Waterworks':level===4?'Mastery · '+(id===26?'75 machine recipes':id===31?'6 culinary recipes':'6 engineering recipes'):precursor(id).map(nameOf).join(' or ')+' at 80';
+        drawSkill(id,2,row++,1,hint);
+        edges.push([key,id]);
+      });
+    });
+    get('#rbt-key').textContent='At midnight EST, projects open and count toward prerequisites. Mines need one open project and the University needs two.';
+  }
+  function build(){
+    area.replaceChildren(svg);
+    if(watch)watch.disconnect();
+    focusSkill=null;
+    mapped.clear();nodes.clear();edges.length=0;inputs.length=0;
+    const overview=mode==='full'||mode==='base',projects=mode==='projects';
+    const mastery=mode==='branches'&&source.value==='mastery';
+    const single=mode==='branches'&&!mastery;
+    area.classList.toggle('rbt-trio',mode==='base'&&!small);
+    axis.classList.toggle('rbt-trio',mode==='base'&&!small);
+    area.classList.toggle('rbt-slim',small&&overview);
+    area.classList.toggle('rbt-fork',single||(mastery&&small));
+    area.classList.toggle('rbt-unlocks',projects);
+    area.setAttribute('aria-label',projects?'Project access and skills':mastery?'Four Mastery supply chains':single?'Selected skill and its connections':mode==='full'?'30 skills and four Mastery disciplines':'27 base skills');
+    get('#rbt-picker').hidden=mode!=='branches';
+    get('#rbt-minerals').hidden=!(single&&Number(source.value)===22);
+    get('#rbt-mark-label').hidden=mode==='base';
+    get('#rbt-guidance').textContent=projects?'6 projects · 3 skills · 4 Masteries':single?'Only trained skills count toward the limit.':mode==='base'?'Base includes local boats. The same selection is shared across views.':small&&overview?'Shared skills repeat between levels and count once. Dashed arrows mark ocean recipes.':'Mastery uses no slots. Dashed arrows mark ocean recipes.';
+    axis.hidden=(small&&overview)||single;
+    axis.classList.toggle('rbt-pair',projects);
+    axis.classList.toggle('rbt-duo',small&&mastery);
+    const heading=projects?['Village project','Benefits and skills']:small&&mastery?['Suppliers','Mastery']:overview?(mode==='base'?[1,2,3]:[1,2,3,4]).map(tierNames):tiers;
+    axis.replaceChildren(...heading.map(t=>make('span','',t)));
+    if(projects)drawGates();
+    else if(single)drawBranch(Number(source.value));
+    else if(mastery)drawMastery();
+    else fullMap(mode==='base');
+    if(watch){
+      watch.observe(area);
+      for(const n of nodes.values()){watch.observe(n);if(n.port)watch.observe(n.port)}
+    }
+    update();
+    draw();
+  }
+  const skillId=key=>mapped.has(key)?mapped.get(key):key;
+  const selected=key=>typeof skillId(key)==='number'&&chosen.has(nameOf(skillId(key)));
+  function draw(){
+    const w=area.clientWidth,h=area.clientHeight;
+    if(!w||!h)return;
+    const coords=new Map();
+    for(const [key,n] of nodes){
+      const face=n.port||n;
+      const y=n.offsetTop+(n.port?face.offsetTop:0)+face.offsetHeight/2;
+      coords.set(key,{y,left:n.offsetLeft,right:n.offsetLeft+n.offsetWidth,height:face.offsetHeight});
+    }
+    const incoming=new Map(),outgoing=new Map();
+    for(const [a,b] of edges){
+      if(!incoming.has(b))incoming.set(b,[]);
+      if(!outgoing.has(a))outgoing.set(a,[]);
+      incoming.get(b).push(a);outgoing.get(a).push(b);
+    }
+    for(const m of [incoming,outgoing])for(const ids of m.values())ids.sort((a,b)=>coords.get(a).y-coords.get(b).y);
+    function endAt(node,neighbours,peer){
+      if(neighbours.length===1)return node.y;
+      const step=Math.min(12,Math.max(4,(node.height-7)/(neighbours.length-1)));
+      return node.y+(neighbours.indexOf(peer)-(neighbours.length-1)/2)*step;
+    }
+    const groups=[];
+    for(const [from,to] of edges){
+      const a=coords.get(from),b=coords.get(to);
+      const startX=a.right+1, endX=b.left-2;
+      const startY=endAt(a,outgoing.get(from),to);
+      const endY=endAt(b,incoming.get(to),from);
+      const distance=endX-startX;
+      if(distance<=0)continue;
+      const active=mode==='projects'?selected(to):selected(from)&&selected(to);
+      const related=focusSkill!==null&&(skillId(from)===focusSkill||skillId(to)===focusSkill);
+      const other=focusSkill!==null&&!related;
+      const ocean=skillId(from)===33&&[29,31].includes(skillId(to));
+      const bold=active||related;
+      const ink=bold?'var(--viz-series-1, currentColor)':'currentColor';
+      const group=document.createElementNS(svgNS,'g');
+      group.setAttribute('opacity',other?'.28':bold?'1':'.82');
+      group.setAttribute('data-link',String(skillId(from))+'-'+String(skillId(to)));
+      const arrow=Math.min(6.4,distance*.23);
+      const half=incoming.get(to).length>4?2.25:3;
+      const shaft=endX-arrow+0.5;
+      const first=incoming.get(to),last=outgoing.get(from);
+      const spreadFor=(list,k)=>list.length<2?0:Math.abs((list.indexOf(k)/(list.length-1))-.5)*2;
+      const fanIn=first.length>2?spreadFor(first,from):0;
+      const fanOut=last.length>2?spreadFor(last,to):0;
+      const shift=(fanIn-fanOut)*.26;
+      const bend=(shaft-startX)*.53;
+      const lane=(shaft-startX)*shift;
+      const curve=document.createElementNS(svgNS,'path');
+      curve.setAttribute('d','M '+startX+' '+startY+' C '+(startX+bend+lane)+' '+startY+' '+(shaft-bend+lane)+' '+endY+' '+shaft+' '+endY);
+      curve.setAttribute('fill','none');curve.setAttribute('stroke',ink);
+      curve.setAttribute('stroke-width',bold?'2':'1.35');
+      curve.setAttribute('stroke-linecap','round');
+      if(ocean)curve.setAttribute('stroke-dasharray','4 3');
+      const tip=document.createElementNS(svgNS,'polygon');
+      tip.setAttribute('points',endX+','+endY+' '+(endX-arrow)+','+(endY-half)+' '+(endX-arrow)+','+(endY+half));
+      tip.setAttribute('fill',ink);
+      group.append(curve,tip);
+      groups.push([related?2:active?1:0,group]);
+    }
+    svg.setAttribute('viewBox','0 0 '+w+' '+h);
+    svg.replaceChildren(...groups.sort((a,b)=>a[0]-b[0]).map(pair=>pair[1]));
+  }
+  function queueDraw(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw()})}
+  function update(){
+    inputs.forEach(({control,name})=>{
+      control.setAttribute('aria-pressed',String(chosen.has(name)));
+    });
+    limits.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.limit)===cap)));
+    all.setAttribute('aria-pressed',String(mode==='full'));
+    home.setAttribute('aria-pressed',String(mode==='base'));
+    more.setAttribute('aria-pressed',String(mode==='projects'));
+    fork.setAttribute('aria-pressed',String(mode==='branches'));
+    const trained=defs.filter(d=>d[1]<4&&chosen.has(d[0])).length;
+    const delta=cap-trained;
+    const used=get('#rbt-used');
+    used.textContent=trained+' of '+cap+' slots · '+(delta<0?(-delta)+' over limit':delta+' free');
+    used.classList.toggle('text-destructive',delta<0);
+    const done=products.filter(routes=>routes.some(branch=>branch.every(i=>chosen.has(defs[i][0])))).length;
+    const projectCount=defs.filter((d,i)=>d[1]<4&&projectOf(i)&&chosen.has(d[0])).length;
+    const complete=chain=>chain.every(i=>chosen.has(defs[i][0]));
+    const sea=ordinaryShips.some(complete)?' · Sailing vessel with Port':caveShips.some(complete)?' · Sailing vessel with Port and Mountain Mines':sailCore.some(complete)?' · Sailing vessel with Port and traded parts':complete(boatPath)?' · Local boats':'';
+    const machines=(complete(engineering)?' · Advanced machine with University':'')+(complete(windmill)?' · Windmill builder with University':'');
+    const feast=feasts.some(complete)?' · Standard feast with University':'';
+    const extra=(complete(seafoodFeast)?' · Seafood feast with University, Port and Waterworks':'')+(complete(provisions)?' · Voyage provisions with Port and Waterworks':'')+(submarines.some(complete)?' · Submarine II with Port and Waterworks':submarineCore.some(complete)?' · Submarine II with Port, Waterworks and traded fittings':'');
+    get('#rbt-finished').textContent=done+' of '+products.length+' starter chains covered · '+projectCount+' project '+(projectCount===1?'skill':'skills')+feast+sea+machines+extra;
+    const meter=get('.progress');
+    meter.setAttribute('aria-valuenow',Math.min(cap,trained));
+    meter.setAttribute('aria-valuemax',cap);meter.setAttribute('aria-valuetext',used.textContent);
+    get('.progress-bar').style.width=Math.min(100,trained*100/cap)+'%';
+    queueDraw();
+  }
+  function switchView(next){
+    mode=next;
+    note.textContent=next==='projects'?'Projects can open skills, Mastery disciplines, items and services.':next==='branches'?(source.value==='mastery'?'Only trained skills use slots. Check routes, scores and learned recipes in the preview.':defs[Number(source.value)][5]):'Training uses slots. Selecting a Mastery marks a goal. Check the blueprint and scores separately.';
+    build();
+  }
+  all.addEventListener('click',()=>switchView('full'));
+  home.addEventListener('click',()=>switchView('base'));
+  more.addEventListener('click',()=>switchView('projects'));
+  fork.addEventListener('click',()=>switchView('branches'));
+  source.addEventListener('change',()=>switchView('branches'));
+  limits.forEach(btn=>btn.addEventListener('click',()=>{cap=Number(btn.dataset.limit);update()}));
+  function resize(){
+    const w=root.clientWidth;
+    const size=parseFloat(getComputedStyle(root).fontSize)||16;
+    const split=w<Math.max(600,38*size);
+    if(!inputs.length||split!==small){small=split;build()}
+    else queueDraw();
+  }
+  if(typeof ResizeObserver!=='undefined'){
+    watch=new ResizeObserver(queueDraw);
+    const widthWatch=new ResizeObserver(resize);
+    widthWatch.observe(root);
+  }
+  resize();
+  window.addEventListener('resize',resize);
+  if(document.fonts){
+    document.fonts.ready.then(resize);
+    if(document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',resize);
+  }
+})();
+</script>
+
+</main></body></html>

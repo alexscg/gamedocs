@@ -1,0 +1,41 @@
+---
+title: "Inactivity & abandonment"
+slug: /inactivity
+sidebar_label: "Inactivity & abandonment"
+---
+
+import Jump from '@site/src/components/Jump';
+
+<Jump id="the-calendar-day-changes-at-midnight-est" />
+
+**The calendar day changes at midnight EST.** Use 12 AM Eastern Standard Time (UTC−5) year-round for every player. Multiple logins on the same date earn one login day. Logging in at 11:59 PM and again at 12 AM counts as two dates. Every login restarts personal inactivity. Both inactivity timers measure full 24-hour periods from the last relevant activity, regardless of midnight.
+
+**Track the village separately.** Start its inactivity timer when its first citizen arrives. Any player activity in the village, including a visitor’s activity, then restarts that timer. A resident can log in elsewhere while their home village remains inactive. All villages follow the same schedule, regardless of completed infrastructure.
+
+<Jump id="full-days-of-inactivity-player-status-and-consequences-villa" />
+
+| Full days of inactivity | Player status and consequences | Village status and consequences |
+| --- | --- | --- |
+| 7 | Show **sick** on all public player lists, including citizen rosters and applications. Send a reminder if Roblox permits it. | Mark the village **Abandoned**. |
+| 21 | Replace **sick** with **coma** on those lists. | Change the village status to **Oblivion**. |
+| 31 | Reset the character. Clear inventory and property, remove all public roster and application entries, free the resident place and return every plot to the village for purchase. | Clear the village and restore its seed state or remove it entirely. All residents lose citizenship and property in that village, including those active elsewhere. |
+
+**Before 31 full days**, logging in clears **sick** or **coma** and preserves the resident’s place while the village still exists. Any local player activity clears **Abandoned** or **Oblivion**. The 7, 21 and 31 days all run from the same last login or last local activity. A status change never restarts the countdown.
+
+<Jump id="reseed-or-remove-the-village" />
+
+**Reseed or remove the village.** After 31 full days without local activity, reseed only when **at least 75% of all villages** are closed to automatic placement **and more than 20% of all players in the world** have no village citizenship. Otherwise remove the village. Reseeding creates a fresh starter village with no completed projects and room for up to 50 residents.
+
+**Counting rule for testing.** Take a single world count just before cleanup so the loss of citizenship cannot affect that village’s own result. A village counts as closed once it opens its [first major project](./starting-villages.mdx#automatic-placement-ends-when-the-first-major-project-opens), even if it still has room for applicants. Count each player once, including players who are offline. Compare the exact shares without rounding.
+
+<Jump id="at-31-full-days" />
+
+**At 31 full days**, apply whichever deadline has been reached before counting new activity. Whether the village is reseeded or removed, everything left there is lost without compensation. This includes unharvested crops, ore in a smelter and materials committed to unfinished batches. Players active elsewhere keep their skills and personal inventory. Only 31 full days without a personal login trigger a fresh start with no previous citizenship, seniority, skill progress, inventory or property. Remove that character from current rosters and applications. Keep their [commemorative plaque entries](./projects.mdx#titles-and-plaques) with both dates. A returning player starts a new character with no inherited titles or top 10 finishes. Show this message on the first login after a personal reset.
+
+> The world has forgotten them and has moved on without
+
+<Jump id="day-7-reminder" />
+
+**Day 7 reminder.** Send an eligible player a personalized update about the status change and how to clear it. [Roblox experience notifications](https://create.roblox.com/docs/production/promotion/experience-notifications) require an eligible experience and a player aged 13 or older who has opted in. Delivery is not guaranteed. The in-game roster changes on schedule regardless of notification delivery.
+
+**Admissions after the village recovers.** A village that resumes activity before day 31 keeps its infrastructure. A starter village accepts automatic placement up to 50 residents. After the first project opens, applicants petition locally. An open Bridge also opens global applications.

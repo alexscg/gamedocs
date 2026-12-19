@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Apparent Quality by recipe and skill</title><link rel="stylesheet" href="./tools.css"><script defer src="./frame.js"></script></head>
+<body><main>
+<div id="rb-quality-odds" role="group" aria-label="Apparent Quality by recipe and manufacturing score" class="tabular-nums">
+  <style>
+    #rb-quality-odds {display:grid; grid-template-columns:minmax(0,1fr); gap:var(--font-size-base)}
+    #rb-quality-odds .aq-row {display:flex; flex-wrap:wrap; gap:calc(var(--font-size-base)*.5); justify-content:space-between; align-items:center}
+    #rb-quality-odds .aq-dist {display:flex; height:calc(1.5*var(--font-size-base)); overflow:hidden}
+    #rb-quality-odds .aq-legend {display:inline-block; width:calc(.76*var(--font-size-base)); height:calc(.76*var(--font-size-base)); margin-inline-end:calc(.36*var(--font-size-base))}
+    #rb-quality-odds .aq-low {background:var(--viz-series-2)}
+    #rb-quality-odds .aq-medium {background:var(--viz-series-1)}
+    #rb-quality-odds .aq-high {background:var(--viz-series-3)}
+    #rb-quality-odds .aq-group {display:grid; gap:calc(.5*var(--font-size-base))}
+    #rb-quality-odds [hidden] {display:none!important}
+    #rb-quality-odds .aq-info {overflow-wrap:anywhere}
+    @media(prefers-reduced-motion:no-preference){#rb-quality-odds .aq-ready span{transition:width .15s ease}}
+  </style>
+  <div class="viz-controls">
+    <label class="form-label">Manufacturing skill<select id="aq-kind" class="form-select"></select></label>
+    <label class="form-label">Recipe and unlock score<select id="aq-item" class="form-select"></select></label>
+  </div>
+  <div class="viz-controls">
+    <label class="form-label"><span id="aq-kindname"></span> · <span id="aq-level">75</span> / 100
+      <input class="form-range" type="range" min="0" max="100" step="1" value="75" id="aq-skill">
+    </label>
+    <label class="form-label">Example base durability · <span id="aq-base">100 uses</span>
+      <input class="form-range" type="range" min="20" max="200" step="4" value="100" id="aq-uses">
+    </label>
+  </div>
+  <div class="aq-row" aria-live="polite"><span id="aq-progress"></span><span id="aq-offer"></span></div>
+  <div class="aq-group" id="aq-body">
+    <div class="aq-dist" id="aq-dist" role="img" aria-label="Chance of each result">
+      <span id="aq-lo" class="aq-low"></span><span id="aq-mid" class="aq-medium"></span><span id="aq-hi" class="aq-high"></span>
+    </div>
+    <table class="table table-sm">
+      <thead><tr><th scope="col">Item</th><th scope="col" class="text-end">Chance</th><th scope="col" class="text-end">Uses</th></tr></thead>
+      <tbody>
+        <tr><td><span class="aq-legend aq-low"></span><span id="aq-name0"></span></td><td class="text-end" id="aq-chance0"></td><td class="text-end" id="aq-use0"></td></tr>
+        <tr><td><span class="aq-legend aq-medium"></span><span id="aq-name1"></span></td><td class="text-end" id="aq-chance1"></td><td class="text-end" id="aq-use1"></td></tr>
+        <tr><td><span class="aq-legend aq-high"></span><span id="aq-name2"></span></td><td class="text-end" id="aq-chance2"></td><td class="text-end" id="aq-use2"></td></tr>
+      </tbody>
+    </table>
+    <div class="aq-row"><span id="aq-avg" aria-live="polite"></span><span class="text-small text-muted aq-info" id="aq-inputs"></span></div>
+  </div>
+  <div class="viz-row">
+    <button class="btn btn-primary" id="aq-roll" type="button">Simulate one craft</button>
+    <span id="aq-result" aria-live="polite"></span>
+  </div>
+</div>
+<script>
+(()=>{
+  const root=document.getElementById("rb-quality-odds");
+  const el=id=>root.querySelector("#aq-"+id);
+  const items=[["Bowl","Pottery",0,4.4,"Clay"],["Storage jar","Pottery",30,17.4,"2 × Clay"],["Milk jug","Pottery",50,27,"2 × Clay"],["Glazed crock","Pottery",90,46.2,"2 × Clay"],["Decorated tile panel","Pottery",100,101,"4 × Clay"],["Work shirt","Tailoring",0,23.6,"Plain linen"],["Apron","Tailoring",30,28.4,"Plain linen"],["Trousers","Tailoring",50,65.4,"2 × Plain linen"],["Sail","Tailoring",70,220,"3 × Sailcloth"],["Formal coat","Tailoring",90,183,"2 × Fine linen"],["Embroidered cloak","Tailoring",100,376,"3 × Damask linen"],["Pine stool","Carpentry",0,6.5,"Pine planks"],["Poplar crate","Carpentry",20,21,"2 × Poplar boards"],["Clamping frame","Carpentry",30,30,"2 × Birch boards"],["Spruce chest","Carpentry",40,39,"2 × Spruce boards"],["Worktable","Carpentry",50,71.5,"3 × Maple boards"],["Walnut cabinet","Carpentry",90,167,"4 × Walnut boards"],["Stitching clamp","Carpentry",30,19.7,"Handle blank"],["Trimmed shelf","Carpentry",70,33.5,"Carved trim"],["Paneled chest","Carpentry",90,82,"2 × Walnut panel"],["Inlaid cabinet","Carpentry",100,136,"3 × Ironwood inlay"],["Tin cup","Blacksmithing",20,16.6,"Tin ingot"],["Wide hoe","Blacksmithing",50,50.4,"2 × Iron ingot"],["Hand plane","Blacksmithing",50,26.2,"Iron ingot"],["Stone chisel","Blacksmithing",70,42,"Nickel ingot"],["Masterwork tool set","Blacksmithing",100,192.8,"3 × Titanium ingot"],["Leather belt","Leatherworking",0,4.4,"Hide"],["Work gloves","Leatherworking",30,9.2,"Hide"],["Satchel","Leatherworking",50,27,"2 × Hide"],["Bellows","Leatherworking",70,36.6,"2 × Hide"],["Travel trunk","Leatherworking",100,101,"4 × Hide"],["Raft","Boatbuilding",0,16.4,"2 × Pine planks"],["Punt","Boatbuilding",20,27.8,"2 × Poplar boards"],["Dinghy","Boatbuilding",30,57.3,"3 × Birch boards"],["Canoe","Boatbuilding",40,74.4,"3 × Spruce boards"],["Rowboat","Boatbuilding",50,121,"4 × Maple boards"],["Fishing boat","Boatbuilding",90,387.8,"8 × Oak beams"],["Garden wall","Masonry",0,40.6,"2 × Building stone"],["Stone foundation","Masonry",30,99.4,"4 × Building stone"],["Workshop hearth","Masonry",50,89.2,"3 × Building stone"],["Stone arch","Masonry",70,137.8,"4 × Building stone"],["Bridge pier","Masonry",90,326.8,"6 × Dressed blocks"],["Monument façade","Masonry",100,577,"8 × Polished slabs"],["Hand mill","Stoneworking",30,8.6,"2 × Stone"],["Stone hoe","Stoneworking",50,6.5,"Stone"],["Wooden spoon","Fletchery",0,2.1,"Pine logs"],["Wooden rake","Fletchery",30,6.3,"Birch logs"]];
+  const option=(target,value,label)=>{
+    const op=document.createElement("option");
+    op.value=String(value);
+    op.textContent=label;
+    el(target).append(op);
+  };
+  let names=[],price=0;
+  const fmt=v=>Number(v.toFixed(3)).toString();
+  let outcomes=[],durability=[],count=0;
+  function refresh(){
+    const skill=Number(el("skill").value),base=Number(el("uses").value);
+    const [name,trade,unlock,mu,input]=items[Number(el("item").value)];
+    const locked=skill<unlock;
+    price=mu;
+    names=["Inferior "+name,name,"Superior "+name];
+    el("kindname").textContent=trade+" score";
+    el("level").textContent=skill;
+    el("base").textContent=base+" uses";
+    el("skill").setAttribute("aria-valuetext",trade+" "+skill+" of 100. Unlock at "+unlock);
+    el("uses").setAttribute("aria-valuetext",base+" uses");
+    el("offer").textContent="Village offer · "+fmt(mu)+" MU for every grade";
+    el("inputs").textContent="Materials · "+input;
+    el("result").textContent="";
+    el("body").hidden=locked;
+    el("roll").disabled=locked;
+    el("uses").disabled=locked;
+    count=0;
+    if(locked){
+      outcomes=[];
+      el("progress").textContent="Locked · requires "+trade+" "+unlock;
+      return;
+    }
+    const low=0.8/(1+(skill/15)**4);
+    const high=0.05*2**(-((100-skill)/10)*(1+unlock/100));
+    outcomes=[low,1-low-high,high];
+    const interval=Math.round(1/high).toLocaleString("en-US");
+    el("progress").textContent="Superior · about 1 in "+interval+" crafts";
+    durability=[base*0.75,base,base*1.25];
+    const summary=[];
+    ["lo","mid","hi"].forEach((id,i)=>{
+      const odds=fmt(outcomes[i]*100)+"%";
+      el("name"+i).textContent=names[i];
+      el(id).style.width=odds;
+      el("chance"+i).textContent=odds;
+      el("use"+i).textContent=durability[i];
+      summary.push(names[i]+" "+odds);
+    });
+    el("dist").setAttribute("aria-label",summary.join(", "));
+    const avg=outcomes.reduce((acc,w,i)=>acc+w*durability[i],0);
+    el("avg").textContent="Average life · "+fmt(avg)+" uses";
+  }
+  function chooseRecipe(){
+    const unlock=items[Number(el("item").value)][2];
+    if(Number(el("skill").value)<unlock)el("skill").value=unlock;
+    refresh();
+  }
+  function chooseSkill(){
+    el("item").replaceChildren();
+    items.forEach(([name,trade,minimum],i)=>{
+      if(trade===el("kind").value)option("item",i,name+" · "+minimum);
+    });
+    chooseRecipe();
+  }
+  for(const kind of new Set(items.map(r=>r[1])))option("kind",kind,kind);
+  el("kind").addEventListener("change",chooseSkill);
+  el("item").addEventListener("change",chooseRecipe);
+  el("skill").addEventListener("input",refresh);
+  el("uses").addEventListener("input",refresh);
+  el("roll").addEventListener("click",()=>{
+    if(!outcomes.length)return;
+    const n=Math.random();
+    const i=n<outcomes[0]?0:n<1-outcomes[2]?1:2;
+    count++;
+    el("result").textContent="Roll "+count+" · "+names[i]+" · "+durability[i]+" uses · "+fmt(price)+" MU";
+  });
+  el("kind").value="Pottery";
+  chooseSkill();
+  el("item").value=String(items.findIndex(x=>x[0]==="Bowl"));
+  chooseRecipe();
+  el("dist").classList.add("aq-ready");
+})();
+</script>
+
+</main></body></html>

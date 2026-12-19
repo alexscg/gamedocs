@@ -1,0 +1,84 @@
+---
+title: "Work time & profitability"
+slug: /work-time
+sidebar_label: "Work time & profitability"
+---
+
+import Jump from '@site/src/components/Jump';
+
+| Tier | Output at score 50 | Sales (MU) | Inputs | Wear | Net (MU) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 6 nickel ore if all six attempts yield nickel | 30 | 0 | 0 | **30** |
+| 1 | 6 barley | 30 | 0 | 0 | **30** |
+| 2 | 6 stone hoes | 39 | 6 | 0 | **33** |
+| 3 | 2 hand planes | 52.4 | 12.4 | 4 | **36** |
+| 3 | 1 wide hoe | 50.4 | 12.4 | 2 | **36** |
+
+Start each comparison with materials on hand and no other paid work during waits. At score 50, the reference rates are **2,571 MU/hour** for tier 1, **2,829** for tier 2 and **3,086** for tier 3. The nickel row shows a best case. At Mining 50, six attempts average 5.4 successes across all eligible ores. Mining 0 averages **257 MU/hour** in stone. The apple pricing reference is **514 MU/hour** and wheat is **1,029 MU/hour**. The grain rows in both tables show pricing units. Actual field earnings depend on the crop cycle.
+
+**From wheat to bread.** One harvested wheat has a municipal value of 2 MU. Milling adds 1.1 MU in seven seconds, so flour sells for 3.1 MU. Baking adds 2.4 MU in 14 seconds plus 1 MU of oven wear. The loaf sells for **6.5 MU**. Starting with wheat in inventory adds **3.5 MU net in 21 seconds** after wear and the value of the grain. Buying flour at the reference price leaves **2.4 MU per loaf** for baking alone.
+
+## Pricing reference by tier · 84 seconds {#pricing-reference-by-tier-84-seconds}
+
+| Tier | Output at pricing score 90 | Sales (MU) | Inputs and wear | Net (MU) |
+| --- | --- | --- | --- | --- |
+| 1 | 12 buckwheat | 108 | 0 | **108** |
+| 2 | 12 buckwheat flour | 226.8 | 108 | **118.8** |
+| 3 | 6 batches of buckwheat cakes | 249 | 119.4 | **129.6** |
+
+The 84-second comparison assumes materials on hand. The cakes earn 129.6 MU after deducting flour and equipment wear. A baker may instead supply a feast under terms agreed with the customer.
+
+## What changes the hourly rate {#what-changes-the-hourly-rate}
+
+<Jump id="track-session-totals-separately" />
+
+**Track session totals separately.** Use these totals to see what a player took home. Use [work time](./prices.mdx#balance-within-each-tier) to compare professions. Add sales from every activity and the change in saleable inventory, then subtract purchases, wear and expenses. Value starting and ending inventory at the same prices. Count time spent traveling, tending, waiting and selling. A player who uses their own intermediate goods records only the final output and any leftover goods. Do not deduct both the purchase of equipment and its full depreciation.
+
+**Time modifier = observed net MU/hour ÷ target net MU/hour.** The reference target for a single recipe is **3,600 × G × M ÷ 7**. For mixed work, measure each trade separately using its own work time and earnings. If a route pays 20% above its peers with no overlap, increase the cycle by 20% or divide the net payout by 1.20. Change one factor at a time. Keep the stone and apple baselines and the intended tier premium.
+
+<Jump id="test-case-what-the-two-players-earn-implication" />
+
+| Test case | What the two players earn | Implication |
+| --- | --- | --- |
+| Parallel work | While 10 wheat worth 20 MU grow, five Mining 0 attempts average 2.5 stone. The combined goods are worth 22.5 MU before fees. | **+12.5% over wheat alone.** Five actual stone would bring the total to 25 MU. Measure the full cycle, including care and travel. |
+| Travel | With 5 seconds mining and 3 seconds searching per attempt, Mining 0 averages 225 MU/hour. The pricing reference is 514 MU/hour. | At the same success rate, 2 seconds of search gives 257 MU/hour. Measure search time separately from misses. |
+| Different yields at skill 40 | On a Normal Rocky deposit, successful finds are 55% stone, 30% tin, 11% iron and 4% copper. Ten attempts average 8.5 finds worth **13.94 MU**. Ten rice sell for 40 MU over a separate crop cycle. | At Mining 40, Metallic deposits yield only copper on success. Ten attempts average **34 MU**, or **2.44×** the Rocky return at equal speed. Test actual search time, competition and depletion. |
+| Starting Smelting at 0 | Two Mining 80 attempts average 1.97 successes in 14 seconds. Two platinum ore would pay 16 MU if both attempts yield platinum. | An iron ingot sells for 6.2 MU and adds 2.2 MU after ore and wear in 14 seconds. Compare this with the observed mix of ores. |
+
+**Training is an investment.** Opening a new skill at 0 leaves its parent skill intact. A player can keep mining to finance Smelting practice. At the same recipe score, Smelting pays 10% more for its work than Mining. The stronger parent can still pay more during training. Measure that transition using actual drops, failures, travel and idle time. The gathering examples use trial assumptions.
+
+**How to set a batch yield.** Start with target earnings for the work the batch requires. Add materials and the share of equipment cost, subtract the value of any byproducts and divide by the unit sale price. Use the average across comparable players when tuning the recipe. Keep other earnings during the cycle in the [session totals](#track-session-totals-separately). Personal earnings never change a player’s harvest or their posted price.
+
+## Aquaculture and the cost of getting started {#aquaculture-and-the-cost-of-getting-started}
+
+<Jump id="r06-aquaponics-trial" />
+
+**R06 · Aquaponics trial.** Fishing 80, Aquaculture 50 and Canals and Waterworks open the combined bed. Supply one carp stock and one wheat per harvest. The bed produces carp and watercress even at Farming 0. Watercress grown in a field still requires Farming 50 and Canals and Waterworks. Carp and watercress still sell for 5 MU each. A 360 MU setup lasting 120 harvests costs 3 MU per harvest. Carp stock costs 17 MU, including the work to prepare it, and wheat feed costs 2 MU.
+
+| Average 35-second harvest | MU |
+| --- | --- |
+| 8.9 carp and 1 watercress at 5 each | 49.5 |
+| Stock and feed | −19 |
+| Equipment wear | −3 |
+| Tier 2 net for 14 seconds of handling and 21 seconds of growth | **27.5** |
+| Tier 1 comparison for five directly caught carp | **25** |
+
+Four carp plus one watercress cover costs. Test **89 carp and 10 watercress over 10 harvests** to pay for work at the tier 2 rate. The setup recovers its price after 120 harvests at that rate. A 60-harvest life reduces net to 24.5 MU, **10.9% below target**. If half the growth time earns money elsewhere at the same rate, combined net rises to 35.75 MU, **30% above target**.
+
+**If half the growth time is consistently productive**, try 42 seconds of growth plus 14 seconds of handling. The player has 21 seconds for other work worth 16.5 MU. With the bed’s 27.5 MU, that gives **44 MU in 56 seconds**, exactly the tier 2 target. If players cannot use the wait, keep 21 seconds of growth.
+
+## Pond yields to test {#pond-yields-to-test}
+
+**One pond cycle takes 35 seconds in the trial.** Spend seven seconds stocking and feeding, wait 21 and spend seven collecting. Use one batch of [prepared stock](./tier-2.mdx#aquaculture), one wheat worth 2 MU and 1 MU of wear on a 120 MU pond lasting 120 harvests. Target five steps at the stock recipe’s tier 2 rate with no earnings during the wait. Fish sell individually at wild prices. Round up the break-even count. Carry fractions between harvests to meet the average yield.
+
+| Stock used | Cost with feed and wear | MU per fish | Fish to cover costs | Target net (MU) | Average fish per harvest |
+| --- | --- | --- | --- | --- | --- |
+| Perch fry | 7.2 | 1 | 8 | 5.5 | 12.7 |
+| Bluegill stock | 10.4 | 2 | 6 | 11 | 10.7 |
+| Trout stock | 13.6 | 3 | 5 | 16.5 | 10 + 1/30 |
+| Carp stock | 20 | 5 | 4 | 27.5 | 9.5 |
+| Salmon stock | 27.4 | 8 | 4 | 38.5 | 8.2375 |
+| Whitefish stock | 27.8 | 4 | 7 | 49.5 | 19.325 |
+| Sturgeon stock | 36 | 10 | 4 | 55 | 9.1 |
+
+**Whitefish need a yield test.** Stock unlocks at Aquaculture 90, but each fish sells for only 4 MU. The target requires an average of 19.325 fish every 35 seconds. Test whether a pond can support that output without flooding the market or making preservation too easy.

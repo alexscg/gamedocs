@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Extraction success by skill</title><link rel="stylesheet" href="./tools.css"><script defer src="./frame.js"></script></head>
+<body><main>
+<div id="rm-extraction-odds" class="tabular-nums">
+  <style>
+    #rm-extraction-odds{display:grid;gap:var(--font-size-base);min-width:0}
+    #rm-extraction-odds .rm-chart{display:grid;gap:calc(.5*var(--font-size-base));min-width:0}
+    #rm-extraction-odds .rm-plot{min-width:0;position:relative}
+    #rm-extraction-odds .rm-plot svg{width:100%;display:block;touch-action:pan-y}
+    #rm-extraction-odds .rm-plot text{fill:var(--foreground);font-size:12px}
+    #rm-extraction-odds .rm-plot text.rm-tick{fill:var(--muted-foreground)}
+    #rm-extraction-odds .rm-text{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:calc(var(--font-size-base)*.5)}
+    #rm-extraction-odds .rm-control{display:grid;gap:calc(var(--font-size-base)*.5)}
+    #rm-extraction-odds .rm-info{font-weight:500}
+    #rm-extraction-odds .rm-tip{position:absolute;z-index:2;pointer-events:none;padding:calc(var(--font-size-base)*.5);background:var(--popover);color:var(--popover-foreground);border:1px solid var(--border);border-radius:calc(.5*var(--font-size-base));white-space:nowrap}
+    #rm-extraction-odds [hidden]{display:none!important}
+    #rm-extraction-odds .rm-tip:not([hidden]){opacity:1;display:block;visibility:visible}
+  </style>
+  <div class="rm-chart">
+    <div class="rm-plot">
+      <svg role="img" aria-label="The chance of an empty attempt falls from 50 percent at zero skill to 30 percent at the usual starting skill of 30, then 15 percent at 40 and zero from 95 onward."></svg>
+      <div class="tooltip rm-tip text-small" role="tooltip" hidden></div>
+    </div>
+  </div>
+  <div class="rm-control">
+    <div class="rm-text">
+      <label for="rm-skill" class="form-label">Gathering skill <span id="rm-score" class="rm-info">30</span></label>
+      <span id="rm-summary" class="rm-info" aria-live="polite">30% empty · 70% successful</span>
+    </div>
+    <input type="range" class="form-range" id="rm-skill" min="0" max="100" step="1" value="30">
+    <div class="rm-text text-small text-muted"><span id="rm-expect"></span><span id="rm-period"></span></div>
+  </div>
+</div>
+<script src="./d3.min.js"></script>
+<script>
+(()=>{
+  const root=document.getElementById('rm-extraction-odds');
+  const get=sel=>root.querySelector(sel);
+  const holder=get('.rm-plot'),svg=get('svg'),slider=get('#rm-skill'),tip=get('.rm-tip');
+  const skills=[0,10,20,30,40,50,95],rates=[50,40,35,30,15,10,0];
+  const slopes=[-1.25,-2/3,-0.5,-0.75,-0.75,-66/197,0];
+  function miss(s){
+    if(s<=0)return 50;
+    if(s>=95)return 0;
+    const k=skills.findIndex(x=>x>s)-1;
+    const h=skills[k+1]-skills[k],t=(s-skills[k])/h,v=1-t;
+    return v*v*((1+2*t)*rates[k]+t*h*slopes[k])+t*t*((1+2*v)*rates[k+1]-v*h*slopes[k+1]);
+  }
+  const percent=v=>v>0&&v<.001?'<0.001%':v>99.999&&v<100?'>99.999%':Number(v.toFixed(v>0&&v<1||v>99&&v<100?3:2))+'%';
+  const raw=Array.from({length:401},(_,j)=>({x:j/4,y:miss(j/4)}));
+  const extent=a=>typeof d3!=='undefined'?d3.extent(a):[Math.min(...a),Math.max(...a)];
+  const [xMin,xMax]=extent(raw.map(d=>d.x)),[yMin,yMax]=extent(raw.map(d=>d.y));
+  const ink='var(--viz-series-1)',grid='var(--border)',fg='var(--foreground)',quiet='var(--muted-foreground)';
+  let mark,guide,scaleX,scaleY,inside,drawnWidth=0;
+  function make(tag,attrs,label){
+    const n=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));
+    if(label!==undefined)n.textContent=label;
+    svg.appendChild(n);
+    return n;
+  }
+  function place(s){
+    if(!mark)return;
+    const x=scaleX(s),y=scaleY(miss(s));
+    mark.setAttribute('cx',x);mark.setAttribute('cy',y);
+    guide.setAttribute('x1',x);guide.setAttribute('x2',x);
+  }
+  function update(){
+    const score=Number(slider.value),p=miss(score);
+    const odds=percent(p)+' empty · '+percent(100-p)+' successful';
+    get('#rm-score').textContent=score;
+    get('#rm-summary').textContent=odds;
+    get('#rm-expect').textContent='Expected per 10 attempts · '+Number(((100-p)/10).toFixed(3))+' resources';
+    get('#rm-period').textContent=p===0?'Guaranteed extraction':'About 1 miss in '+Math.round(100/p).toLocaleString('en-US')+' attempts';
+    slider.setAttribute('aria-valuetext',score+' skill, '+odds);
+    tip.hidden=true;place(score);
+  }
+  function draw(){
+    const w=Math.floor(holder.getBoundingClientRect().width);
+    if(w<=0||w===drawnWidth)return;
+    drawnWidth=w;
+    const h=w<460?260:280,L=64,R=w-10,T=10,B=h-50;
+    const xpad=(xMax-xMin)*.022,ypad=(yMax-yMin)*.10;
+    scaleX=x=>L+5+(R-L-10)*(x-xMin+xpad)/(xMax-xMin+2*xpad);
+    scaleY=y=>B-5-(B-T-10)*(y-yMin+ypad)/(yMax-yMin+2*ypad);
+    inside=[L,T,R,B];
+    svg.replaceChildren();tip.hidden=true;
+    svg.setAttribute('viewBox','0 0 '+w+' '+h);
+    svg.setAttribute('height',h);
+    make('title',{},'Empty attempts by gathering skill');
+    make('rect',{'data-chart-frame':'',x:L,y:T,width:R-L,height:B-T,fill:'none',stroke:grid});
+    const line=(x1,y1,x2,y2,c,other={})=>make('line',{x1,y1,x2,y2,stroke:c,...other});
+    const label=(x,y,str,anchor='middle',other={})=>make('text',{x,y,'text-anchor':anchor,...other},str);
+    const taken=[];
+    function fit(n,optional=false){
+      const box=n.getBBox();
+      const clash=taken.some(t=>!(box.x+box.width+4<t.x||t.x+t.width+4<box.x||box.y+box.height+4<t.y||t.y+t.height+4<box.y));
+      if(optional&&(clash||box.x<L+2||box.x+box.width>R-2||box.y<T+1||box.y+box.height>B-1)){n.remove();return;}
+      taken.push(box);
+    }
+    for(const y of [0,10,20,30,40,50]){
+      const ys=scaleY(y);line(L,ys,R,ys,grid);
+      fit(label(L-8,ys+4,String(y),'end',{class:'rm-tick'}));
+    }
+    const ticks=w<420?[0,30,60,95]:w<600?[0,20,40,60,80,95]:[0,10,20,30,40,50,60,70,80,90,100];
+    for(const x of ticks)fit(label(scaleX(x),B+18,x,'middle',{class:'rm-tick'}));
+    fit(label((L+R)/2,h-5,'Gathering skill (points)','middle',{class:'axis-title','data-axis':'x'}));
+    const mid=(B+T)/2;
+    fit(label(15,mid,'Empty attempts (%)','middle',{class:'axis-title','data-axis':'y',transform:'rotate(-90 15 '+mid+')'}));
+    const pts=raw.map(d=>[scaleX(d.x),scaleY(d.y)]);
+    const path=typeof d3!=='undefined'?d3.line()(pts):'M'+pts.map(pair=>pair.join(',')).join('L');
+    make('path',{d:path+'L'+scaleX(xMax)+','+scaleY(0)+'L'+scaleX(xMin)+','+scaleY(0)+'Z',fill:ink,'fill-opacity':'.07'});
+    make('path',{d:path,stroke:ink,fill:'none','stroke-width':2.6,'stroke-linejoin':'round'});
+    const scores=[30,40,95,0,50,60,70,80,90,20,10];
+    for(const s of scores){
+      const x=scaleX(s),y=scaleY(miss(s));
+      make('circle',{cx:x,cy:y,r:3.25,fill:ink});
+      const small=w<500;
+      const offset=s===95?-34:(s===0?17:-11);
+      const anchor=s===0?'start':s===95?'end':'middle';
+      const tx=s===0?x+2:s===95?x+4:x;
+      const str=s===95?(small?'95 · 0%':'95–100 · 0%'):percent(miss(s));
+      const n=label(tx,y+offset,str,anchor,{'font-weight':s===30||s===40?500:400});
+      fit(n,true);
+      if(s===95&&n.parentNode)line(x,y-6,x,y-28,quiet);
+    }
+    guide=line(L,T,L,B,quiet,{'data-chart-hover-guide':'',opacity:.65});
+    mark=make('circle',{cy:T,cx:L,r:5.5,fill:ink,stroke:'var(--background)','stroke-width':2,'data-chart-hover-marker':''});
+    place(Number(slider.value));
+    const hit=make('rect',{x:L,y:T,width:R-L,height:B-T,fill:'transparent','data-chart-hit':'','data-chart-hover-overlay':'cross-series',class:'cursor-interaction'});
+    function inspect(e,pin){
+      const b=svg.getBoundingClientRect();
+      const px=(e.clientX-b.left)*w/b.width;
+      let s=Math.max(xMin,Math.min(xMax,(px-scaleX(0))/(scaleX(1)-scaleX(0))));
+      if(pin){s=Math.round(s);slider.value=s;update();}
+      const p=miss(s);place(s);
+      tip.textContent='Skill '+Number(s.toFixed(1))+' · '+percent(p)+' empty';
+      tip.hidden=false;
+      tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth-1,scaleX(s)-tip.offsetWidth/2))+'px';
+      tip.style.top=(scaleY(p)>T+tip.offsetHeight+18?scaleY(p)-tip.offsetHeight-12:scaleY(p)+12)+'px';
+    }
+    hit.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')inspect(e,false)});
+    hit.addEventListener('click',e=>inspect(e,true));
+    hit.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){tip.hidden=true;place(Number(slider.value))}});
+  }
+  slider.addEventListener('input',update);
+  slider.addEventListener('focus',update);
+  draw();update();
+  new ResizeObserver(draw).observe(holder);
+})();
+</script>
+
+</main></body></html>

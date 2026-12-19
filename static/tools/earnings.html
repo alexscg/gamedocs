@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rimebridge municipal earnings calculator</title><link rel="stylesheet" href="./tools.css"><script defer src="./frame.js"></script></head>
+<body><main>
+<div id="rb-mu-v1" class="tabular-nums">
+  <style>
+    #rb-mu-v1 { display:grid; gap:var(--font-size-base); min-width:0; grid-template-columns:minmax(0,1fr); }
+    #rb-mu-v1 [hidden] { display:none!important }
+    #rb-mu-v1 .rb-figure {display:grid; gap:calc(var(--font-size-base) * .55); margin:0}
+    #rb-mu-v1 .rb-pair {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:calc(var(--font-size-base)*.3)}
+    #rb-mu-v1 .rb-track {height:calc(var(--font-size-base)*.83);background:color-mix(in srgb,var(--foreground) 6%,transparent);position:relative}
+    #rb-mu-v1 .rb-bar {position:absolute;inset-block:0;background:var(--viz-series-1)}
+    #rb-mu-v1 .rb-ref {background:var(--muted-foreground)}
+    #rb-mu-v1 .rb-raw {background:color-mix(in srgb,var(--foreground) 32%,transparent)}
+    #rb-mu-v1 .rb-detail {overflow-wrap:anywhere}
+    #rb-mu-v1 .rb-strong {font-weight:500}
+    #rb-mu-v1 .rb-amount {font-variant-numeric:tabular-nums;white-space:nowrap}
+    @media (prefers-reduced-motion:no-preference) {
+      #rb-mu-v1 .rb-ready .rb-bar {transition:width .2s ease,left .2s ease}
+    }
+  </style>
+  <div class="viz-controls">
+    <label class="form-label">Skill · Tiers 1–3<select id="rb-skill" class="form-select"></select></label>
+    <label class="form-label"><span id="rb-choicecaption">Target or single resource</span><select id="rb-item" class="form-select"></select></label>
+  </div>
+  <div class="viz-controls">
+    <label class="form-label" id="rb-bonusfield">Increase per tier
+      <select class="form-select" id="rb-bonus">
+        <option value="10" selected>10 points · standard</option>
+        <option value="15">15 points · test</option>
+        <option value="20">20 points · test</option>
+      </select>
+    </label>
+    <label class="form-label" id="rb-richfield" hidden>Richness
+      <select id="rb-rich" class="form-select"><option value="0">Poor · 0.7×</option><option value="1" selected>Normal · 1.0×</option><option value="2">Enriched · 1.3×</option></select>
+    </label>
+    <label class="form-label"><span id="rb-unitlabel">Batches</span><input class="form-control" id="rb-count" type="number" min="1" max="999" step="1" value="10"></label>
+  </div>
+  <div id="rb-field" class="rb-figure" hidden>
+    <div class="viz-controls">
+      <label class="form-label">Farming model<select id="rb-mode" class="form-select">
+        <option value="field">Field trial</option><option value="reference">Pricing reference · 7 s per unit</option>
+      </select></label>
+      <label class="form-label" id="rb-servicefield">Land and watering<select class="form-select" id="rb-service">
+        <option value="manual">Municipal · by hand</option><option value="paid">Municipal · paid watering</option>
+        <option value="owned">Private · by hand</option><option value="irrigated">Private · irrigation</option>
+      </select></label>
+    </div>
+    <div id="rb-fieldoptions" class="rb-figure">
+      <div class="viz-controls">
+        <label class="form-label">Initial tilling<select class="form-select" id="rb-hoe">
+          <option value="0">Already prepared</option><option value="1">Starter · 1 square</option>
+          <option value="2">Stone · 2 squares</option><option value="4">Metal trial · 4 squares</option>
+          <option value="6">Wide · 6 squares</option><option value="12">Plow trial · 12 squares</option>
+          <option value="24">Machinery trial · 24 squares</option>
+        </select></label>
+        <label class="form-label">Seconds per action<input id="rb-pace" class="form-control" type="number" min="0.1" max="60" step="0.1" value="1"></label>
+      </div>
+      <div id="rb-phases" class="text-small rb-detail" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="viz-controls" id="rb-carepanel" hidden>
+    <label class="form-label"><span id="rb-caretask">Production cycle</span><select id="rb-caremode" class="form-select"></select></label>
+    <label class="form-label" id="rb-feedfield" hidden>Feed per animal (% of sale price)<input id="rb-feed" class="form-control" type="number" min="0" max="100" step="0.5" value="10"></label>
+  </div>
+  <div class="viz-controls" id="rb-extract" hidden>
+    <label class="form-label"><span class="rb-pair">Gathering skill <span id="rb-scoreval"></span></span><input type="range" id="rb-score" class="form-range" min="0" max="100" value="30" step="1"></label>
+  </div>
+  <div id="rb-lodgefield" hidden><label class="form-check"><input id="rb-lodge" type="checkbox" class="form-check-input"><span class="form-check-label">Expedition Lodge</span></label></div>
+  <div class="viz-controls" id="rb-choices" hidden>
+    <label class="form-label">Comparison earnings per 7 s (MU)<input class="form-control" id="rb-peer" type="number" min="0.01" max="100" step="0.01" value="1"></label>
+    <label class="form-label" id="rb-choicefield" hidden><span id="rb-optionlabel">Ingredient</span><select class="form-select" id="rb-choice"></select></label>
+    <label class="form-label" id="rb-lifefield" hidden>Equipment life in batches<input type="number" min="1" max="10000" step="1" value="120" id="rb-life" class="form-control"></label>
+  </div>
+  <div class="viz-controls">
+    <label id="rb-motionfield" class="form-label"><span class="rb-pair">Travel or setup per active step <span id="rb-motionval"></span></span><input type="range" id="rb-motion" class="form-range" min="0" max="10" value="2" step="0.5"></label>
+    <label id="rb-busyfield" class="form-label"><span class="rb-pair">Wait used for other paid work <span id="rb-busyval"></span></span><input type="range" id="rb-busy" class="form-range" min="0" max="100" step="5" value="0"></label>
+  </div>
+  <div id="rb-error" class="text-destructive" role="alert" hidden>Use a valid positive value in each visible number field.</div>
+  <div id="rb-result" class="rb-figure">
+    <div class="rb-pair"><span id="rb-multiplier"></span><span id="rb-premium"></span></div>
+    <div class="rb-pair rb-strong" id="rb-status" aria-live="polite"><span id="rb-delta"></span><span id="rb-total"></span></div>
+    <figure class="rb-figure" id="rb-fig" role="img" aria-label="Hourly earnings">
+      <div class="rb-pair"><span id="rb-ratelabel">Combined net earnings</span><span class="rb-amount" id="rb-rate"></span></div>
+      <div class="rb-track"><div class="rb-bar" id="rb-current"></div></div>
+      <div class="rb-pair"><span id="rb-comp">Tier target</span><span class="rb-amount" id="rb-target"></span></div>
+      <div class="rb-track"><div class="rb-bar rb-ref" id="rb-reference"></div></div>
+      <div id="rb-basegroup" class="rb-figure">
+        <div class="rb-pair"><span>Same score before tier bonus</span><span class="rb-amount" id="rb-rawrate"></span></div>
+        <div class="rb-track"><div class="rb-bar rb-raw" id="rb-raw"></div></div>
+      </div>
+    </figure>
+    <table class="table table-sm">
+      <thead><tr><th scope="col" id="rb-title">Batch</th><th scope="col" class="text-end">MU</th></tr></thead>
+      <tbody id="rb-ledger"></tbody>
+    </table>
+    <div class="text-small text-muted rb-detail" id="rb-note"></div>
+  </div>
+</div>
+<script>
+(()=>{
+  const recipes=[{"n":"Stone","s":"Mining","u":0,"g":1,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Tin ore","s":"Mining","u":20,"g":2,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Iron ore","s":"Mining","u":30,"g":3,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Copper ore","s":"Mining","u":40,"g":4,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Nickel ore","s":"Mining","u":50,"g":5,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Silver ore","s":"Mining","u":60,"g":6,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Gold ore","s":"Mining","u":70,"g":7,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Platinum ore","s":"Mining","u":80,"g":8,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Titanium ore","s":"Mining","u":90,"g":9,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Tungsten ore","s":"Mining","u":100,"g":10,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Pine logs","s":"Logging","u":0,"g":1,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Poplar logs","s":"Logging","u":20,"g":2,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Birch logs","s":"Logging","u":30,"g":3,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Spruce logs","s":"Logging","u":40,"g":4,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Maple logs","s":"Logging","u":50,"g":5,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Ash logs","s":"Logging","u":60,"g":6,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Oak logs","s":"Logging","u":70,"g":7,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Cedar logs","s":"Logging","u":80,"g":8,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Walnut logs","s":"Logging","u":90,"g":9,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Ironwood logs","s":"Logging","u":100,"g":10,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Perch","s":"Fishing","u":0,"g":1,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Bluegill","s":"Fishing","u":20,"g":2,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Trout","s":"Fishing","u":30,"g":3,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Whitefish","s":"Fishing","u":40,"g":4,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Carp","s":"Fishing","u":50,"g":5,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Pike","s":"Fishing","u":60,"g":6,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Bass","s":"Fishing","u":70,"g":7,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Salmon","s":"Fishing","u":80,"g":8,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Chinook","s":"Fishing","u":90,"g":9,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Sturgeon","s":"Fishing","u":100,"g":10,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Rabbit","s":"Hunting","u":0,"g":1,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Wild quail","s":"Hunting","u":20,"g":2,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Duck","s":"Hunting","u":30,"g":3,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Turkey","s":"Hunting","u":40,"g":4,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Goose","s":"Hunting","u":50,"g":5,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Wild goat","s":"Hunting","u":50,"g":5,"t":1,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Deer","s":"Hunting","u":60,"g":6,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Wild boar","s":"Hunting","u":70,"g":7,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Moose","s":"Hunting","u":80,"g":8,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Wild pheasant","s":"Hunting","u":80,"g":8,"t":1,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Elk","s":"Hunting","u":90,"g":9,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Bison","s":"Hunting","u":100,"g":10,"t":1,"A":1,"W":0,"O":0,"inputs":[]},{"n":"Apples","s":"Farming","u":0,"g":1,"t":1,"A":0,"W":1,"O":0,"inputs":[]},{"n":"Wheat","s":"Farming","u":20,"g":2,"t":1,"A":0,"W":1,"O":0,"inputs":[]},{"n":"Flax","s":"Farming","u":30,"g":3,"t":1,"A":0,"W":1,"O":0,"inputs":[]},{"n":"Rice","s":"Farming","u":40,"g":4,"t":1,"A":0,"W":1,"O":0,"inputs":[]},{"n":"Barley","s":"Farming","u":50,"g":5,"t":1,"A":0,"W":1,"O":0,"inputs":[]},{"n":"Watercress","s":"Farming","u":50,"g":5,"t":1,"A":0,"W":1,"O":0,"gate":"Canals and Waterworks","inputs":[]},{"n":"Rye","s":"Farming","u":60,"g":6,"t":1,"A":0,"W":1,"O":0,"inputs":[]},{"n":"Oats","s":"Farming","u":70,"g":7,"t":1,"A":0,"W":1,"O":0,"inputs":[]},{"n":"Lotus root","s":"Farming","u":70,"g":7,"t":1,"A":0,"W":1,"O":0,"gate":"Canals and Waterworks","inputs":[]},{"n":"Corn","s":"Farming","u":80,"g":8,"t":1,"A":0,"W":1,"O":0,"inputs":[]},{"n":"Buckwheat","s":"Farming","u":90,"g":9,"t":1,"A":0,"W":1,"O":0,"inputs":[]},{"n":"Spelt","s":"Farming","u":100,"g":10,"t":1,"A":0,"W":1,"O":0,"inputs":[]},{"n":"Chickens","s":"Animal husbandry","u":0,"g":1,"t":1,"A":0,"W":1,"O":0,"inputs":[]},{"n":"Domestic quail","s":"Animal husbandry","u":20,"g":2,"t":1,"A":0,"W":1,"O":0,"inputs":[]},{"n":"Sheep","s":"Animal husbandry","u":30,"g":3,"t":1,"A":0,"W":1,"O":0,"inputs":[]},{"n":"Pigs","s":"Animal husbandry","u":40,"g":4,"t":1,"A":0,"W":1,"O":0,"inputs":[]},{"n":"Goats","s":"Animal husbandry","u":50,"g":5,"t":1,"A":0,"W":1,"O":0,"inputs":[]},{"n":"Cows","s":"Animal husbandry","u":60,"g":6,"t":1,"A":0,"W":1,"O":0,"inputs":[]},{"n":"Ostrich","s":"Animal husbandry","u":70,"g":7,"t":1,"A":0,"W":1,"O":0,"inputs":[]},{"n":"Pheasants","s":"Animal husbandry","u":80,"g":8,"t":1,"A":0,"W":1,"O":0,"inputs":[]},{"n":"Himalayan sheep","s":"Animal husbandry","u":90,"g":9,"t":1,"A":0,"W":1,"O":0,"inputs":[]},{"n":"Highland Yak","s":"Animal husbandry","u":100,"g":10,"t":1,"A":0,"W":1,"O":0,"inputs":[]},{"n":"Iron ingot","s":"Smelting","u":0,"g":1,"t":2,"A":1,"W":1,"O":1,"inputs":[["Iron ore",1]]},{"n":"Tin ingot","s":"Smelting","u":20,"g":2,"t":2,"A":1,"W":1,"O":1,"inputs":[["Tin ore",1]]},{"n":"Copper ingot","s":"Smelting","u":30,"g":3,"t":2,"A":1,"W":1,"O":1,"inputs":[["Copper ore",1]]},{"n":"Nickel ingot","s":"Smelting","u":40,"g":4,"t":2,"A":1,"W":1,"O":1,"inputs":[["Nickel ore",1]]},{"n":"Silver ingot","s":"Smelting","u":50,"g":5,"t":2,"A":1,"W":1,"O":1,"inputs":[["Silver ore",1]]},{"n":"Gold ingot","s":"Smelting","u":60,"g":6,"t":2,"A":1,"W":1,"O":1,"inputs":[["Gold ore",1]]},{"n":"Platinum ingot","s":"Smelting","u":70,"g":7,"t":2,"A":1,"W":1,"O":1,"inputs":[["Platinum ore",1]]},{"n":"Titanium ingot","s":"Smelting","u":80,"g":8,"t":2,"A":1,"W":1,"O":1,"inputs":[["Titanium ore",1]]},{"n":"Tungsten ingot","s":"Smelting","u":90,"g":9,"t":2,"A":1,"W":1,"O":1,"inputs":[["Tungsten ore",1]]},{"n":"Legendary Alloy","s":"Smelting","u":100,"g":10,"t":2,"A":9,"W":9,"O":1,"inputs":[["Tin ore",1],["Iron ore",1],["Copper ore",1],["Nickel ore",1],["Silver ore",1],["Gold ore",1],["Platinum ore",1],["Titanium ore",1],["Tungsten ore",1]]},{"n":"Stone pestle and clay","s":"Stoneworking","u":0,"g":1,"t":2,"A":1,"W":0,"O":0,"split":["Stone pestle","Clay"],"inputs":[["Stone",1]]},{"n":"Mineral fertilizer","s":"Stoneworking","u":20,"g":2,"t":2,"A":1,"W":0,"O":0,"inputs":[["Stone",1]]},{"n":"Hand mill","s":"Stoneworking","u":30,"g":3,"t":2,"A":2,"W":0,"O":0,"inputs":[["Stone",2]]},{"n":"Stone hoe","s":"Stoneworking","u":50,"g":5,"t":2,"A":1,"W":0,"O":0,"inputs":[["Stone",1]]},{"n":"Building stone","s":"Stoneworking","u":70,"g":7,"t":2,"A":2,"W":0,"O":0,"inputs":[["Stone",2]]},{"n":"Dressed blocks","s":"Stoneworking","u":90,"g":9,"t":2,"A":3,"W":0,"O":0,"inputs":[["Stone",3]]},{"n":"Polished slabs","s":"Stoneworking","u":100,"g":10,"t":2,"A":4,"W":0,"O":0,"inputs":[["Stone",4]]},{"n":"Pine planks","s":"Sawmilling","u":0,"g":1,"t":2,"A":1,"W":0,"O":1,"inputs":[["Pine logs",1]]},{"n":"Poplar boards","s":"Sawmilling","u":20,"g":2,"t":2,"A":1,"W":0,"O":1,"inputs":[["Poplar logs",1]]},{"n":"Birch boards","s":"Sawmilling","u":30,"g":3,"t":2,"A":1,"W":0,"O":1,"inputs":[["Birch logs",1]]},{"n":"Spruce boards","s":"Sawmilling","u":40,"g":4,"t":2,"A":1,"W":0,"O":1,"inputs":[["Spruce logs",1]]},{"n":"Maple boards","s":"Sawmilling","u":50,"g":5,"t":2,"A":1,"W":0,"O":1,"inputs":[["Maple logs",1]]},{"n":"Oak beams","s":"Sawmilling","u":70,"g":7,"t":2,"A":1,"W":0,"O":1,"inputs":[["Oak logs",1]]},{"n":"Walnut boards","s":"Sawmilling","u":90,"g":9,"t":2,"A":1,"W":0,"O":1,"inputs":[["Walnut logs",1]]},{"n":"Ironwood beams","s":"Sawmilling","u":100,"g":10,"t":2,"A":1,"W":0,"O":1,"inputs":[["Ironwood logs",1]]},{"n":"Meadow set","s":"Fletchery","u":0,"g":1,"t":2,"A":1,"W":0,"O":0,"inputs":[["Pine logs",1]]},{"n":"Wooden spoon","s":"Fletchery","u":0,"g":1,"t":2,"A":1,"W":0,"O":0,"inputs":[["Pine logs",1]]},{"n":"River set","s":"Fletchery","u":30,"g":3,"t":2,"A":1,"W":0,"O":0,"inputs":[["Birch logs",1]]},{"n":"Wooden rake","s":"Fletchery","u":30,"g":3,"t":2,"A":1,"W":0,"O":0,"inputs":[["Birch logs",1]]},{"n":"Orchard set","s":"Fletchery","u":50,"g":5,"t":2,"A":1,"W":0,"O":0,"inputs":[["Maple logs",1]]},{"n":"Handle blank","s":"Fletchery","u":50,"g":5,"t":2,"A":1,"W":0,"O":0,"inputs":[["Ash logs",1]]},{"n":"Woodland set","s":"Fletchery","u":70,"g":7,"t":2,"A":1,"W":0,"O":0,"inputs":[["Oak logs",1]]},{"n":"Carved trim","s":"Fletchery","u":70,"g":7,"t":2,"A":1,"W":0,"O":0,"inputs":[["Cedar logs",1]]},{"n":"Highland set","s":"Fletchery","u":90,"g":9,"t":2,"A":1,"W":0,"O":0,"inputs":[["Walnut logs",1]]},{"n":"Walnut panel","s":"Fletchery","u":90,"g":9,"t":2,"A":1,"W":0,"O":0,"inputs":[["Walnut logs",1]]},{"n":"Royal set","s":"Fletchery","u":100,"g":10,"t":2,"A":1,"W":0,"O":0,"inputs":[["Ironwood logs",1]]},{"n":"Ironwood inlay","s":"Fletchery","u":100,"g":10,"t":2,"A":1,"W":0,"O":0,"inputs":[["Ironwood logs",1]]},{"n":"Wheat flour","s":"Milling","u":0,"g":1,"t":2,"A":0,"W":1,"O":0,"inputs":[["Wheat",1]]},{"n":"Barley meal","s":"Milling","u":30,"g":3,"t":2,"A":0,"W":1,"O":0,"inputs":[["Barley",1]]},{"n":"Rice flour","s":"Milling","u":40,"g":4,"t":2,"A":0,"W":1,"O":0,"inputs":[["Rice",1]]},{"n":"Rye flour","s":"Milling","u":50,"g":5,"t":2,"A":0,"W":1,"O":0,"inputs":[["Rye",1]]},{"n":"Rolled oats","s":"Milling","u":60,"g":6,"t":2,"A":0,"W":1,"O":0,"inputs":[["Oats",1]]},{"n":"Cornmeal","s":"Milling","u":70,"g":7,"t":2,"A":0,"W":1,"O":0,"inputs":[["Corn",1]]},{"n":"Buckwheat flour","s":"Milling","u":90,"g":9,"t":2,"A":0,"W":1,"O":0,"inputs":[["Buckwheat",1]]},{"n":"Spelt flour","s":"Milling","u":100,"g":10,"t":2,"A":0,"W":1,"O":0,"inputs":[["Spelt",1]]},{"n":"Cow milk","s":"Dairying","u":0,"g":1,"t":2,"A":1,"W":0,"O":0,"kind":"care","inputs":[["Cows",1]]},{"n":"Goat milk","s":"Dairying","u":30,"g":3,"t":2,"A":1,"W":0,"O":0,"kind":"care","inputs":[["Goats",1]]},{"n":"Sheep milk","s":"Dairying","u":50,"g":5,"t":2,"A":1,"W":0,"O":0,"kind":"care","inputs":[["Sheep",1]]},{"n":"Cream","s":"Dairying","u":70,"g":7,"t":2,"A":2,"W":0,"O":0,"kind":"care","inputs":[["Cows",2]]},{"n":"Butter","s":"Dairying","u":90,"g":9,"t":2,"A":3,"W":0,"O":0,"kind":"care","inputs":[["Cows",3]]},{"n":"Rich milk","s":"Dairying","u":100,"g":10,"t":2,"A":1,"W":0,"O":0,"kind":"care","inputs":[["Highland Yak",1]]},{"n":"Linen thread","s":"Textile production","u":0,"g":1,"t":2,"A":1,"W":1,"O":1,"inputs":[["Flax",1]]},{"n":"Plain linen","s":"Textile production","u":30,"g":3,"t":2,"A":2,"W":2,"O":1,"inputs":[["Flax",2]]},{"n":"Linen cord","s":"Textile production","u":50,"g":5,"t":2,"A":2,"W":2,"O":1,"inputs":[["Flax",2]]},{"n":"Sailcloth","s":"Textile production","u":70,"g":7,"t":2,"A":3,"W":3,"O":1,"inputs":[["Flax",3]]},{"n":"Fine linen","s":"Textile production","u":90,"g":9,"t":2,"A":3,"W":3,"O":1,"inputs":[["Flax",3]]},{"n":"Damask linen","s":"Textile production","u":100,"g":10,"t":2,"A":4,"W":4,"O":1,"inputs":[["Flax",4]]},{"n":"Wool yarn","s":"Textile production","u":0,"g":1,"t":2,"A":1,"W":1,"O":1,"kind":"care","inputs":[["Sheep",1]]},{"n":"Wool cloth","s":"Textile production","u":30,"g":3,"t":2,"A":2,"W":2,"O":1,"kind":"care","inputs":[["Sheep",2]]},{"n":"Felt","s":"Textile production","u":50,"g":5,"t":2,"A":2,"W":2,"O":1,"kind":"care","inputs":[["Sheep",2]]},{"n":"Heavy wool","s":"Textile production","u":70,"g":7,"t":2,"A":3,"W":3,"O":1,"kind":"care","inputs":[["Sheep",3]]},{"n":"Fine wool cloth","s":"Textile production","u":90,"g":9,"t":2,"A":3,"W":3,"O":1,"kind":"care","inputs":[["Himalayan sheep",3]]},{"n":"Patterned wool","s":"Textile production","u":100,"g":10,"t":2,"A":4,"W":4,"O":1,"kind":"care","inputs":[["Himalayan sheep",4]]},{"n":"Chicken portions","s":"Butchery","u":0,"g":1,"t":2,"A":1,"W":0,"O":0,"inputs":[["Chickens",1]]},{"n":"Quail portions","s":"Butchery","u":20,"g":2,"t":2,"A":1,"W":0,"O":0,"inputs":[["Domestic quail",1]]},{"n":"Mutton and hides","s":"Butchery","u":30,"g":3,"t":2,"A":1,"W":0,"O":0,"split":["Mutton","Hide"],"inputs":[["Sheep",1]]},{"n":"Pork cuts","s":"Butchery","u":40,"g":4,"t":2,"A":1,"W":0,"O":0,"inputs":[["Pigs",1]]},{"n":"Goat cuts and hides","s":"Butchery","u":50,"g":5,"t":2,"A":1,"W":0,"O":0,"split":["Goat cuts","Hide"],"inputs":[["Goats",1]]},{"n":"Beef and hides","s":"Butchery","u":70,"g":7,"t":2,"A":1,"W":0,"O":0,"split":["Beef","Hide"],"inputs":[["Cows",1]]},{"n":"Ostrich cuts","s":"Butchery","u":70,"g":7,"t":2,"A":1,"W":0,"O":0,"inputs":[["Ostrich",1]]},{"n":"Pheasant portions","s":"Butchery","u":80,"g":8,"t":2,"A":1,"W":0,"O":0,"inputs":[["Pheasants",1]]},{"n":"Prime beef","s":"Butchery","u":90,"g":9,"t":2,"A":1,"W":0,"O":0,"inputs":[["Cows",1]]},{"n":"Highland beef and hides","s":"Butchery","u":100,"g":10,"t":2,"A":1,"W":0,"O":0,"split":["Highland beef","Hide"],"inputs":[["Highland Yak",1]]},{"n":"Rabbit cuts and pelts","s":"Butchery","u":0,"g":1,"t":2,"A":1,"W":0,"O":0,"split":["Rabbit cuts","Pelt"],"inputs":[["Rabbit",1]]},{"n":"Wild quail portions","s":"Butchery","u":20,"g":2,"t":2,"A":1,"W":0,"O":0,"inputs":[["Wild quail",1]]},{"n":"Duck portions","s":"Butchery","u":30,"g":3,"t":2,"A":1,"W":0,"O":0,"inputs":[["Duck",1]]},{"n":"Turkey portions","s":"Butchery","u":40,"g":4,"t":2,"A":1,"W":0,"O":0,"inputs":[["Turkey",1]]},{"n":"Boar cuts and hides","s":"Butchery","u":50,"g":5,"t":2,"A":1,"W":0,"O":0,"split":["Boar cuts","Hide"],"inputs":[["Wild boar",1]]},{"n":"Wild goat cuts and hides","s":"Butchery","u":50,"g":5,"t":2,"A":1,"W":0,"O":0,"split":["Wild goat cuts","Hide"],"gate":"Expedition Lodge","inputs":[["Wild goat",1]]},{"n":"Venison and hides","s":"Butchery","u":70,"g":7,"t":2,"A":1,"W":0,"O":0,"split":["Venison","Hide"],"inputs":[["Deer",1]]},{"n":"Wild pheasant portions","s":"Butchery","u":80,"g":8,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[["Wild pheasant",1]]},{"n":"Moose cuts and hides","s":"Butchery","u":80,"g":8,"t":2,"A":1,"W":0,"O":0,"split":["Moose cuts","Hide"],"inputs":[["Moose",1]]},{"n":"Elk cuts and hides","s":"Butchery","u":90,"g":9,"t":2,"A":1,"W":0,"O":0,"split":["Elk cuts","Hide"],"inputs":[["Elk",1]]},{"n":"Bison cuts and hides","s":"Butchery","u":100,"g":10,"t":2,"A":1,"W":0,"O":0,"split":["Bison cuts","Hide"],"inputs":[["Bison",1]]},{"n":"Dried perch","s":"Food preservation","u":0,"g":1,"t":2,"A":0,"W":2,"O":1,"inputs":[["Perch",1]]},{"n":"Dried bluegill","s":"Food preservation","u":20,"g":2,"t":2,"A":0,"W":2,"O":1,"inputs":[["Bluegill",1]]},{"n":"Salted trout","s":"Food preservation","u":30,"g":3,"t":2,"A":0,"W":2,"O":1,"inputs":[["Trout",1]]},{"n":"Pickled carp","s":"Food preservation","u":50,"g":5,"t":2,"A":0,"W":2,"O":1,"inputs":[["Carp",1]]},{"n":"Pickled pike","s":"Food preservation","u":60,"g":6,"t":2,"A":0,"W":2,"O":1,"inputs":[["Pike",1]]},{"n":"Smoked salmon","s":"Food preservation","u":70,"g":7,"t":2,"A":0,"W":2,"O":1,"inputs":[["Salmon",1]]},{"n":"Dried bass","s":"Food preservation","u":70,"g":7,"t":2,"A":0,"W":2,"O":1,"inputs":[["Bass",1]]},{"n":"Cured whitefish","s":"Food preservation","u":90,"g":9,"t":2,"A":0,"W":2,"O":1,"inputs":[["Whitefish",1]]},{"n":"Smoked Chinook","s":"Food preservation","u":90,"g":9,"t":2,"A":0,"W":2,"O":1,"inputs":[["Chinook",1]]},{"n":"Sturgeon reserve","s":"Food preservation","u":100,"g":10,"t":2,"A":0,"W":2,"O":1,"inputs":[["Sturgeon",1]]},{"n":"Dried rabbit","s":"Food preservation","u":0,"g":1,"t":2,"A":0,"W":2,"O":1,"inputs":[["Rabbit",1]]},{"n":"Smoked wild quail","s":"Food preservation","u":20,"g":2,"t":2,"A":0,"W":2,"O":1,"inputs":[["Wild quail",1]]},{"n":"Salted duck","s":"Food preservation","u":30,"g":3,"t":2,"A":0,"W":2,"O":1,"inputs":[["Duck",1]]},{"n":"Smoked goose","s":"Food preservation","u":50,"g":5,"t":2,"A":0,"W":2,"O":1,"inputs":[["Goose",1]]},{"n":"Dried wild goat","s":"Food preservation","u":50,"g":5,"t":2,"A":0,"W":2,"O":1,"gate":"Expedition Lodge","inputs":[["Wild goat",1]]},{"n":"Venison jerky","s":"Food preservation","u":70,"g":7,"t":2,"A":0,"W":2,"O":1,"inputs":[["Deer",1]]},{"n":"Smoked pheasant","s":"Food preservation","u":80,"g":8,"t":2,"A":0,"W":2,"O":1,"gate":"Expedition Lodge","inputs":[["Wild pheasant",1]]},{"n":"Cured elk","s":"Food preservation","u":90,"g":9,"t":2,"A":0,"W":2,"O":1,"inputs":[["Elk",1]]},{"n":"Bison jerky","s":"Food preservation","u":100,"g":10,"t":2,"A":0,"W":2,"O":1,"inputs":[["Bison",1]]},{"n":"Live rabbit","s":"Catching","u":0,"g":1,"t":2,"A":1,"W":0,"O":0,"kind":"encounter","inputs":[["Rabbit",1]]},{"n":"Live wild quail","s":"Catching","u":20,"g":2,"t":2,"A":1,"W":0,"O":0,"inputs":[["Wild quail",1]],"kind":"encounter"},{"n":"Live duck","s":"Catching","u":30,"g":3,"t":2,"A":1,"W":0,"O":0,"kind":"encounter","inputs":[["Duck",1]]},{"n":"Live goose","s":"Catching","u":50,"g":5,"t":2,"A":1,"W":0,"O":0,"kind":"encounter","inputs":[["Goose",1]]},{"n":"Live wild goat","s":"Catching","u":50,"g":5,"t":2,"A":1,"W":0,"O":0,"kind":"encounter","gate":"Expedition Lodge","inputs":[["Wild goat",1]]},{"n":"Live boar","s":"Catching","u":70,"g":7,"t":2,"A":1,"W":0,"O":0,"kind":"encounter","inputs":[["Wild boar",1]]},{"n":"Live wild pheasant","s":"Catching","u":80,"g":8,"t":2,"A":1,"W":0,"O":0,"kind":"encounter","gate":"Expedition Lodge","inputs":[["Wild pheasant",1]]},{"n":"Live elk","s":"Catching","u":90,"g":9,"t":2,"A":1,"W":0,"O":0,"kind":"encounter","inputs":[["Elk",1]]},{"n":"Live bison","s":"Catching","u":100,"g":10,"t":2,"A":1,"W":0,"O":0,"kind":"encounter","inputs":[["Bison",1]]},{"n":"Perch fry","s":"Aquaculture","u":0,"g":1,"t":2,"A":1,"W":1,"O":1,"gate":"Canals and Waterworks","inputs":[["Perch",1]]},{"n":"Bluegill stock","s":"Aquaculture","u":20,"g":2,"t":2,"A":1,"W":1,"O":1,"inputs":[["Bluegill",1]],"gate":"Canals and Waterworks"},{"n":"Trout stock","s":"Aquaculture","u":30,"g":3,"t":2,"A":1,"W":1,"O":1,"gate":"Canals and Waterworks","inputs":[["Trout",1]]},{"n":"Carp stock","s":"Aquaculture","u":50,"g":5,"t":2,"A":1,"W":1,"O":1,"gate":"Canals and Waterworks","inputs":[["Carp",1]]},{"n":"Salmon stock","s":"Aquaculture","u":70,"g":7,"t":2,"A":1,"W":1,"O":1,"gate":"Canals and Waterworks","inputs":[["Salmon",1]]},{"n":"Whitefish stock","s":"Aquaculture","u":90,"g":9,"t":2,"A":1,"W":1,"O":1,"gate":"Canals and Waterworks","inputs":[["Whitefish",1]]},{"n":"Sturgeon stock","s":"Aquaculture","u":100,"g":10,"t":2,"A":1,"W":1,"O":1,"gate":"Canals and Waterworks","inputs":[["Sturgeon",1]]},{"n":"Beryllium","s":"Deep Mining","u":0,"g":1,"t":2,"A":2,"W":0,"O":1,"gate":"Mountain Mines","inputs":[]},{"n":"Magnesium","s":"Deep Mining","u":20,"g":2,"t":2,"A":2,"W":0,"O":1,"gate":"Mountain Mines","inputs":[]},{"n":"Radium","s":"Deep Mining","u":30,"g":3,"t":2,"A":2,"W":0,"O":1,"gate":"Mountain Mines","inputs":[]},{"n":"Vanadium","s":"Deep Mining","u":40,"g":4,"t":2,"A":2,"W":0,"O":1,"gate":"Mountain Mines","inputs":[]},{"n":"Chromium","s":"Deep Mining","u":50,"g":5,"t":2,"A":2,"W":0,"O":1,"gate":"Mountain Mines","inputs":[]},{"n":"Cobalt","s":"Deep Mining","u":60,"g":6,"t":2,"A":2,"W":0,"O":1,"gate":"Mountain Mines","inputs":[]},{"n":"Molybdenum","s":"Deep Mining","u":70,"g":7,"t":2,"A":2,"W":0,"O":1,"gate":"Mountain Mines","inputs":[]},{"n":"Palladium","s":"Deep Mining","u":80,"g":8,"t":2,"A":2,"W":0,"O":1,"gate":"Mountain Mines","inputs":[]},{"n":"Osmium","s":"Deep Mining","u":90,"g":9,"t":2,"A":2,"W":0,"O":1,"gate":"Mountain Mines","inputs":[]},{"n":"Iridium","s":"Deep Mining","u":100,"g":10,"t":2,"A":2,"W":0,"O":1,"gate":"Mountain Mines","inputs":[]},{"n":"Iron nails","s":"Blacksmithing","u":0,"g":1,"t":3,"A":2,"W":1,"O":2,"inputs":[["Iron ingot",1]]},{"n":"Tin cup","s":"Blacksmithing","u":20,"g":2,"t":3,"A":2,"W":1,"O":2,"inputs":[["Tin ingot",1]]},{"n":"Door hinges","s":"Blacksmithing","u":30,"g":3,"t":3,"A":2,"W":1,"O":2,"inputs":[["Iron ingot",1]]},{"n":"Wide hoe","s":"Blacksmithing","u":50,"g":5,"t":3,"A":4,"W":2,"O":2,"inputs":[["Iron ingot",2]]},{"n":"Hand plane","s":"Blacksmithing","u":50,"g":5,"t":3,"A":2,"W":1,"O":2,"inputs":[["Iron ingot",1]]},{"n":"Stone chisel","s":"Blacksmithing","u":70,"g":7,"t":3,"A":2,"W":1,"O":2,"inputs":[["Nickel ingot",1]]},{"n":"Metal fittings","s":"Blacksmithing","u":90,"g":9,"t":3,"A":4,"W":2,"O":2,"inputs":[["Iron ingot",2]]},{"n":"Masterwork tool set","s":"Blacksmithing","u":100,"g":10,"t":3,"A":6,"W":3,"O":2,"inputs":[["Titanium ingot",3]]},{"n":"Iron plate","s":"Alloying","u":0,"g":1,"t":3,"A":2,"W":1,"O":2,"inputs":[["Iron ingot",1]]},{"n":"Cast bracket","s":"Alloying","u":30,"g":3,"t":3,"A":4,"W":2,"O":2,"inputs":[["Iron ingot",1],["Copper ingot",1]]},{"n":"Column base","s":"Alloying","u":50,"g":5,"t":3,"A":4,"W":2,"O":2,"inputs":[["Iron ingot",1],["Nickel ingot",1]]},{"n":"Structural steel","s":"Alloying","u":70,"g":7,"t":3,"A":4,"W":2,"O":2,"inputs":[["Iron ingot",1],["Nickel ingot",1]]},{"n":"Steel beam","s":"Alloying","u":90,"g":9,"t":3,"A":4,"W":2,"O":2,"inputs":[["Iron ingot",1],["Titanium ingot",1]]},{"n":"Reinforced girder","s":"Alloying","u":100,"g":10,"t":3,"A":4,"W":2,"O":2,"inputs":[["Iron ingot",1],["Tungsten ingot",1]]},{"n":"Decorative alloy trim","s":"Alloying","u":0,"g":1,"t":3,"A":4,"W":2,"O":2,"gate":"Mountain Mines","inputs":[["Beryllium",1],["Magnesium",1]]},{"n":"Alloy blank","s":"Alloying","u":30,"g":3,"t":3,"A":4,"W":2,"O":2,"gate":"Mountain Mines","inputs":[["Vanadium",1],["Chromium",1]]},{"n":"Alloy bearing","s":"Alloying","u":50,"g":5,"t":3,"A":4,"W":2,"O":2,"gate":"Mountain Mines","inputs":[["Cobalt",1],["Molybdenum",1]]},{"n":"Weatherproof plate","s":"Alloying","u":70,"g":7,"t":3,"A":4,"W":2,"O":2,"gate":"Mountain Mines","inputs":[["Chromium",1],["Palladium",1]]},{"n":"Lightweight casing","s":"Alloying","u":90,"g":9,"t":3,"A":4,"W":2,"O":2,"gate":"Mountain Mines","inputs":[["Magnesium",1],["Osmium",1]]},{"n":"Precision gear blank","s":"Alloying","u":100,"g":10,"t":3,"A":4,"W":2,"O":2,"gate":"Mountain Mines","inputs":[["Palladium",1],["Iridium",1]]},{"n":"Garden wall","s":"Masonry","u":0,"g":1,"t":3,"A":4,"W":0,"O":1,"inputs":[["Building stone",2]]},{"n":"Stone foundation","s":"Masonry","u":30,"g":3,"t":3,"A":8,"W":0,"O":1,"inputs":[["Building stone",4]]},{"n":"Workshop hearth","s":"Masonry","u":50,"g":5,"t":3,"A":6,"W":0,"O":1,"inputs":[["Building stone",3]]},{"n":"Stone arch","s":"Masonry","u":70,"g":7,"t":3,"A":8,"W":0,"O":1,"inputs":[["Building stone",4]]},{"n":"Bridge pier","s":"Masonry","u":90,"g":9,"t":3,"A":12,"W":0,"O":1,"inputs":[["Dressed blocks",6]]},{"n":"Monument façade","s":"Masonry","u":100,"g":10,"t":3,"A":16,"W":0,"O":1,"inputs":[["Polished slabs",8]]},{"n":"Bowl","s":"Pottery","u":0,"g":1,"t":3,"A":1,"W":1,"O":1,"inputs":[["Clay",1]]},{"n":"Storage jar","s":"Pottery","u":30,"g":3,"t":3,"A":2,"W":2,"O":1,"inputs":[["Clay",2]]},{"n":"Milk jug","s":"Pottery","u":50,"g":5,"t":3,"A":2,"W":2,"O":1,"inputs":[["Clay",2]]},{"n":"Floor tiles","s":"Pottery","u":70,"g":7,"t":3,"A":3,"W":3,"O":1,"inputs":[["Clay",3]]},{"n":"Glazed crock","s":"Pottery","u":90,"g":9,"t":3,"A":2,"W":2,"O":1,"inputs":[["Clay",2]]},{"n":"Decorated tile panel","s":"Pottery","u":100,"g":10,"t":3,"A":4,"W":4,"O":1,"inputs":[["Clay",4]]},{"n":"Pine stool","s":"Carpentry","u":0,"g":1,"t":3,"A":2,"W":0,"O":1,"inputs":[["Pine planks",1]]},{"n":"Poplar crate","s":"Carpentry","u":20,"g":2,"t":3,"A":4,"W":0,"O":1,"inputs":[["Poplar boards",2]]},{"n":"Clamping frame","s":"Carpentry","u":30,"g":3,"t":3,"A":4,"W":0,"O":1,"inputs":[["Birch boards",2]]},{"n":"Spruce chest","s":"Carpentry","u":40,"g":4,"t":3,"A":4,"W":0,"O":1,"inputs":[["Spruce boards",2]]},{"n":"Worktable","s":"Carpentry","u":50,"g":5,"t":3,"A":6,"W":0,"O":1,"inputs":[["Maple boards",3]]},{"n":"Timber frame","s":"Carpentry","u":70,"g":7,"t":3,"A":8,"W":0,"O":1,"inputs":[["Oak beams",4]]},{"n":"Walnut cabinet","s":"Carpentry","u":90,"g":9,"t":3,"A":8,"W":0,"O":1,"inputs":[["Walnut boards",4]]},{"n":"Reinforced frame","s":"Carpentry","u":100,"g":10,"t":3,"A":10,"W":0,"O":1,"inputs":[["Ironwood beams",5]]},{"n":"Tool handle","s":"Carpentry","u":0,"g":1,"t":3,"A":2,"W":0,"O":1,"inputs":[["Handle blank",1]]},{"n":"Stitching clamp","s":"Carpentry","u":30,"g":3,"t":3,"A":2,"W":0,"O":1,"inputs":[["Handle blank",1]]},{"n":"Fitted handle","s":"Carpentry","u":50,"g":5,"t":3,"A":2,"W":0,"O":1,"inputs":[["Handle blank",1]]},{"n":"Trimmed shelf","s":"Carpentry","u":70,"g":7,"t":3,"A":2,"W":0,"O":1,"inputs":[["Carved trim",1]]},{"n":"Paneled chest","s":"Carpentry","u":90,"g":9,"t":3,"A":4,"W":0,"O":1,"inputs":[["Walnut panel",2]]},{"n":"Inlaid cabinet","s":"Carpentry","u":100,"g":10,"t":3,"A":6,"W":0,"O":1,"inputs":[["Ironwood inlay",3]]},{"n":"Wheat bread","s":"Baking","u":0,"g":1,"t":3,"A":1,"W":1,"O":1,"inputs":[["Wheat flour",1]]},{"n":"Barley rolls","s":"Baking","u":30,"g":3,"t":3,"A":1,"W":1,"O":1,"inputs":[["Barley meal",1]]},{"n":"Rice flatbread","s":"Baking","u":40,"g":4,"t":3,"A":1,"W":1,"O":1,"inputs":[["Rice flour",1]]},{"n":"Rye loaf","s":"Baking","u":50,"g":5,"t":3,"A":1,"W":1,"O":1,"inputs":[["Rye flour",1]]},{"n":"Oatcakes","s":"Baking","u":60,"g":6,"t":3,"A":1,"W":1,"O":1,"inputs":[["Rolled oats",1]]},{"n":"Cornbread","s":"Baking","u":70,"g":7,"t":3,"A":1,"W":1,"O":1,"inputs":[["Cornmeal",1]]},{"n":"Buckwheat cakes","s":"Baking","u":90,"g":9,"t":3,"A":1,"W":1,"O":1,"inputs":[["Buckwheat flour",1]]},{"n":"Spelt sourdough","s":"Baking","u":100,"g":10,"t":3,"A":1,"W":1,"O":1,"inputs":[["Spelt flour",1]]},{"n":"Fresh curds","s":"Cheesemaking","u":0,"g":1,"t":3,"A":1,"W":1,"O":1,"inputs":[["Cow milk",1]]},{"n":"Goat cheese","s":"Cheesemaking","u":30,"g":3,"t":3,"A":1,"W":1,"O":1,"inputs":[["Goat milk",1]]},{"n":"Sheep cheese","s":"Cheesemaking","u":50,"g":5,"t":3,"A":1,"W":1,"O":1,"inputs":[["Sheep milk",1]]},{"n":"Cream cheese","s":"Cheesemaking","u":70,"g":7,"t":3,"A":1,"W":1,"O":1,"inputs":[["Cream",1]]},{"n":"Aged wheel","s":"Cheesemaking","u":90,"g":9,"t":3,"A":3,"W":3,"O":1,"inputs":[["Cow milk",3]]},{"n":"Highland reserve","s":"Cheesemaking","u":100,"g":10,"t":3,"A":3,"W":3,"O":1,"inputs":[["Rich milk",3]]},{"n":"Work shirt","s":"Tailoring","u":0,"g":1,"t":3,"A":2,"W":0,"O":1,"kind":"standard","inputs":[["Plain linen",1]],"alt":"Wool cloth"},{"n":"Apron","s":"Tailoring","u":30,"g":3,"t":3,"A":2,"W":0,"O":1,"kind":"standard","inputs":[["Plain linen",1]],"alt":"Wool cloth"},{"n":"Trousers","s":"Tailoring","u":50,"g":5,"t":3,"A":4,"W":0,"O":1,"kind":"standard","inputs":[["Plain linen",2]],"alt":"Wool cloth"},{"n":"Sail","s":"Tailoring","u":70,"g":7,"t":3,"A":6,"W":0,"O":1,"kind":"standard","inputs":[["Sailcloth",3]],"alt":"Heavy wool"},{"n":"Formal coat","s":"Tailoring","u":90,"g":9,"t":3,"A":4,"W":0,"O":1,"kind":"standard","inputs":[["Fine linen",2]],"alt":"Fine wool cloth"},{"n":"Embroidered cloak","s":"Tailoring","u":100,"g":10,"t":3,"A":6,"W":0,"O":1,"kind":"standard","inputs":[["Damask linen",3]],"alt":"Patterned wool"},{"n":"Leather belt","s":"Leatherworking","u":0,"g":1,"t":3,"A":2,"W":0,"O":1,"inputs":[["Hide",1]],"alt":"Pelt"},{"n":"Work gloves","s":"Leatherworking","u":30,"g":3,"t":3,"A":2,"W":0,"O":1,"inputs":[["Hide",1]],"alt":"Pelt"},{"n":"Satchel","s":"Leatherworking","u":50,"g":5,"t":3,"A":4,"W":0,"O":1,"inputs":[["Hide",2]]},{"n":"Bellows","s":"Leatherworking","u":70,"g":7,"t":3,"A":4,"W":0,"O":1,"inputs":[["Hide",2]]},{"n":"Leather fittings","s":"Leatherworking","u":90,"g":9,"t":3,"A":4,"W":0,"O":1,"inputs":[["Hide",2]]},{"n":"Travel trunk","s":"Leatherworking","u":100,"g":10,"t":3,"A":8,"W":0,"O":1,"inputs":[["Hide",4]]},{"n":"Meat broth","s":"Cooking","u":0,"g":1,"t":3,"A":1,"W":1,"O":1,"kind":"standard","inputs":[["Rabbit cuts",1]]},{"n":"Roast cuts","s":"Cooking","u":30,"g":3,"t":3,"A":1,"W":1,"O":1,"kind":"standard","inputs":[["Rabbit cuts",1]]},{"n":"Hearty stew","s":"Cooking","u":50,"g":5,"t":3,"A":2,"W":2,"O":1,"kind":"standard","inputs":[["Rabbit cuts",2]]},{"n":"Braised meat","s":"Cooking","u":70,"g":7,"t":3,"A":2,"W":2,"O":1,"kind":"standard","inputs":[["Rabbit cuts",2]]},{"n":"Spiced roast","s":"Cooking","u":90,"g":9,"t":3,"A":2,"W":2,"O":1,"kind":"standard","inputs":[["Rabbit cuts",2]]},{"n":"Banquet platter","s":"Cooking","u":100,"g":10,"t":3,"A":3,"W":3,"O":1,"kind":"standard","inputs":[["Rabbit cuts",3]]},{"n":"Camp soup","s":"Cooking","u":0,"g":1,"t":3,"A":1,"W":1,"O":1,"kind":"standard","inputs":[["Dried perch",1]]},{"n":"Hash","s":"Cooking","u":30,"g":3,"t":3,"A":1,"W":1,"O":1,"kind":"standard","inputs":[["Dried perch",1]]},{"n":"Chowder","s":"Cooking","u":50,"g":5,"t":3,"A":2,"W":2,"O":1,"kind":"standard","inputs":[["Dried perch",2]]},{"n":"Smoked stew","s":"Cooking","u":70,"g":7,"t":3,"A":2,"W":2,"O":1,"kind":"standard","inputs":[["Dried perch",2]]},{"n":"Spiced casserole","s":"Cooking","u":90,"g":9,"t":3,"A":2,"W":2,"O":1,"kind":"standard","inputs":[["Dried perch",2]]},{"n":"Expedition platter","s":"Cooking","u":100,"g":10,"t":3,"A":3,"W":3,"O":1,"kind":"standard","inputs":[["Dried perch",3]]},{"n":"Raft","s":"Boatbuilding","u":0,"g":1,"t":3,"A":4,"W":2,"O":3,"inputs":[["Pine planks",2]]},{"n":"Punt","s":"Boatbuilding","u":20,"g":2,"t":3,"A":4,"W":2,"O":3,"inputs":[["Poplar boards",2]]},{"n":"Dinghy","s":"Boatbuilding","u":30,"g":3,"t":3,"A":6,"W":3,"O":3,"inputs":[["Birch boards",3]]},{"n":"Canoe","s":"Boatbuilding","u":40,"g":4,"t":3,"A":6,"W":3,"O":3,"inputs":[["Spruce boards",3]]},{"n":"Rowboat","s":"Boatbuilding","u":50,"g":5,"t":3,"A":8,"W":4,"O":3,"inputs":[["Maple boards",4]]},{"n":"Boat hull","s":"Boatbuilding","u":70,"g":7,"t":3,"A":12,"W":6,"O":3,"inputs":[["Oak beams",6]]},{"n":"Fishing boat","s":"Boatbuilding","u":90,"g":9,"t":3,"A":16,"W":8,"O":3,"inputs":[["Oak beams",8]]},{"n":"Reinforced hull","s":"Boatbuilding","u":100,"g":10,"t":3,"A":20,"W":10,"O":3,"inputs":[["Ironwood beams",10]]},{"n":"Mackerel","s":"Deep-sea fishing","u":0,"g":1,"t":3,"A":3,"W":0,"O":3,"gate":"Port + Canals and Waterworks","inputs":[]},{"n":"Cod","s":"Deep-sea fishing","u":30,"g":3,"t":3,"A":3,"W":0,"O":3,"gate":"Port + Canals and Waterworks","inputs":[]},{"n":"Haddock","s":"Deep-sea fishing","u":50,"g":5,"t":3,"A":3,"W":0,"O":3,"gate":"Port + Canals and Waterworks","inputs":[]},{"n":"Halibut","s":"Deep-sea fishing","u":70,"g":7,"t":3,"A":3,"W":0,"O":3,"gate":"Port + Canals and Waterworks","inputs":[]},{"n":"Tuna","s":"Deep-sea fishing","u":90,"g":9,"t":3,"A":3,"W":0,"O":3,"gate":"Port + Canals and Waterworks","inputs":[]},{"n":"Bluefin tuna","s":"Deep-sea fishing","u":100,"g":10,"t":3,"A":3,"W":0,"O":3,"gate":"Port + Canals and Waterworks","inputs":[]},{"n":"Carp and watercress","s":"Aquaculture","trial":1,"g":5,"A":2,"W":3,"O":3,"gate":"Canals and Waterworks","t":2,"inputs":[["Carp stock",1],["Wheat",1]]},{"n":"Pine marten","s":"Catching","forest":"Hunting","u":10,"g":11,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Arctic grayling","s":"Food preservation","forest":"Fishing","u":10,"g":11,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Blue flax","s":"Textile production","forest":"Farming","u":10,"g":11,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Malachite","s":"Stoneworking","forest":"Mining","u":10,"g":11,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Silver fox","s":"Catching","forest":"Hunting","u":20,"g":12,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Golden trout","s":"Food preservation","forest":"Fishing","u":20,"g":12,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Wild madder","s":"Textile production","forest":"Farming","u":20,"g":12,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Lapis lazuli","s":"Stoneworking","forest":"Mining","u":20,"g":12,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Musk deer","s":"Catching","forest":"Hunting","u":30,"g":13,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Marble goby","s":"Food preservation","forest":"Fishing","u":30,"g":13,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Wild indigo","s":"Textile production","forest":"Farming","u":30,"g":13,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Moonstone","s":"Stoneworking","forest":"Mining","u":30,"g":13,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Golden pheasant","s":"Catching","forest":"Hunting","u":40,"g":14,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Peacock bass","s":"Food preservation","forest":"Fishing","u":40,"g":14,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Himalayan nettle","s":"Textile production","forest":"Farming","u":40,"g":14,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Jade","s":"Stoneworking","forest":"Mining","u":40,"g":14,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Eurasian lynx","s":"Catching","forest":"Hunting","u":50,"g":15,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Tiger muskie","s":"Food preservation","forest":"Fishing","u":50,"g":15,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Paper mulberry","s":"Textile production","forest":"Farming","u":50,"g":15,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Fire opal","s":"Stoneworking","forest":"Mining","u":50,"g":15,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Clouded leopard","s":"Catching","forest":"Hunting","u":60,"g":16,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Mandarin fish","s":"Food preservation","forest":"Fishing","u":60,"g":16,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Ramie","s":"Textile production","forest":"Farming","u":60,"g":16,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Star sapphire","s":"Stoneworking","forest":"Mining","u":60,"g":16,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Black panther","s":"Catching","forest":"Hunting","u":70,"g":17,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Redtail catfish","s":"Food preservation","forest":"Fishing","u":70,"g":17,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Golden bamboo","s":"Textile production","forest":"Farming","u":70,"g":17,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Alexandrite","s":"Stoneworking","forest":"Mining","u":70,"g":17,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"White stag","s":"Catching","forest":"Hunting","u":80,"g":18,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Platinum arowana","s":"Food preservation","forest":"Fishing","u":80,"g":18,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Kapok pod","s":"Textile production","forest":"Farming","u":80,"g":18,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]},{"n":"Black diamond","s":"Stoneworking","forest":"Mining","u":80,"g":18,"t":2,"A":1,"W":0,"O":0,"gate":"Expedition Lodge","inputs":[]}];
+  const money=v=>Math.round(v*100)/100;
+  const priceList=points=>{
+    const prices=new Map();
+    return recipes.map(row=>{
+      const multiplier=row.forest?1:(100+(row.t-1)*points)/100;
+      const rate=money(row.g*multiplier);
+      const inputs=row.inputs.map(([n,q])=>[n,q,prices.get(n)]);
+      const material=inputs.reduce((sum,[,q,p])=>sum+q*p,0);
+      const price=row.trial?money(8.9*prices.get("Carp")+prices.get("Watercress")):money(material+row.O+rate*(row.A+row.W));
+      prices.set(row.n,price);
+      if(row.split){
+        prices.set(row.split[0],money(price-1));
+        prices.set(row.split[1],1);
+      }
+      return {...row,inputs,price,multiplier,rate,alt:row.alt?[row.alt,prices.get(row.alt)]:null};
+    });
+  };
+  let records=priceList(10);
+  const root=document.getElementById("rb-mu-v1");
+  const get=id=>root.querySelector("#rb-"+id);
+  const put=(id,v)=>{get(id).textContent=v};
+  const fmt=n=>(Math.abs(n)<0.005?0:Number(n.toFixed(2))).toLocaleString("en-US",{maximumFractionDigits:2});
+  const option=(k,v,el)=>{const o=document.createElement("option");o.value=k;o.textContent=v;el.append(o)};
+  const skill=get("skill"),item=get("item"),choice=get("choice");
+  const targetNames={Mining:["Rocky","Metallic","Radiant"],Logging:["Common","Scarce","Exotic"],Fishing:["Ordinary","Elusive","Exotic"],Hunting:["Ordinary","Elusive","Exotic"]};
+  const bands=[[0,20,30,40],[40,50,60,70,80],[70,80,90,100]];
+  const richnessNames=["Poor","Normal","Enriched"],factors=[.7,1,1.3];
+  function distribution(pool,trade,band,score,richness,lodge){
+    const positions=bands[band];
+    if(score<positions[0])return [];
+    const shares=positions.map((unlock,k)=>k===0||score<unlock?0:[0,.25,.10,.04,.016][k]*(1+(score-unlock)/100)*richness);
+    shares[0]=1-shares.reduce((a,v)=>a+v,0);
+    const results=[];
+    for(const [k,u] of positions.entries()){
+      if(u>score)continue;
+      const group=pool.filter(x=>x.s===trade&&x.u===u&&(!x.gate||lodge&&x.gate==="Expedition Lodge"));
+      group.forEach((x,j)=>results.push({name:x.n,price:x.price,k,j,share:shares[k]/group.length}));
+    }
+    return results;
+  }
+  const isGather=x=>Boolean(x.forest)||Object.hasOwn(targetNames,x.s);
+  const chosen=()=>{
+    if(!item.value.startsWith("band"))return records[Number(item.value)];
+    const band=Number(item.value.slice(4));
+    const base=records.find(x=>x.s===skill.value&&x.u===0);
+    return {...base,n:targetNames[skill.value][band],u:bands[band][0],band,mix:true};
+  };
+  const skills=[0,10,20,30,40,50,95],rates=[50,40,35,30,15,10,0];
+  const slopes=[-1.25,-2/3,-0.5,-0.75,-0.75,-66/197,0];
+  function miss(s){
+    if(s<=0)return 50;
+    if(s>=95)return 0;
+    const k=skills.findIndex(x=>x>s)-1;
+    const h=skills[k+1]-skills[k],t=(s-skills[k])/h,v=1-t;
+    return v*v*((1+2*t)*rates[k]+t*h*slopes[k])+t*t*((1+2*v)*rates[k+1]-v*h*slopes[k+1]);
+  }
+  const quantity=v=>Number(v.toFixed(4)).toLocaleString("en-US",{maximumFractionDigits:4});
+  const line=(label,amount,heavy=false)=>{
+    const tr=document.createElement("tr"),a=document.createElement("td"),b=document.createElement("td");
+    a.className="rb-detail";a.textContent=label;
+    b.className="text-end rb-amount";b.textContent=(item.value.startsWith("band")||careActive(chosen()))?quantity(amount):fmt(amount);
+    if(heavy)tr.className="rb-strong";
+    tr.append(a,b);get("ledger").append(tr);
+  };
+  const stages={"Wheat":[2],"Apples":[30,"W",30],"Flax":[5,"W",5],"Rice":[10,"W",5],"Barley":[5,"W",10,"F",5],"Watercress":[10,"F",5],"Rye":[10,"F",20],"Oats":[10,"W",15,"F",10],"Lotus root":[20,"F",20,"F",20],"Corn":[10,"W",15,"F",10,"W",10],"Buckwheat":[20,"F",30,"W",40],"Spelt":[15,"W",30,"F",30,"W",30,"F",15]};
+  function farmRun(x,n,busy,pace=1,auto=false,privateField=false,extra=0,units=1,hoe=0,peer=x.g){
+  const recipe=stages[x.n],tree=x.n==="Apples",g=x.g,fruit=tree?5:1,cycles=tree?5:1;
+  const sequence=tree?[60,"W",60,"H",...Array.from({length:4},()=>[...recipe,"H"]).flat()]:[...recipe,"H"];
+  const till=hoe?Math.ceil(n/hoe)*pace:0;
+  let ready=Array.from({length:n},(_,k)=>till+(k+1)*pace),end=ready[n-1],hands=end,water=0,fert=0;
+  for(const step of sequence){
+    if(typeof step==="number"){ready=ready.map(t=>t+step*60);continue;}
+    if(step==="W"){water++;if(auto)continue;}
+    if(step==="F")fert++;
+    const start=end+extra;
+    end=start;
+    for(let k=0;k<n;k++) {end=Math.max(end,ready[k])+pace;ready[k]=end;}
+    hands+=n*pace;
+  }
+  const sales=g*fruit*n*cycles*units, rent=privateField?0:n*fruit*g*.1,
+    waterFee=water*n*(auto?1.1:privateField?0:.1), feed=fert*n*.4, 
+    farm=sales-rent-waterFee-feed,other=(end-hands)*busy/100*peer/7,net=farm+other,base=3600*peer/7,gap=100*(net*7/peer/end-1);
+  return {n,tree,water,fert,sales,rent,waterFee,feed,farm,other,net,end,hands,wait:end-hands,base,gap,rate:3600*net/end}
+}
+  function displayField(x,n,busy,peer){
+    const service=get("service").value,own=service==="owned"||service==="irrigated";
+    const auto=service==="paid"||service==="irrigated";
+    const pace=Number(get("pace").value),hoe=Number(get("hoe").value);
+    const test=farmRun(x,n,busy,pace,auto,own,0,1,hoe,peer);
+    const {tree,net,rate,base,gap,hands,end,wait,sales,rent,waterFee,feed,other,farm}=test;
+    const actions=stages[x.n].map(v=>v==="W"?"water":v==="F"?"fertilize":v+" min").join(" → ");
+    put("phases",(tree?"First pick after 60 min → water → 60 min. Next four cycles · ":"")+actions+" → "+(tree?"pick":"harvest")+(x.gate?" · "+x.gate:""));
+    put("busyval",busy+"%");
+    put("multiplier",x.n+" · Farming "+x.u+" · at unlock");
+    put("premium",tree?"5 harvests · 5 apples per tree each":"1 unit per square · seeds recovered");
+    put("delta",(gap>.005?"+":"")+fmt(gap)+"% vs. reference");
+    put("total",fmt(net)+" MU in "+fmt(end)+" s");
+    put("rate",fmt(rate)+" MU/hour");put("target",fmt(base)+" MU/hour");
+    put("ratelabel","Field trial with other work");
+    put("comp",Math.abs(peer-x.g)<.000001?"Tier 1 pricing reference":"Custom reference");
+    get("basegroup").hidden=true;
+    const low=Math.min(0,rate),span=Math.max(rate,base)-low;
+    for(const [key,val] of [["current",rate],["reference",base]]){
+      get(key).style.width=100*Math.abs(val)/span+"%";
+      get(key).style.left=100*(Math.min(0,val)-low)/span+"%";
+    }
+    get("fig").setAttribute("aria-label","Field trial "+fmt(rate)+" versus "+fmt(base)+" MU per hour");
+    get("ledger").replaceChildren();
+    put("title",x.n+" · trial costs and returns");
+    line("Crop sales · "+fmt(n*(tree?25:1))+" × "+fmt(x.g),sales);
+    if(rent)line("Municipal planting", -rent);
+    if(waterFee)line(auto?"Watering service incl. water":"Barrel water",-waterFee);
+    if(feed)line("Fertilizer used",-feed);
+    line("Crop proceeds after field fees",farm,true);
+    line("Other work · "+fmt(wait*busy/100)+" s",other);
+    line("Combined proceeds",net,true);
+    put("note",fmt(hands)+" s active · "+fmt(wait)+" s free · one planting · excludes wear, capital costs and travel");
+  }
+  const pens={"Chickens":[5,[100]],"Domestic quail":[5,[125]],"Sheep":[5,[60,90]],"Pigs":[15,[75,105]],"Goats":[15,[90,120]],"Cows":[15,[100,130]],"Ostrich":[25,[60,90,120]],"Pheasants":[25,[75,100,120]],"Himalayan sheep":[25,[90,110,120]],"Highland Yak":[25,[90,120,145]]};
+  const pondYields={"Perch fry":12.7,"Bluegill stock":10.7,"Trout stock":301/30,"Carp stock":9.5,"Salmon stock":8.2375,"Whitefish stock":19.325,"Sturgeon stock":9.1};
+  const hasPen=x=>x.s==="Animal husbandry"&&Object.hasOwn(pens,x.n);
+  const hasPond=x=>x.s==="Aquaculture"&&Object.hasOwn(pondYields,x.n);
+  const careActive=x=>(hasPen(x)||hasPond(x))&&get("caremode").value==="cycle";
+  const miningBand=u=>u<40?0:u<70?1:2;
+  function miningRef(u){
+    const choices=distribution(records,"Mining",miningBand(u),u,1,false);
+    return (1-miss(u)/100)*choices.reduce((sum,v)=>sum+v.price*v.share,0);
+  }
+  function careRun(x,n,busy,peer,travel,feedPct,life){
+    const pen=hasPen(x),delays=pen?pens[x.n][1]:[21],loops=pen?1:n;
+    const hands=(delays.length+1)*(5+travel)*loops;
+    const wait=delays.reduce((a,b)=>a+b,0)*loops,seconds=hands+wait;
+    const units=pen?n:pondYields[x.n]*n,unitPrice=pen?x.price:x.inputs[0][2];
+    const sales=unitPrice*units,feed=pen?x.price*n*feedPct/100:n*records.find(r=>r.n==="Wheat").price;
+    const stock=pen?0:x.price*n,wear=pen?0:n*120/life;
+    const own=sales-feed-stock-wear,other=wait*busy/100*peer/7;
+    const net=own+other,rate=net*3600/seconds,base=peer*3600/7,gap=100*(rate/base-1);
+    return {pen,delays,hands,wait,seconds,units,unitPrice,sales,feed,stock,wear,own,other,net,rate,base,gap};
+  }
+  function displayCare(x,n,busy,peer){
+    const travel=Number(get("motion").value),feedPct=Number(get("feed").value);
+    const run=careRun(x,n,busy,peer,travel,feedPct,Number(get("life").value));
+    const {pen,delays,hands,wait,seconds,units,unitPrice,sales,feed,stock,wear,own,other,net,rate,base,gap}=run;
+    const custom=Math.abs(peer-(pen?miningRef(x.u):x.rate))>0.000001;
+    put("motionval",fmt(travel)+" s");put("busyval",busy+"%");
+    put("multiplier",x.s+" "+x.u+" · "+x.n);
+    put("premium",pen?n+" of "+pens[x.n][0]+" places":quantity(units)+" fish on average");
+    put("delta",(gap>.004999?"+":"")+fmt(gap)+"% vs. comparison");
+    put("total",fmt(net)+" MU in "+fmt(seconds)+" s");
+    put("rate",fmt(rate)+" MU/hour");put("target",fmt(base)+" MU/hour");
+    put("ratelabel",busy?"Combined net earnings":pen?"Pen earnings":"Pond earnings");
+    put("comp",custom?"Custom comparison":pen?"Mining "+x.u+" · Normal "+targetNames.Mining[miningBand(x.u)]:"Tier 2 target");
+    get("basegroup").hidden=true;
+    const low=Math.min(0,rate),span=Math.max(rate,base)-low;
+    for(const [key,val] of [["current",rate],["reference",base]]){
+      get(key).style.width=100*Math.abs(val)/span+"%";
+      get(key).style.left=100*(Math.min(0,val)-low)/span+"%";
+    }
+    get("fig").setAttribute("aria-label",x.n+" trial "+fmt(rate)+" versus "+fmt(base)+" MU per hour");
+    get("ledger").replaceChildren();
+    put("title",pen?"One pen cycle":"Pond · "+n+(n===1?" harvest":" successive harvests"));
+    line((pen?"Young animals":x.inputs[0][0]+" · average")+" · "+quantity(units)+" × "+fmt(unitPrice),sales);
+    if(!pen)line("Prepared stock · "+n+" × "+fmt(x.price),-stock);
+    line(pen?"Feed and water · "+fmt(feedPct)+"%":"Wheat feed · "+n+" × "+fmt(feed/n),-feed);
+    if(!pen)line("Pond wear",-wear);
+    line((pen?"Pen":"Pond")+" alone · "+fmt(own*3600/seconds)+" MU/hour",own,true);
+    line("Other work · "+fmt(wait*busy/100)+" s",other);
+    line("Combined net",net,true);
+    const schedule=delays.map((v,i)=>["","water → ","feed → "][i]+v+" s").join(" → ");
+    put("note",(pen?"Feed → "+schedule+" → collect":"Fishing 80 · Waterworks · 1 prepared batch + wheat → 21 s → collect")+" · "+fmt(hands)+" s active · "+fmt(wait)+" s waiting"+(pen?" · setup excluded":" · average yield"));
+  }
+  function cookingOptions(x){
+    if(x.s!=="Cooking")return [];
+    const cost=new Map(),meats=[],fish=[],game=[];
+    const add=(label,price)=>{cost.set(label,money(price));return label};
+    const dry=records.find(r=>r.n==="Dried perch");
+    for(const row of records){
+      const name=add(row.n,row.price);
+      if(row.s==="Butchery"){
+        meats.push(row.split?add(row.split[0],row.price-1):name);
+      }
+      if(row.s==="Fishing"||row.s==="Deep-sea fishing"){
+        fish.push(add("Basic dried "+row.n.toLowerCase(),row.price+dry.O+dry.rate*(dry.A+dry.W)));
+      }
+    }
+    for(const row of records.filter(z=>!z.forest&&z.s==="Food preservation"&&z!==dry)){
+      const raw=records.find(z=>z.n===row.inputs[0][0]);
+      (raw.s==="Fishing"?fish:game).push(row.n);
+    }
+    const result=[];
+    function batch(label,...items){
+      const amounts=new Map();
+      for(const name of items)amounts.set(name,(amounts.get(name)||0)+1);
+      const inputs=[...amounts].map(([name,q])=>[name,q,cost.get(name)]);
+      const A=items.length,W=A;
+      const price=money(inputs.reduce((s,[,q,p])=>s+p*q,0)+x.O+x.rate*(A+W));
+      result.push({label,inputs,A,W,price});
+    }
+    if(x.n==="Hearty stew"){
+      batch("Basic · 2 rabbit cuts","Rabbit cuts","Rabbit cuts");
+      batch("Farmer’s · beef + corn","Beef","Corn");
+      batch("Hunter’s · venison + watercress","Venison","Watercress");
+      batch("Highland · Highland beef + lotus root","Highland beef","Lotus root");
+      return result;
+    }
+    const all=fish.concat(game);
+    const options=x.inputs[0][0]==="Rabbit cuts"?["Rabbit cuts",...meats.filter(n=>n!=="Rabbit cuts")]:
+      x.n==="Chowder"?fish:x.n==="Smoked stew"?["Basic dried perch",...all.filter(n=>n.startsWith("Smoked "))]:all;
+    const qty=x.inputs[0][1];
+    for(const name of options)batch((qty===1?"":qty+" × ")+name,...Array(qty).fill(name));
+    if(x.n==="Camp soup"){
+      batch("Basic dried perch + watercress","Basic dried perch","Watercress");
+      batch("Basic dried perch + lotus root","Basic dried perch","Lotus root");
+    }
+    return result;
+  }
+  const update=()=>{
+    const baseItem=chosen(),variation=cookingOptions(baseItem)[Number(choice.value)];
+    const x=variation?{...baseItem,...variation}:baseItem,gather=isGather(x);
+    const field=x.s==="Farming"&&get("mode").value==="field";
+    const care=careActive(x),pen=care&&hasPen(x);
+    const invalid=["count","peer",...(pen?["feed"]:[]),...(field?["pace"]:[]),...(x.O?["life"]:[])].some(id=>get(id).value===""||!get(id).checkValidity());
+    get("result").hidden=invalid;get("error").hidden=!invalid;
+    if(invalid)put("error",pen?"Enter 1–"+pens[x.n][0]+" occupied places, a feed percentage from 0 to 100 and a positive comparison rate.":"Use a valid positive value in each visible number field.");
+    if(invalid)return;
+    const count=Number(get("count").value),peer=Number(get("peer").value);
+    if(care){displayCare(x,count,Number(get("busy").value),peer);return;}
+    if(field){displayField(x,count,Number(get("busy").value),peer);return;}
+    const score=Number(get("score").value),fail=gather?miss(score):0,good=count*(1-fail/100);
+    if(gather){
+      const label=score+" / 100 · "+Number(fail.toFixed(3))+"% empty";
+      put("scoreval",label);
+      get("score").setAttribute("aria-valuetext",label);
+    }
+    const travel=Number(get("motion").value),busy=Number(get("busy").value);
+    const parts=x.inputs.map(v=>v.slice());
+    if(x.n==="Dried perch"){
+      const fish=records.find(r=>r.n===choice.value&&(r.s==="Fishing"||r.s==="Deep-sea fishing"));
+      if(fish)parts[0]=[fish.n,1,fish.price];
+    }
+    if(x.alt&&choice.value==="other"){
+      const last=parts[parts.length-1];last[0]=x.alt[0];last[2]=x.alt[1];
+    }
+    const cost=money(parts.reduce((sum,v)=>sum+v[1]*v[2],0));
+    const standardMaterials=money(x.inputs.reduce((sum,v)=>sum+v[1]*v[2],0));
+    const offer=money(x.price+cost-standardMaterials);
+    const charge=x.O?x.O*120/Number(get("life").value):0;
+    const active=count*x.A*(5+travel),wait=count*x.W*7,seconds=active+wait;
+    const second=wait*busy/100*peer/7;
+    const rich=Number(get("rich").value);
+    const finds=x.mix?distribution(records,x.s,x.band,score,factors[rich],get("lodge").checked):[];
+    const earnings=x.mix?finds.reduce((sum,r)=>sum+r.price*r.share,0):money(offer-cost);
+    const net=good*earnings-count*charge+second;
+    const hourly=3600*net/seconds,base=3600*peer/7;
+    const gap=100*(hourly/base-1);
+    put("motionval",fmt(travel)+" s");put("busyval",busy+"%");
+    const custom=Math.abs(peer-x.rate)>.000001;
+    put("ratelabel",gather?"Expected sales before expenses":"Combined net earnings");
+    put("comp",custom?"Custom comparison":x.mix?"Pricing reference · 1 MU per 7 s":gather?x.n+" · 1 unit per 7 s":"Tier "+x.t+" target");
+    put("multiplier",gather?x.s+" "+score+" · "+quantity(good)+" expected finds":"Tier "+x.t+" · "+x.multiplier.toFixed(2)+"× work · score "+(x.trial?50:x.u??x.g*10));
+    put("premium",gather?quantity(count-good)+" expected misses":"Tier bonus +"+fmt((x.rate-x.g)*(x.A+x.W)*count)+" MU");
+    put("delta",(gap>.0049999?"+":"")+fmt(gap)+"% · "+(custom||gather?"vs. comparison":Math.abs(gap)<=5.0000001?"Within 5%":gap>0?"Above target":"Below target"));
+    put("total",(x.mix?quantity(net):fmt(net))+" MU in "+fmt(seconds)+" s");
+    put("rate",fmt(hourly)+" MU/hour");put("target",fmt(base)+" MU/hour");
+    const raw=3600*x.g/7;
+    put("rawrate",fmt(raw)+" MU/hour");
+    const showBonus=x.t>1&&!x.forest;
+    get("basegroup").hidden=!showBonus;
+    const low=Math.min(0,hourly),scale=Math.max(base,hourly,showBonus?raw:0)-low;
+    for(const [label,v] of [["current",hourly],["reference",base],["raw",showBonus?raw:0]]){
+      get(label).style.width=100*Math.abs(v)/scale+"%";
+      get(label).style.left=100*(Math.min(0,v)-low)/scale+"%";
+    }
+    get("fig").setAttribute("aria-label",(gather?"Expected sales ":"Combined net ")+fmt(hourly)+" versus "+fmt(base)+" MU per hour"+(showBonus?", before tier bonus "+fmt(raw)+" MU per hour":""));
+    get("ledger").replaceChildren();
+    put("title",x.mix?richnessNames[rich]+" · "+x.n+" · expected sales":x.trial?"Aquaponics trial · one bed":(x.n==="Dried perch"?"Basic dried fish · "+parts[0][0]:x.n)+" · "+fmt(offer)+" MU each");
+    if(x.mix){
+      for(const r of finds){
+        const amount=good*r.share;
+        line(r.name+" · "+quantity(amount)+" × "+fmt(r.price)+" MU",amount*r.price);
+      }
+    }else if(gather)line(quantity(good)+" expected finds at "+fmt(offer)+" MU",offer*good);
+    else line(x.trial?fmt(8.9*count)+" carp and "+count+" watercress on average":"Village sales"+" × "+count,offer*count);
+    for(const [n,q,p] of parts){
+      const suffix=x.kind==="care"?" care":x.kind==="encounter"?" encounter":"";
+      line(fmt(q*count)+" × "+n+suffix+" at "+fmt(p),-p*q*count);
+    }
+    if(x.O)line("Equipment wear on "+fmt(x.O*120)+" MU",-charge*count);
+    if(wait)line("Other work at comparison rate · "+fmt(wait*busy/100)+" s",second);
+    line(gather?"Expected gross sales":"Combined net",net,true);
+    const detail=gather?[x.mix?quantity(earnings)+" MU per successful find":"Single output · each success yields "+x.n.toLowerCase(),fmt(count)+(count===1?" attempt":" attempts")+" including travel","Tool wear excluded"]:[fmt(active)+" s active incl. travel",fmt(wait)+" s waiting"];
+    if(x.split)detail.push(x.split[0]+" "+fmt(offer-1)+" MU + "+x.split[1]+" 1 MU per batch");
+    if(!x.trial&&!x.forest&&x.t>1)detail.push("Same offer for all Apparent Quality grades");
+    if(x.gate)detail.push(x.gate);
+    if(x.forest)detail.unshift("Special forest · Sale only · "+x.forest+" 80 + "+x.s+" "+x.u);
+    if(x.s==="Farming")detail.unshift("Pricing reference only · excludes field timers and fees");
+    if(hasPen(x))detail.unshift("Pricing reference only · excludes pen time and feed");
+    if(hasPond(x))detail.unshift("Prepare stock · Fishing "+Math.max(80,x.u)+" · Aquaculture "+x.u+" · 1 matching fish");
+    if(x.trial)detail.unshift("Aquaponics · Fishing 80 · Aquaculture 50 · No Farming required");
+    if(x.s==="Cooking")detail.push((baseItem.inputs[0][0]==="Dried perch"?"Food preservation ":"Butchery ")+Math.max(x.u,80)+" · Cooking "+x.u);
+    if(x.s==="Leatherworking")detail.push(x.alt?"Any hide or pelt":"Any Butchery hide");
+    if(x.s==="Tailoring")detail.push("Either route · one fabric per batch");
+    if(x.s==="Fletchery"&&x.n.endsWith(" set"))detail.push("Named wood required");
+    if(x.kind==="care")detail.unshift("Processing only · care replaces the young animal sale · adult kept");
+    if(!x.mix && (x.s==="Fishing" || x.s==="Deep-sea fishing")){
+      const dry=records.find(r=>r.n==="Dried perch");
+      const basic=money(offer+dry.O+dry.rate*(dry.A+dry.W));
+      detail.unshift("Raw · "+fmt(basic)+" min per fish · basic dried · "+fmt(4*basic)+" min");
+    }
+    if(x.n==="Dried perch"){
+      detail.unshift("Raw · "+fmt(offer)+" min · basic dried · "+fmt(offer*4)+" min per fish");
+      if(records.find(r=>r.n===parts[0][0])?.s==="Deep-sea fishing")detail.push("Ocean fish · trade or catch via Waterworks and Port");
+    }else if(!x.forest&&(["Food preservation","Baking","Dairying","Cheesemaking","Cooking"].includes(x.s)||["Apples","Watercress","Lotus root","Corn"].includes(x.n)))detail.unshift(fmt(offer*4)+" min of nourishment per unit");
+    if(x.n==="Mineral fertilizer")detail.unshift("Trial bag · 10 squares");
+    put("note",detail.join(" · "));
+  };
+  let previousMix="";
+  let careGroup="";
+  const selectItem=()=>{
+    const x=chosen(),gather=isGather(x);
+    const plant=x.s==="Farming",field=plant&&get("mode").value==="field";
+    const group=hasPen(x)?"pen":hasPond(x)?"pond":"";
+    const cm=get("caremode");
+    get("carepanel").hidden=!group;
+    if(group!==careGroup){
+      cm.replaceChildren();
+      if(group==="pen"){
+        put("caretask","Animal husbandry model");
+        option("cycle","Pen trial",cm);option("reference","Pricing reference · 7 s per unit",cm);
+      }else if(group==="pond"){
+        put("caretask","Aquaculture model");
+        option("reference","Prepare stock",cm);option("cycle","Pond harvest",cm);
+      }
+      careGroup=group;
+    }
+    const care=careActive(x),pen=care&&group==="pen";
+    get("feedfield").hidden=!pen;
+    get("count").max=pen?pens[x.n][0]:999;
+    get("peer").step=pen?"any":"0.01";
+    get("field").hidden=!plant;
+    get("fieldoptions").hidden=!field;get("servicefield").hidden=!field;
+    const comparing=x.mix&&previousMix===x.s;
+    previousMix=x.mix?x.s:"";
+    if(!comparing)get("count").value=pen?pens[x.n][0]:field?100:gather||x.n==="Apples"||x.n==="Wheat"?10:1;
+    put("choicecaption",gather?"Target or single resource":"Output");
+    put("unitlabel",pen?"Occupied places (1–"+pens[x.n][0]+")":care?"Pond cycles":field?(x.n==="Apples"?"Trees":"Planted squares"):plant?"Units":gather?"Attempts":"Batches");
+    get("extract").hidden=!gather;
+    get("bonusfield").hidden=gather||plant||hasPen(x);
+    get("richfield").hidden=!x.mix;
+    get("lodgefield").hidden=!(x.mix&&x.s==="Hunting"&&x.band>0);
+    const priorScore=Number(get("score").value);
+    get("score").min=gather?x.u:0;
+    get("score").value=x.mix?Math.max(comparing?priorScore:30,x.u):gather?x.u:30;
+    get("score").disabled=gather&&x.u===100;
+    get("motion").max=gather?30:10;
+    if(!comparing){
+      get("life").value=120;get("peer").value=pen?Number(miningRef(x.u).toFixed(7)):x.rate;
+      get("feed").value=10;
+      get("motion").value=2;get("busy").value=field||pen?50:0;
+    }
+    get("motionfield").hidden=!care&&!x.A;get("busyfield").hidden=!x.W;
+    const variants=cookingOptions(x);
+    put("optionlabel",variants.length?"Recipe and ingredients":"Ingredient");
+    get("choices").hidden=false;get("choicefield").hidden=!variants.length&&!x.alt&&x.n!=="Dried perch";get("lifefield").hidden=!x.O;
+    choice.replaceChildren();
+    variants.forEach((v,i)=>option(i,v.label,choice));
+    if(x.n==="Dried perch")for(const r of records)if(r.s==="Fishing"||r.s==="Deep-sea fishing")option(r.n,r.n,choice);
+    if(x.alt){option("standard",x.inputs[x.inputs.length-1][0],choice);option("other",x.alt[0],choice)}
+    update();
+  };
+  const selectSkill=()=>{
+    item.replaceChildren();
+    if(Object.hasOwn(targetNames,skill.value)){
+      targetNames[skill.value].forEach((name,i)=>option("band"+i,name+" · "+bands[i][0]+"+",item));
+    }
+    records.forEach((x,i)=>{
+      if(x.s===skill.value)option(i,(x.forest?"Forest · ":"")+(x.trial?"Trial":x.u)+" · "+(x.n==="Dried perch"?"Basic dried fish":x.n),item);
+    });
+    selectItem();
+  };
+  for(const s of new Set(records.map(x=>x.s)))option(s,s,skill);
+  skill.value="Mining";selectSkill();
+  get("bonus").addEventListener("change",()=>{
+    records=priceList(Number(get("bonus").value));
+    get("peer").value=chosen().rate;
+    update();
+  });
+  skill.addEventListener("change",selectSkill);item.addEventListener("change",selectItem);
+  get("mode").addEventListener("change",selectItem);
+  get("caremode").addEventListener("change",selectItem);
+  get("feed").addEventListener("input",update);
+  for(const id of ["service","hoe"])get(id).addEventListener("change",update);
+  get("pace").addEventListener("input",update);
+  get("rich").addEventListener("change",update);get("lodge").addEventListener("change",update);
+  for(const id of ["motion","busy","count","life","peer","score"])get(id).addEventListener("input",update);
+  choice.addEventListener("change",update);
+  get("fig").classList.add("rb-ready");
+})();
+</script>
+
+</main></body></html>

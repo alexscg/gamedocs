@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkrimebridge_docs)?globalThis.webpackChunkrimebridge_docs:globalThis.webpackChunkrimebridge_docs=[]).push([[1235],{8552(e){e.exports=JSON.parse('{"name":"docusaurus-plugin-content-pages","id":"default"}')}}]);

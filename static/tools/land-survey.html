@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rimebridge land survey</title><link rel="stylesheet" href="./tools.css"><script defer src="./frame.js"></script></head>
+<body><main>
+<div id="rb-fixed-plots" role="group" aria-label="Illustrative Rimebridge plot release plan">
+  <style>
+    #rb-fixed-plots{display:grid;gap:calc(var(--font-size-base)*.63)}
+    #rb-fixed-plots .rbp-head{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:calc(var(--font-size-base)*.75)}
+    #rb-fixed-plots .rbp-map{position:relative;min-width:0}
+    #rb-fixed-plots canvas{display:block;width:100%;height:auto}
+    #rb-fixed-plots .rbp-key{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:calc(var(--font-size-base)*.4) calc(var(--font-size-base)*1.1)}
+    #rb-fixed-plots .rbp-key>span{display:inline-flex;align-items:center;gap:5px}
+    #rb-fixed-plots .rbp-key i{display:inline-block;width:11px;height:11px;border-radius:2px}
+    #rb-fixed-plots .rbp-key .rbp-new{background:var(--foreground);width:6px;height:6px;border-radius:50%}
+    #rb-fixed-plots .rbp-control{display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:calc(var(--font-size-base)*.75)}
+    #rb-fixed-plots .rbp-pane{display:flex;flex-direction:column;gap:2px}
+    #rb-fixed-plots .rbp-meta{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px}
+    #rb-fixed-plots .rbp-probe{position:absolute;visibility:hidden;pointer-events:none}
+  </style>
+  <div class="rbp-head"><h3>Rimebridge land survey</h3><span class="text-muted text-small">Illustrative plan · Same scale at every stage</span></div>
+  <div class="rbp-map">
+    <canvas role="img" aria-label="Top-down land release diagram"></canvas>
+    <span class="rbp-probe" aria-hidden="true"></span>
+  </div>
+  <div class="rbp-key text-small tabular-nums">
+    <span><i style="background:var(--viz-series-1)"></i><span id="rbp-a"></span></span>
+    <span><i style="background:var(--viz-series-2)"></i><span id="rbp-b"></span></span>
+    <span><i style="background:var(--viz-series-3)"></i><span id="rbp-c"></span></span>
+    <span><i style="background:var(--foreground)"></i>Village square</span>
+    <span><i class="rbp-new"></i>Released at this stage</span>
+  </div>
+  <div class="rbp-pane">
+    <div class="rbp-meta tabular-nums" aria-live="polite"><label for="rbp-stage" id="rbp-n" class="form-label"></label><span id="rbp-count" class="text-muted text-small"></span></div>
+    <div class="rbp-control">
+      <button id="rbp-first" type="button" class="btn">Starter</button>
+      <input id="rbp-stage" type="range" class="form-range" min="0" max="6" step="1" value="1" aria-label="Completed infrastructure projects">
+      <button id="rbp-last" type="button" class="btn">All six</button>
+    </div>
+  </div>
+  <script>
+  (()=>{
+    const root=document.getElementById('rb-fixed-plots'),get=s=>root.querySelector(s);
+    const canvas=get('canvas'),g=canvas.getContext('2d'),sample=get('.rbp-probe'),stage=get('#rbp-stage');
+    const counts=[[15,20,15],[20,26,19],[26,34,25],[35,46,34],[45,60,45],[57,76,57],[72,96,72]];
+    const radii=[[112,16,0],[158,24,0],[204,32,0],[262,24,1],[330,32,1],[398,40,1],[474,32,2],[562,40,2]];
+    const TAU=2*Math.PI,offset=-.26,plots=[];
+    for(const [r,n,k] of radii){
+      for(let i=0;i<n;i++){
+        const ang=TAU*(i+.5)/n+offset;
+        const key=((ang-.26+TAU)%TAU)+.00175*(r-[112,262,474][k]);
+        plots.push({r,n,k,ang,i,side:[32,48,64][k],x:r*Math.cos(ang),y:r*Math.sin(ang),key});
+      }
+    }
+    for(let k=0;k<3;k++){
+      const group=plots.filter(p=>p.k===k).sort((a,b)=>a.key-b.key);
+      group.forEach((p,i)=>p.release=counts.findIndex(c=>c[k]>i))
+    }
+    function token(t){sample.style.color='var(--'+t+')';return getComputedStyle(sample).color}
+    let seed=7;
+    function rand(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}
+    function draw(){
+      const current=+stage.value,w=Math.max(1,Math.round(get('.rbp-map').getBoundingClientRect().width));
+      if(w<10)return;
+      const h=Math.round(Math.min(478,.98*w)),s=h/1310,dpr=Math.min(3,Math.max(1.5,window.devicePixelRatio||1));
+      canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.height=h+'px';
+      const ink=token('foreground'),bg=token('background'),faint=token('muted-foreground'),field=token('green'),river=token('viz-series-1'),c=[river,token('viz-series-2'),token('viz-series-3')];
+      g.setTransform(dpr,0,0,dpr,0,0);g.translate(w*.5,h*.5);g.scale(s,s);
+      const X=w/(2*s),Y=h/(2*s);
+      function circle(x,y,r,t,a=1){g.globalAlpha=a;g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=t;g.fill()}
+      function box(x,y,u,v,t,a=1){g.globalAlpha=a;g.fillStyle=t;g.fillRect(x,y,u,v)}
+      function line(path,t,size,opacity){
+        g.beginPath();path.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.strokeStyle=t;g.globalAlpha=opacity;g.lineWidth=size;g.stroke()
+      }
+      seed=9827;
+      g.lineCap='round';g.lineJoin='round';
+      const water=[],quay=[];
+      for(let x=-X-20;x<=X+25;x+=12){
+        const y=-645+120*Math.sin(x/325-.9)+50*Math.cos(x/228+.4);
+        water.push([x,y]);quay.push([x,y+53]);
+      }
+      line(water,river,81,.086);line(water,river,63,.16);line(water,river,1.6,.27);
+      for(let k=0;k<95;k++){
+        const x=(rand()*2-1)*X,y=(rand()*2-1)*Y;
+        if(Math.hypot(x,y)<663||y<-460)continue;
+        const r=28+rand()*60;
+        for(let j=0;j<3;j++){
+          let curve=[];
+          for(let l=0;l<=36;l++){
+            const a=l*TAU/36,rr=r*(1+.08*Math.sin(a*3)+.05*Math.cos(5*a))*(1+j*.20);
+            curve.push([x+rr*Math.sin(a),y+rr*.67*Math.cos(a)])
+          }
+          line(curve,faint,1.7,.065)
+        }
+      }
+      for(let i=0;i<2200;i++){
+        const x=(rand()*2-1)*X,y=(rand()*2-1)*Y,r=Math.hypot(x,y);
+        if(r<90||y< -645+120*Math.sin(x/325-.9)+50*Math.cos(x/228+.4)+48)continue;
+        if(plots.some(p=>p.release<=current&&Math.abs(p.x-x)<p.side*.70+12&&Math.abs(p.y-y)<p.side*.70+12))continue;
+        if((Math.abs(Math.sin((Math.atan2(y,x)-offset)*2))*r<41&&r<640)||Math.sin(x/78)+Math.sin(y/43)+Math.cos((x+y)/135)<.44)continue;
+        const z=rand()*8+5;circle(x+2,y+4,z+2,ink,.047);circle(x,y,z,field,.155);circle(x-z*.3,y-z*.25,z*.61,field,.16)
+      }
+      const open=plots.filter(p=>p.release<=current);
+      const roads=[];
+      for(let i=0;i<4;i++){
+        const a=offset+i*TAU/4;
+        const pts=[[0,0],[Math.cos(a)*614,Math.sin(a)*614],[Math.cos(a-.035)*731,Math.sin(a-.035)*731],[Math.cos(a+.067)*1040,Math.sin(a+.067)*1040],[Math.cos(a+.11)*1500,Math.sin(a+.11)*1500]];
+        line(pts,ink,13,.075);line(pts,faint,3,.30);
+      }
+      for(const p of open){
+        const r=p.r-p.side/2-[6,8,11][p.k],path=[];
+        for(let i=0;i<=8;i++){
+          const a=p.ang+(i/8-.5)*TAU/p.n;path.push([Math.cos(a)*r,Math.sin(a)*r])
+        }
+        roads.push(path);
+      }
+      for(const pts of roads)line(pts,ink,3.4,.19);
+      for(const p of open){
+        const a=p.side/2,k=p.k;
+        g.save();g.translate(p.x,p.y);g.rotate(p.ang);
+        box(-a,-a,p.side,p.side,c[k],.93);
+        box(-a+2,-a+2,p.side-4,p.side-4,bg,1);
+        box(-a+2,-a+2,p.side-4,p.side-4,c[k],p.release===current?.69:.39);
+        if(p.release===current){circle(0,0,Math.max(4,2.6/s),bg,.91);circle(0,0,Math.max(3,1.55/s),ink,1)}
+        g.restore()
+      }
+      g.save();g.rotate(offset);
+      box(-62,-62,124,124,bg);box(-62,-62,124,124,ink,.15);box(-46,-46,92,92,ink,.87);box(-36,-36,72,72,bg,.12);box(-24,-24,48,48,ink,.82);
+      for(const x of [-57,57])for(const y of [-57,57])circle(x,y,8,field,.62);
+      g.restore();g.globalAlpha=1;
+      g.setTransform(dpr,0,0,dpr,0,0);g.font='500 12px system-ui, sans-serif';g.textAlign='left';
+      const sx=100*s;box(0,h-33,77,33,bg,.88);g.fillStyle=ink;g.fillText('100 studs',6,h-17);line([[6,h-11],[6,h-7],[6+sx,h-7],[6+sx,h-11]],ink,1.6,.87);
+      const amount=open.length,delta=open.filter(p=>p.release===current).length;
+      get('#rbp-n').textContent=(current===0?'Starter village':current+' project'+(current===1?'':'s'))+' · '+amount+' plots';
+      get('#rbp-count').textContent=current?'+'+delta+' plots at this stage':'First release';
+      ['Small','Medium','Large'].forEach((n,i)=>get(['#rbp-a','#rbp-b','#rbp-c'][i]).textContent=counts[current][i]+' '+n.toLowerCase());
+      canvas.setAttribute('aria-label',amount+' fixed plots around the village square. The '+delta+' plots with dots open at this stage. Unreleased land stays wooded.');
+      stage.setAttribute('aria-valuetext',current+' completed projects, '+amount+' plots');
+    }
+    get('#rbp-first').addEventListener('click',()=>{stage.value='0';draw()});
+    get('#rbp-last').addEventListener('click',()=>{stage.value='6';draw()});
+    stage.addEventListener('input',draw);
+    let size=0;
+    if(typeof ResizeObserver!=='undefined'){const ob=new ResizeObserver(([e])=>{if(e.contentRect.width!==size){size=e.contentRect.width;draw()}});ob.observe(get('.rbp-map'))}
+    else window.addEventListener('resize',draw);
+    if(window.matchMedia)window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+    draw()
+  })();
+  </script>
+</div>
+
+</main></body></html>

@@ -1,0 +1,88 @@
+---
+title: "Crop farming & offline care"
+slug: /crops
+sidebar_label: "Crop farming & offline care"
+---
+
+import Jump from '@site/src/components/Jump';
+
+**A crop can ripen while its owner is offline. It waits for a player to harvest it.** Wheat can ripen on its own. Barley can stall until someone waters it. Paid care or installed equipment can complete a required step, but the field never replants itself.
+
+A resident can grow food on a [shared field](./starter-kit.mdx#tier-1-skill-included-in-every-kit-where-to-work-without-lan) while practicing another trade. A dedicated grower can buy land, improve it and supply other residents. As more players choose to buy food, growers gain customers for grain, flour and bread.
+
+## Working a field {#working-a-field}
+
+1. **Prepare the soil.** Equip a hoe, hold the action button and walk along a row. A wider tool covers more squares per pass. Skip squares that need no work without using supplies or durability.
+
+2. **Plant.** Use one seed per square or one sapling per apple tree. Walk the prepared row with the seed bag. Each square starts its own timer and grows in parallel. The [starter kit](./starter-kit.mdx#tier-1-skill-included-in-every-kit-where-to-work-without-lan) supplies an apple sapling and food for the player. The [municipal store](./prices.mdx#municipal-store-inventory) stocks apple saplings at Farming 0 and wheat seeds at 20. Other crops follow their own skill and project requirements.
+
+3. **Tend.** Show each plant’s growth stage, next action and time remaining. When the plant needs water or fertilizer, growth pauses until that action happens. Walk the row with the appropriate tool. Each treated square starts its next timer immediately. A late visit delays the harvest without damaging it.
+
+4. **Harvest.** Pick ripe apples by hand. Harvest grain with a sickle or scythe. Collect the produce and replacement seed separately. Keep food, process it, trade it or sell it. Replanting takes another deliberate pass.
+
+**Yield.** Measure proficiency from each crop’s unlock score. A farmer at 80 is more proficient with wheat and is just starting corn. Higher proficiency increases produce per square. The working seed rule returns one seed per seed planted, even when produce increases. Test the yield curve separately for spelt, which first unlocks at 100. [Hunger](./hunger.mdx) slows fieldwork and skill gains.
+
+<Jump id="farming-practice" />
+
+**Farming practice.** Check for skill gain once when the player successfully plants a crop by hand and once when they harvest it by hand. Each check carries **50% of the crop’s normal practice credit**. The two checks together allow one crop’s worth of practice. Neither guarantees a skill point. Watering, fertilizing, waiting and ripening earn no credit. Automated care between planting and harvest preserves both manual checks. Hunger and training caps apply at each check.
+
+## When the farmer logs out {#when-the-farmer-logs-out}
+
+**Growth and scheduled care continue.** A prepaid watering service or a supplied irrigation system can water the crop. A stocked fertilizer dispenser can complete a fertilizer step. An uncovered step waits for the farmer. A ripe crop stays ready without spoiling. There is no automatic harvest, sale, replanting or offline training. Hunger pauses until login.
+
+| Barley planted at 8 PM | What happens overnight | On return at 9 AM |
+| --- | --- | --- |
+| Manual care | Waits for water at 8:05 PM. | Water at 9, fertilize at 9:10 and harvest at 9:15. |
+| Prepaid watering | Watered at 8:05 PM. Waits for fertilizer at 8:15 PM. | Fertilize at 9 and harvest at 9:05. |
+| Both steps covered | Watered at 8:05 PM and fertilized at 8:15 PM. Ripe at 8:20 PM. | Harvest once. The field has produced no additional batches. |
+
+In all three cases, the farmer gets a half-credit check for planting at 8 PM and another for harvesting by hand. Returning at 9 AM earns nothing by itself. The example assumes immediate care after login. Regular [inactivity and property reset rules](./inactivity.mdx) still apply. In the first release, harvesting and replanting wait for the farmer to return.
+
+## Water, fertilizer and land {#water-fertilizer-and-land}
+
+<Jump id="municipal-fields" />
+
+**Municipal fields.** Pay the [planting fee](#municipal-field-fees-d03) when planting. The communal barrel always has water. Refill a watering can there or prepay for the municipality to water the current planting when needed. A new player must be able to cover the first planting before making a sale.
+
+**Private fields.** Owners avoid the planting fee and can install permanent improvements. Refill a private barrel manually once per day until [Canals and Waterworks](./project-skills.mdx#village-project-trainable-skills-opened-other-benefits-and-c) fills it automatically. A full barrel still needs a player or an irrigation system to deliver water to the crops. Waterworks also improves yields and opens watercress and lotus root.
+
+**Fertilizer.** Farmers can buy it from the store or trade with a stoneworker. At Mining 80 and Stoneworking 20, the [mineral fertilizer recipe](./tier-2.mdx#stoneworking) turns one stone into a bag covering ten squares. The standard offer is **3.2 MU** per bag, including 1 MU for stone and 2.2 MU for seven seconds of work. A trial store price of **4 MU** leaves room for barter. Manure from Animal husbandry remains a possible second source.
+
+## Crop schedules to test {#crop-schedules-to-test}
+
+Read a row from left to right. For barley, wait five minutes, water, wait ten minutes from watering, fertilize and wait five more minutes. The minimum covers one square with immediate care. The last column compares the [field trial](./earnings.mdx) below with the tier 1 pricing reference. The schedules, service fees and equipment widths are test values.
+
+| Crop · Farming | Waits and care in minutes | Min. | Trial gap |
+| --- | --- | ---: | ---: |
+| Apples · 0 | 30 → water → 30 after the first pick | 60 | +24.9% |
+| Wheat · 20 | 2 | 2 | +189.8% |
+| Flax · 30 | 5 → water → 5 | 10 | +15.1% |
+| Rice · 40 | 10 → water → 5 | 15 | −3.8% |
+| Barley · 50 | 5 → water → 10 → fertilize → 5 | 20 | −22.4% |
+| Watercress · 50 | 10 → fertilize → 5 | 15 | −7.7% |
+| Rye · 60 | 10 → fertilize → 20 | 30 | −27.2% |
+| Oats · 70 | 10 → water → 15 → fertilize → 10 | 35 | −32.8% |
+| Lotus root · 70 | 20 → fertilize → 20 → fertilize → 20 | 60 | −40.5% |
+| Corn · 80 | 10 → water → 15 → fertilize → 10 → water → 10 | 45 | −38.3% |
+| Buckwheat · 90 | 20 → fertilize → 30 → water → 40 | 90 | −42.9% |
+| Spelt · 100 | 15 → water → 30 → fertilize → 30 → water → 30 → fertilize → 15 | 120 | −46.4% |
+
+<Jump id="orchard-trial" />
+
+**Orchard trial.** For a new sapling, wait 60 minutes, water and wait 60 more minutes for the first pick. Each of the next four cycles starts at the previous pick. Wait 30 minutes, water, then wait another 30 minutes. Test five apples per pick and one replacement sapling after the fifth pick. The table measures a full five-pick cycle from planting. The starter sapling follows the same schedule. Test half the practice credit at planting and one tenth at each of five manual picks.
+
+## Testing the economics {#testing-the-economics}
+
+**Field trial assumptions.** Start at the crop’s unlock score with 100 prepared municipal squares. Water by hand and allow one second per square for each manual pass. Harvest one unit per square or use the orchard yield above. Finish each pass before the next. Use half the time free between passes for other paid work at the tier 1 reference rate. Exclude travel, equipment wear and capital costs in this first check.
+
+<Jump id="municipal-field-fees-d03" />
+
+**Municipal field fees (D03).** Charge 10% of the base value of one harvest at planting, once per tree for apples. For each ten squares treated, charge 1 MU to refill the can or 11 MU for automatic watering, including the water. Fertilizer costs 4 MU per ten squares. Prorate these costs by use. Ten barley sell for 50 MU and leave 40 MU after manual care or 30 MU with paid watering, before other expenses.
+
+**Only rice falls within 5% of the reference rate in this scenario.** Wheat moves from +1.4% at 13 squares to +189.8% at 100. Barley at 100 squares moves from −57.0% with no other work to +12.3% when every free second earns income. Test field capacity and yield alongside timers before setting prices. A 100-square barley field takes 1,303 seconds, with 400 spent working the field and 903 free. Using half that free time adds 322.5 MU to 400 MU from the crop. For the [profession balance test](./prices.mdx#balance-within-each-tier), count the 400 MU earned in 400 seconds of field work. Report the other earnings separately.
+
+**Equipment trial.** Test 1 square per tilling action with the starter hoe, 2 with stone and 6 with the wide hoe. Those widths take 100, 50 and 17 actions respectively to prepare 100 squares. Compare widths of 4, 12 and 24 for a future metal hoe, plow and advanced machinery. Wider hoes save preparation time only. Check wear, the need to till again and the [benefits of ownership](./plots.mdx#farming-on-private-land) before setting bonuses.
+
+**When does a wide hoe pay off?** At the reference values, a [stone hoe](./tier-2.mdx#stoneworking) costs 6.5 MU and a [wide hoe](./tier-3.mdx#blacksmithing) costs 50.4 MU. The wider tool saves 33 seconds per 100 squares at one second per action. To recover the 43.9 MU difference, a player would have to put that saved time to paid use for ten preparations at the apple reference rate, five at the wheat rate or two at the barley rate. Actual trade prices, tool life and re-tilling frequency can change that result.
+
+**Two ways to value a harvest.** For a primary farmer, measure net farm income per hour of work in the field. Track growth time and any other work separately. For a part-time grower, record the cost of food purchases avoided separately from sales. Never count the same food as both consumed and sold. Record offline growth separately from online hours.

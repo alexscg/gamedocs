@@ -1,0 +1,54 @@
+---
+title: "Resource odds"
+slug: /resource-odds
+sidebar_label: "Resource odds"
+---
+
+import Jump from '@site/src/components/Jump';
+
+import Simulator from '@site/src/components/Simulator';
+
+**Position depends on the target.** Order its resource levels from lowest to highest. Copper is fourth on a Rocky deposit and first on a Metallic one. Use the same positions for Mining, Logging, Fishing and Hunting. Farming and Animal husbandry keep their production cycles.
+
+| Position | Base chance | Rocky | Metallic | Radiant |
+| --- | ---: | --- | --- | --- |
+| 1 · Primary | Remainder | Stone | Copper | Gold |
+| 2 | 25% | Tin | Nickel | Platinum |
+| 3 | 10% | Iron | Silver | Titanium |
+| 4 | 4% | Copper | Gold | Tungsten |
+| 5 | 1.6% | — | Platinum | — |
+
+**Calculate each higher level’s share.** A locked level gets zero. For an unlocked level, use its base chance **B**, the player’s current skill **S**, the level’s unlock score **U** and the target’s richness **R**. Each point above the unlock adds 1% of the original base chance before richness applies.
+
+$$
+P_{\mathrm{level}\mid\mathrm{success}}=B\left(1+\frac{S-U}{100}\right)R
+$$
+
+**Give the primary level the remainder.** Subtract the higher levels’ shares from 100%. Split each level’s share equally among its eligible items. For example, at Hunting 50 on a Normal Elusive target, goose gets 25% alone. With the Expedition Lodge’s wild goat available, each gets 12.5%. At 80, moose and wild pheasant follow the same rule wherever both qualify.
+
+**Roll once for the resource.** Give each item a range proportional to its share and draw one random number. Keep full precision until display. For the chance per attempt, multiply the item’s share by the extraction success rate.
+
+**At Mining 100**, stone still accounts for 11.08% of finds on Enriched Rocky deposits. On Radiant deposits, tungsten accounts for 2.8% on Poor, 4% on Normal and 5.2% on Enriched. A Normal deposit averages one tungsten per 25 attempts across multiple rocks.
+
+<Jump id="starting-income-at-mining-30" />
+
+**Starting income at Mining 30.** On a Normal Rocky deposit, tin gets 25% × 1.10 = **27.5%** of successful finds. Iron has just unlocked at **10%**. Copper is locked, so stone gets the remaining **62.5%**. With 70% extraction success, all attempts break down into 43.75% stone, 19.25% tin, 7% iron and 30% empty. At 1, 2 and 3 MU respectively, ten attempts average **10.325 MU in 70 seconds**, or **531 MU/hour** before expenses. That is 3.25% above the 1 MU per seven seconds pricing reference. Compare actual farm income using the [field trial](./earnings.mdx).
+
+**One success gives one sale unit.** Each row below uses skill 30 and Normal richness. In ten attempts, expect 4.375 of the first item, 1.925 of the second, 0.7 of the third and three misses. All four trades average **531 MU/hour** before expenses if each attempt takes five seconds plus two for movement and search.
+
+| Target at 30 | 1 MU | 2 MU | 3 MU |
+| --- | --- | --- | --- |
+| Mining · Rocky | Stone | Tin ore | Iron ore |
+| Logging · Common | Pine log | Poplar log | Birch log |
+| Fishing · Ordinary | Perch | Bluegill | Trout |
+| Hunting · Ordinary | Rabbit | Wild quail | Duck |
+
+**Choose one use for each find.** A log can go to the store, Sawmilling or Fletchery. Eat an eligible food fish raw, sell it, preserve it or prepare it as pond stock when its recipe opens. A hunter can take game or use an unlocked Catching recipe on that encounter. A live capture replaces the kill. Only [Butchery](./tier-2.mdx#butchery) produces hides and pelts.
+
+### Compare resource odds by richness {#compare-resource-odds-by-richness}
+
+<Jump id="interactive" />
+
+<Simulator name="resource-odds" title="Compare resource odds by richness" />
+
+[All interactive tools](./intro.mdx#tools)

@@ -1,0 +1,44 @@
+{
+  "name": "rimebridge-docs",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "prestart": "node scripts/prepare.mjs",
+    "start": "docusaurus start",
+    "prebuild": "node scripts/prepare.mjs",
+    "build": "docusaurus build",
+    "serve": "docusaurus serve",
+    "check": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@mdx-js/react": "^3.1.0",
+    "clsx": "^2.1.1",
+    "d3": "^7.9.0",
+    "katex": "^0.16.22",
+    "lucide-react": "^0.542.0",
+    "minisearch": "^7.1.2",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "browserslist": {
+    "production": [
+      ">0.5%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 3 chrome versions",
+      "last 3 firefox versions",
+      "last 5 safari versions"
+    ]
+  }
+}

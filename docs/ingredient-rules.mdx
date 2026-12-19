@@ -1,0 +1,96 @@
+---
+title: "Ingredients & substitutions"
+slug: /ingredient-rules
+sidebar_label: "Ingredients & substitutions"
+---
+
+import Jump from '@site/src/components/Jump';
+
+For reference prices, multiply each step by the number of input units handled. The timed step for **Farming and Animal husbandry** sets the price of one unit. Use [crop schedules](./crops.mdx) and [pen cycles](./livestock.mdx#pen-sizes-care-and-earnings-to-test) for play. Count one step per gathering attempt, including misses. Use one input unit for recipes with no consumed inputs. Charge equipment once per finished batch. The table uses [120 uses for equipment](./prices.mdx#municipal-purchases-and-equipment-costs) and shows the cost of one batch. Farming and Animal husbandry use zero setup for unit pricing. Deduct private equipment wear separately for each full field or pen cycle.
+
+<Jump id="skill-active-steps-timed-steps-setup-mu-mu-per-batch" />
+
+| Skill | Active steps | Timed steps | Setup (MU) | MU per batch |
+| --- | --- | --- | --- | --- |
+| Mining, Logging, Fishing, Hunting | 1 | 0 | 0 | 0 |
+| Farming (price only), Animal husbandry | 0 | 1 | 0 | 0 |
+| Stoneworking, Fletchery, Butchery, Catching, Dairying | 1 | 0 | 0 | 0 |
+| Milling | 0 | 1 | 0 | 0 |
+| Smelting, Textile production, Aquaculture | 1 | 1 | 120 | 1 |
+| Sawmilling | 1 | 0 | 120 | 1 |
+| Food preservation | 0 | 2 | 120 | 1 |
+| Deep Mining | 2 | 0 | 120 | 1 |
+| Carpentry, Masonry, Tailoring, Leatherworking | 2 | 0 | 120 | 1 |
+| Baking, Cooking, Pottery, Cheesemaking | 1 | 1 | 120 | 1 |
+| Alloying, Blacksmithing | 2 | 1 | 240 | 2 |
+| Boatbuilding | 2 | 1 | 360 | 3 |
+| Deep-sea fishing | 3 | 0 | 360 | 3 |
+
+**Mastery equipment.** Count parts at their [municipal values](./tier-1.mdx) and add the fee. For the [windmill (M10-2)](./catalog.mdx#profession-grade-1-grade-2-grade-3), convert a 50,000 MU mechanical grain mill with 25,000 MU of parts and 25,000 MU in cash. The finished windmill represents 100,000 MU. Use 50,000 MU for the upgrade decision and 100,000 MU for the entire investment. Owners earn a return through production, services or a negotiated sale.
+
+**Shared outputs.** Split the listed sale value once. A pestle batch pays 1.10 MU for the pestle and 1 MU for clay. A [Butchery recipe](./tier-2.mdx#butchery) that lists hides or pelts yields one at 1 MU and a meat batch worth the remainder. Other meat recipes pay the full value for the meat alone. Catching replaces the hunt. Each milk or wool care input replaces one young animal of the same species and leaves the adult in the pen. Deduct feed once when measuring the keeper’s whole session.
+
+## Recipe variations and trade (D05) {#recipe-variations-and-trade-d05}
+
+<Jump id="ingredient-choices" />
+
+**Ingredient choices.** When several recipes make the same item, choose one [available recipe](./production.mdx#recipe-requirements) and follow its ingredient list and quantities. An ingredient from another recipe can substitute only if the chosen recipe lists that option. Permission to replace the whole quantity does not automatically allow a mix of grades or species in that slot. Use these choices for the first trial and review them again in the running prototype. The [earnings calculator](./earnings.mdx) prices each permitted combination.
+
+**R01 · Fletchery.** Each bow and arrow set takes one log of the wood named in the [Fletchery table](./tier-2.mdx#fletchery). A purchased log works at the same skill thresholds as one the fletcher cut.
+
+| Fletchery | Set | Required log |
+| ---: | --- | --- |
+| 0 | Meadow | Pine |
+| 30 | River | Birch |
+| 50 | Orchard | Maple |
+| 70 | Woodland | Oak |
+| 90 | Highland | Walnut |
+| 100 | Royal | Ironwood |
+
+**R02 · Tailoring.** Both routes accept either fabric listed for the item. Use one fabric throughout the batch. For example, a flax grower can buy heavy wool and sew a sail without raising sheep. Making the fabric personally still requires its own [Textile production route](./tier-2.mdx#textile-production).
+
+| Output | Units | Linen option | Wool option |
+| --- | ---: | --- | --- |
+| Work shirt or apron | 1 | Plain linen | Wool cloth |
+| Trousers | 2 | Plain linen | Wool cloth |
+| Sail | 3 | Sailcloth | Heavy wool |
+| Formal coat | 2 | Fine linen | Fine wool cloth |
+| Embroidered cloak | 3 | Damask linen | Patterned wool |
+
+**R03 · Leatherworking.** Every [Butchery batch](./tier-2.mdx#butchery) that yields a hide supplies the same Hide item. Any of those hides counts toward the [required quantity](./tier-3.mdx#leatherworking). A leather belt or work gloves take one hide or one pelt. A satchel, bellows and leather fittings each require two hides. A travel trunk requires four. A pelt cannot fill a hide-only slot.
+
+**R04 · Cooking.** Choose one recipe for the dish. One meat portion comes from one Butchery batch after separating any hide or pelt. Preserved fish includes all 16 basic dried fish and the nine fish specialties. Preserved game includes the nine game and fowl preparations. When a row calls for matching portions, use the same product, species and preparation throughout.
+
+| Cooking | Dish | Required skill | Ingredients per batch |
+| ---: | --- | --- | --- |
+| 0 | Meat broth | Butchery 80 | 1 meat portion |
+| 30 | Roast cuts | Butchery 80 | 1 meat portion |
+| 50 | Hearty stew | Butchery 80 | Choose one of the four recipes below |
+| 70 | Braised meat | Butchery 80 | 2 matching meat portions |
+| 90 | Spiced roast | Butchery 90 | 2 matching meat portions |
+| 100 | Banquet platter | Butchery 100 | 3 matching meat portions |
+| 0 | Camp soup | Food preservation 80 | 1 preserved fish or game portion, or either vegetable recipe below |
+| 30 | Hash | Food preservation 80 | 1 preserved fish or game portion |
+| 50 | Chowder | Food preservation 80 | 2 matching preserved fish portions |
+| 70 | Smoked stew | Food preservation 80 | 2 matching portions of smoked salmon, Chinook, wild quail, goose or pheasant, or 2 basic dried perch |
+| 90 | Spiced casserole | Food preservation 90 | 2 matching portions of preserved fish or game |
+| 100 | Expedition platter | Food preservation 100 | 3 matching portions of preserved fish or game |
+
+**R05 · Four hearty stews and two vegetable soups.** Each stew unlocks at Cooking 50 with Butchery 80. The soups use the Camp soup unlock at Cooking 0 with Food preservation 80. Each combination is a separate recipe. The cook must keep the route into the required skill open. A supplier can grow the crops, prepare the meat or dry the perch. A cook who buys watercress or lotus root needs no Farming score or local Waterworks to use it.
+
+| Recipe | Exact ingredients | Sale (MU) | Relief (min) |
+| --- | --- | ---: | ---: |
+| Basic hearty stew | 2 rabbit cuts | 27.2 | 108.8 |
+| Farmer’s hearty stew | 1 beef + 1 corn | 45.7 | 182.8 |
+| Hunter’s hearty stew | 1 venison + 1 watercress | 42.7 | 170.8 |
+| Highland hearty stew | 1 Highland beef + 1 lotus root | 52 | 208 |
+| Watercress camp soup | 1 basic dried perch + 1 watercress | 15 | 60 |
+| Lotus root camp soup | 1 basic dried perch + 1 lotus root | 17 | 68 |
+
+**Value of the finished dish.** At the standard tier bonus, each two-ingredient batch takes 28 seconds and costs 1 MU in wear. Each stew earns 24 MU after ingredients and wear. Each vegetable soup earns 4.8 MU. A one-portion camp soup still takes 14 seconds and earns 2.4 MU. Ingredient levels set the dish’s base quality. Its municipal value sets its [nourishment](./hunger.mdx#food-relief-d44d). Any of the four stews can fill the Hearty stew requirement in [Bread bowl stew](./other-mastery.mdx#culinary-recipe-qualifying-route-personal-scores-parts-or-in). Count the actual stew value once.
+
+**Fish farming.** See [R06 · Aquaponics](./work-time.mdx#r06-aquaponics-trial) for the alternative watercress recipe and [R07 · Pond care](./livestock.mdx#r07-preparing-stock-and-raising-fish) for the difference between preparing and raising stock.
+
+<Jump id="trial-inputs" />
+
+**Trial inputs.** The [Tier 1](./tier-1.mdx), [Tier 2](./tier-2.mdx) and [Tier 3](./tier-3.mdx) price tables show one reference batch per catalog entry. Value any other permitted choice using its own municipal price. The examples use the linen option for Tailoring, hides for Leatherworking, rabbit cuts for meat dishes and basic dried perch for preserved dishes. Existing recipes that specify dried perch still require that species. Optional grain porridge would sell for 6.5 MU with one wheat flour. Fish pie would sell for 9.9 MU with one wheat flour and one perch. Both are trial orders outside the catalog.

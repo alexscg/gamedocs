@@ -1,0 +1,37 @@
+---
+title: "Extraction success"
+slug: /extraction
+sidebar_label: "Extraction success"
+---
+
+import Jump from '@site/src/components/Jump';
+
+import Simulator from '@site/src/components/Simulator';
+
+<Jump id="section-138" />
+
+Use the current skill score, independent of how recently the player unlocked an item. Interpolate the seven rows below with a shape-preserving piecewise cubic Hermite curve (PCHIP). The chance of getting nothing falls most sharply from 30 to 40. Keep full precision for the roll and round only for display.
+
+<Jump id="skill-points-nothing-one-resource" />
+
+| Skill points | Nothing | One resource |
+| ---: | ---: | ---: |
+| 0 | 50% | 50% |
+| 10 | 40% | 60% |
+| 20 | 35% | 65% |
+| **30** | **30%** | **70%** |
+| 40 | 15% | 85% |
+| 50 | 10% | 90% |
+| 95 | 0% | 100% |
+
+For skill scores S from 50 through 95, the formula below gives the probability of a miss. From 95 through 100 the chance of an empty attempt stays at zero.
+
+$$
+x=\frac{S-50}{45},\qquad P_{\mathrm{empty}}=0.10(1-x)^2\left(1+\frac{97}{197}x\right)
+$$
+
+<Jump id="interactive" />
+
+<Simulator name="extraction" title="Extraction success by skill" />
+
+[All interactive tools](./intro.mdx#tools)
