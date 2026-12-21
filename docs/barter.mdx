@@ -6,22 +6,64 @@ sidebar_label: "Barter & tool durability"
 
 import Jump from '@site/src/components/Jump';
 
-Residents can swap goods and tools directly in the village from the start. Completing the Bridge opens barter with other villages. Municipal sales remain the main source of cash for mortgage payments.
+Players can trade face to face from day one, even if they come from different villages. The Village Marketplace opens immediately. The Bridge adds the [Global Marketplace](./inventory.mdx#marketplace) for remote offers. Municipal sales remain the main source of cash for mortgage payments.
 
-**Proposed village barter board.** A player lists what they offer and what they want in return. Both sides can see quantities and materials before they agree. Show the grade only for items with quality and the remaining and maximum uses only for items with durability. A farmer who also cooks could offer meal crates for a wide hoe. A blacksmith filling a supply order for the bridge crew could accept that trade.
+[Browse 124 tools](./ordinary-tools.mdx) · [Compare tool costs](./ordinary-tools.mdx#interactive) · [Read the trade rules](./inventory.mdx#in-person)
 
-**Specialization.** Every craft should benefit from at least one tool made by another trade. The user still needs the skill to do the job. The tool lets them do more with their time or materials.
+## Five equipment levels · D37 {#equipment-levels}
+
+**Starter equipment counts as Level 1.** Each activity has one starting method and four upgrades. The municipality supplies the basics. Players supply every Level 3, 4 and 5 tool, even in villages with all six projects complete.
+
+| Equipment level | How to obtain it | Farming example |
+| --- | --- | --- |
+| 1 · Starter | Use the starter kit, a basic replacement, a shared tool or the standard method for that activity. | Starter hoe |
+| 2 · Basic | Buy Normal quality from the village. Craft or trade for any quality. | Stone hoe |
+| 3 · Intermediate | Make it, commission it or trade with a player. | Iron hoe |
+| 4 · Advanced | Make it, commission it or trade with a player. | Wide hoe |
+| 5 · Expert | Make it, commission it or trade with a player. | Push plow |
+
+**Buying from the store.** The store stocks the Level 2 model in Normal quality only. Multiply the [municipal buyback offer](./prices.mdx#municipal-purchases-and-equipment-costs) by 1.25 and round to the nearest 0.01 MU, rounding half up. A stone hoe earns its maker 6.50 MU when sold to the village. A farmer pays the store **8.13 MU** for one. Inferior and Superior tools come from players.
+
+**Selling to the village.** The village buys eligible unused player-made tools at Levels 2–5. The offer for a given model is the same across all three qualities. The first use permanently ends eligibility for buyback. Free starter items, loaned equipment and unchanged store purchases have no buyback value. The village never resells the higher-level tools it buys.
+
+**Trading with players.** Players can negotiate payment in MU, goods or both. Both marketplaces accept only unused equipment. A used tool with life remaining can change hands at any quality [in person](./inventory.mdx#in-person). Show its level, grade and remaining durability out of its current maximum. If repairs have lowered that maximum, also show the original maximum. Player trades leave municipal stock unchanged.
+
+<Jump id="farmers-offer" />
+
+**A farmer’s offer.** A farmer posts 30 wheat for one unused wide hoe and selects **Normal or better**. A new Normal or Superior hoe qualifies. An unused Inferior hoe and a Superior hoe with 318 of 319 durability points left both fail the listing check. The farmer and smith can still arrange a separate in-person trade for either tool.
+
+**Making a tool and using it require different skills.** Any player who meets the recipe’s skill, route and facility requirements can make the tool, using parts they produce or acquire. The operator needs the skill for the job. A blacksmith with Blacksmithing 50 and Smelting 80 can make a wide hoe without Farming. Under the trial scores, a farmer with Farming 50 can use it without Blacksmithing. Equipment levels are separate from skill tiers and Mastery machine grades.
 
 <Jump id="user-tool-and-supplier-productivity-benefit-proposed-unit-of" />
 
-| User | Tool and supplier | Productivity benefit | Proposed unit of wear |
+| User | Tool and supplier | Trial benefit | One use of the tool |
 | --- | --- | --- | --- |
-| Farmer | Wide hoe from a blacksmith | Prepare more soil per pass | One standard row tilled |
-| Blacksmith | Bellows from a leatherworker | Use less fuel per batch | One batch heated |
-| Leatherworker | Stitching clamp from a carpenter | Sew leather goods faster | One item stitched |
-| Carpenter | Hand plane from a blacksmith | Finish boards faster | One board finished |
-| Mason | Stone chisel from a blacksmith | Finish more building blocks in the same time | One block finished |
+| Farmer | L4 wide hoe from a blacksmith | Till up to 6 squares per pass | One pass that prepares soil |
+| Blacksmith | L4 bellows from a leatherworker | Heat 15% faster | One completed recipe using the bellows |
+| Leatherworker | L3 stitching clamp from a carpenter | Stitch 10% faster | One completed stitching recipe |
+| Carpenter | L4 hand plane from a blacksmith | Finish boards 15% faster | One completed planing recipe |
+| Mason | L4 stone chisel from a blacksmith | Fit stone 15% faster | One completed fitting recipe |
 
-**Finite tool life.** Each productivity tool eventually wears out and needs replacement. Under the proposed use counter, each completed gathering attempt uses one unit of durability, even on a miss. Other work consumes durability on completion. An idle tool keeps its remaining uses, including when traded. At zero, the tool stops providing its bonus. A busy workshop needs replacements more often, giving its suppliers repeat business.
+## Wear and replacement · D39 {#wear}
 
-**A small village still needs a way to work.** One option is to let residents make simple replacement tools from local materials. Specialists would supply the more productive versions. A farmer could keep earning while waiting for a specialist and still have a reason to order another wide hoe.
+**Inventory tools wear out.** An ordinary tool still has durability when set down or traded. Installed improvements, public and private workstations, Mastery machinery and Mastery vehicles never wear out or need repairs. Packing a forge for transport or trade leaves it permanent. A portable Mastery machine keeps the same protection.
+
+**Gathering.** Each completed attempt, including a miss, can cost one durability point. Use the tool’s own grade. An ineligible or cancelled attempt costs nothing. The first actual use ends eligibility for municipal buyback and marketplace listing even when the wear roll costs zero points.
+
+| Tool quality | Chance to lose 1 point | Chance of no wear | Starting durability |
+| --- | ---: | ---: | ---: |
+| Inferior | 85% | 15% | 67% of base |
+| Normal | 75% | 25% | 100% of base |
+| Superior | 65% | 35% | 133% of base |
+
+**Manufacturing.** Deduct one point from each inventory tool used per completed recipe execution, at every grade. Count one execution even if it takes several hammer strikes or produces several items. A queue of ten executions costs ten points on a tool used throughout. A paused step costs nothing extra. A machine that assists the smith leaves the hand tool subject to wear. Full automation uses no personal tools.
+
+**Tool life.** Each ordinary model has a fixed starting durability at Normal quality. Apply [Apparent Quality](./quality.mdx) once and round to the nearest whole point. A new wide hoe has 161, 240 or 319 points. Each pass that tills soil uses one point at every grade, with the same width. Idle tools keep their remaining points. **At 0 durability, the tool falls apart and immediately disappears from inventory.** The action that used its last point still counts.
+
+## Tool repairs · D39B {#repairs}
+
+**Tool repairs · D39B.** Players can repair a worn inventory tool only while it has at least 1 durability point left. Each repair restores usable durability and permanently lowers the tool’s maximum. The tool keeps its quality grade and its reduced maximum when traded. Even a fully repaired tool counts as used.
+
+**Working alone.** If the village has no blacksmith, a farmer can replace a starter hoe, buy a Normal stone hoe, or train to make a better hoe. The Bridge adds suppliers. It never gates personal crafting or local trade.
+
+[Check spare order in the pouch](./inventory.mdx#interactive) · [Test repairs](./tests.mdx#t123)

@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Apparent Quality by recipe and skill</title><link rel="stylesheet" href="./tools.css"><script defer src="./frame.js"></script></head>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Apparent Quality by manufacturing method</title><link rel="stylesheet" href="./tools.css"><script defer src="./frame.js"></script></head>
 <body><main>
-<div id="rb-quality-odds" role="group" aria-label="Apparent Quality by recipe and manufacturing score" class="tabular-nums">
+<div id="rb-quality-odds" role="group" aria-label="Apparent Quality by production method" class="tabular-nums">
   <style>
     #rb-quality-odds {display:grid; grid-template-columns:minmax(0,1fr); gap:var(--font-size-base)}
     #rb-quality-odds .aq-row {display:flex; flex-wrap:wrap; gap:calc(var(--font-size-base)*.5); justify-content:space-between; align-items:center}
@@ -14,37 +14,80 @@
     #rb-quality-odds [hidden] {display:none!important}
     #rb-quality-odds .aq-info {overflow-wrap:anywhere}
     @media(prefers-reduced-motion:no-preference){#rb-quality-odds .aq-ready span{transition:width .15s ease}}
+    #rb-quality-odds .aq-group {min-width:0}
+    #rb-quality-odds .aq-dist {background:var(--muted)}
+    #rb-quality-odds .aq-dist span {flex-shrink:0}
+    #rb-quality-odds .aq-summary {overflow-wrap:anywhere}
+    #rb-quality-odds .aq-stages {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:var(--font-size-base)}
+    #rb-quality-odds .aq-lane {display:flex;justify-content:center;background:var(--muted);height:calc(1.25*var(--font-size-base))}
+    #rb-quality-odds .aq-lane span {background:var(--viz-series-1)}
+    #rb-quality-odds .aq-labels {display:flex;flex-wrap:wrap;gap:calc(.5*var(--font-size-base));justify-content:space-between}
+    #rb-quality-odds .aq-counts {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.8rem),1fr));gap:calc(.65*var(--font-size-base))}
   </style>
+  <div class="viz-controls">
+    <label class="form-label">Production method
+      <select class="form-select" id="aq-method">
+        <option value="standard">Standard</option><option value="artisan" selected>Artisan</option><option value="auto">Fully automated</option>
+      </select>
+    </label>
+    <label class="form-label" id="aq-machine">Machine grade
+      <select class="form-select" id="aq-grade">
+        <option value="1">1 · 50,000 MU</option><option value="2">2 · 100,000 MU</option><option value="3">3 · 200,000 MU</option>
+      </select>
+    </label>
+  </div>
+  <div id="aq-manual" class="aq-group" hidden>
   <div class="viz-controls">
     <label class="form-label">Manufacturing skill<select id="aq-kind" class="form-select"></select></label>
     <label class="form-label">Recipe and unlock score<select id="aq-item" class="form-select"></select></label>
   </div>
   <div class="viz-controls">
-    <label class="form-label"><span id="aq-kindname"></span> · <span id="aq-level">75</span> / 100
+    <label class="form-label"><span><span id="aq-kindname"></span> · <span class="text-nowrap"><span id="aq-level">75</span> / 100</span></span>
       <input class="form-range" type="range" min="0" max="100" step="1" value="75" id="aq-skill">
     </label>
-    <label class="form-label">Example base durability · <span id="aq-base">100 uses</span>
-      <input class="form-range" type="range" min="20" max="200" step="4" value="100" id="aq-uses">
+    <label class="form-label" id="aq-life"><span>Base durability · <span id="aq-base">100 points</span></span>
+      <input class="form-range" type="range" min="20" max="400" step="4" value="100" id="aq-uses">
     </label>
   </div>
-  <div class="aq-row" aria-live="polite"><span id="aq-progress"></span><span id="aq-offer"></span></div>
+  </div>
+  <div id="aq-material" class="aq-group">
+    <div class="aq-labels"><span id="aq-source"></span><span id="aq-mat-label" aria-live="polite"></span></div>
+    <div id="aq-choices" class="aq-counts"></div>
+    <label class="form-label" id="aq-auto-input" hidden>Mean grade of inputs
+      <input id="aq-mean" class="form-range" type="range" min="70" max="130" step="1" value="100">
+    </label>
+  </div>
+  <div id="aq-perform" class="aq-group" hidden>
+    <div id="aq-demo" class="aq-group" aria-live="polite">
+      <div class="aq-labels"><span>Target width · first trial</span><span id="aq-window"></span></div>
+      <div class="aq-lane" id="aq-lane" role="img" aria-label="Artisan target"><span id="aq-band"></span></div>
+      <div class="aq-labels text-small text-muted"><span id="aq-detail"></span><span id="aq-time"></span></div>
+    </div>
+    <div class="aq-stages">
+      <label class="form-label">Stage 1 · <span id="aq-percent0">94%</span><input type="range" class="form-range" id="aq-score0" min="0" max="100" step="1" value="94"></label>
+      <label class="form-label">Stage 2 · <span id="aq-percent1">97%</span><input type="range" class="form-range" id="aq-score1" min="0" max="100" step="1" value="97"></label>
+      <label class="form-label">Stage 3 · <span id="aq-percent2">97%</span><input type="range" class="form-range" id="aq-score2" min="0" max="100" step="1" value="97"></label>
+    </div>
+    <div class="text-muted text-small">Recorded scores · Normal at 75% average · Superior at 95% on every stage</div>
+  </div>
+  <div class="aq-row aq-summary" aria-live="polite"><span id="aq-progress"></span><span id="aq-offer"></span></div>
   <div class="aq-group" id="aq-body">
     <div class="aq-dist" id="aq-dist" role="img" aria-label="Chance of each result">
       <span id="aq-lo" class="aq-low"></span><span id="aq-mid" class="aq-medium"></span><span id="aq-hi" class="aq-high"></span>
     </div>
     <table class="table table-sm">
-      <thead><tr><th scope="col">Item</th><th scope="col" class="text-end">Chance</th><th scope="col" class="text-end">Uses</th></tr></thead>
+      <thead><tr><th scope="col" id="aq-namehead">Grade</th><th scope="col" class="text-end" id="aq-probhead">Chance</th><th scope="col" class="text-end" id="aq-usehead">Per 1,000</th></tr></thead>
       <tbody>
         <tr><td><span class="aq-legend aq-low"></span><span id="aq-name0"></span></td><td class="text-end" id="aq-chance0"></td><td class="text-end" id="aq-use0"></td></tr>
         <tr><td><span class="aq-legend aq-medium"></span><span id="aq-name1"></span></td><td class="text-end" id="aq-chance1"></td><td class="text-end" id="aq-use1"></td></tr>
         <tr><td><span class="aq-legend aq-high"></span><span id="aq-name2"></span></td><td class="text-end" id="aq-chance2"></td><td class="text-end" id="aq-use2"></td></tr>
       </tbody>
     </table>
-    <div class="aq-row"><span id="aq-avg" aria-live="polite"></span><span class="text-small text-muted aq-info" id="aq-inputs"></span></div>
+    <div class="aq-row aq-info"><span id="aq-avg" aria-live="polite"></span><span class="text-small text-muted" id="aq-inputs"></span></div>
   </div>
-  <div class="viz-row">
+  <div class="viz-row" id="aq-actions">
     <button class="btn btn-primary" id="aq-roll" type="button">Simulate one craft</button>
-    <span id="aq-result" aria-live="polite"></span>
+    <span id="aq-result" aria-live="polite" class="aq-summary"></span>
   </div>
 </div>
 <script>
@@ -52,60 +95,127 @@
   const root=document.getElementById("rb-quality-odds");
   const el=id=>root.querySelector("#aq-"+id);
   const items=[["Bowl","Pottery",0,4.4,"Clay"],["Storage jar","Pottery",30,17.4,"2 × Clay"],["Milk jug","Pottery",50,27,"2 × Clay"],["Glazed crock","Pottery",90,46.2,"2 × Clay"],["Decorated tile panel","Pottery",100,101,"4 × Clay"],["Work shirt","Tailoring",0,23.6,"Plain linen"],["Apron","Tailoring",30,28.4,"Plain linen"],["Trousers","Tailoring",50,65.4,"2 × Plain linen"],["Sail","Tailoring",70,220,"3 × Sailcloth"],["Formal coat","Tailoring",90,183,"2 × Fine linen"],["Embroidered cloak","Tailoring",100,376,"3 × Damask linen"],["Pine stool","Carpentry",0,6.5,"Pine planks"],["Poplar crate","Carpentry",20,21,"2 × Poplar boards"],["Clamping frame","Carpentry",30,30,"2 × Birch boards"],["Spruce chest","Carpentry",40,39,"2 × Spruce boards"],["Worktable","Carpentry",50,71.5,"3 × Maple boards"],["Walnut cabinet","Carpentry",90,167,"4 × Walnut boards"],["Stitching clamp","Carpentry",30,19.7,"Handle blank"],["Trimmed shelf","Carpentry",70,33.5,"Carved trim"],["Paneled chest","Carpentry",90,82,"2 × Walnut panel"],["Inlaid cabinet","Carpentry",100,136,"3 × Ironwood inlay"],["Tin cup","Blacksmithing",20,16.6,"Tin ingot"],["Wide hoe","Blacksmithing",50,50.4,"2 × Iron ingot"],["Hand plane","Blacksmithing",50,26.2,"Iron ingot"],["Stone chisel","Blacksmithing",70,42,"Nickel ingot"],["Masterwork tool set","Blacksmithing",100,192.8,"3 × Titanium ingot"],["Leather belt","Leatherworking",0,4.4,"Hide"],["Work gloves","Leatherworking",30,9.2,"Hide"],["Satchel","Leatherworking",50,27,"2 × Hide"],["Bellows","Leatherworking",70,36.6,"2 × Hide"],["Travel trunk","Leatherworking",100,101,"4 × Hide"],["Raft","Boatbuilding",0,16.4,"2 × Pine planks"],["Punt","Boatbuilding",20,27.8,"2 × Poplar boards"],["Dinghy","Boatbuilding",30,57.3,"3 × Birch boards"],["Canoe","Boatbuilding",40,74.4,"3 × Spruce boards"],["Rowboat","Boatbuilding",50,121,"4 × Maple boards"],["Fishing boat","Boatbuilding",90,387.8,"8 × Oak beams"],["Garden wall","Masonry",0,40.6,"2 × Building stone"],["Stone foundation","Masonry",30,99.4,"4 × Building stone"],["Workshop hearth","Masonry",50,89.2,"3 × Building stone"],["Stone arch","Masonry",70,137.8,"4 × Building stone"],["Bridge pier","Masonry",90,326.8,"6 × Dressed blocks"],["Monument façade","Masonry",100,577,"8 × Polished slabs"],["Hand mill","Stoneworking",30,8.6,"2 × Stone"],["Stone hoe","Stoneworking",50,6.5,"Stone"],["Wooden spoon","Fletchery",0,2.1,"Pine logs"],["Wooden rake","Fletchery",30,6.3,"Birch logs"]];
+  items.push(["Wheat bread","Baking",0,6.5,"Wheat flour"]);
+  items.push(["Cow milk","Dairying",0,7.1,"Cow care"],["Dried perch","Food preservation",0,4.2,"Perch"],["Farmer’s hearty stew","Cooking",50,45.7,"Beef + corn",["Beef"]],["Fresh curds","Cheesemaking",0,10.5,"Cow milk"],["Aged wheel","Cheesemaking",70,64.8,"3 × Cow milk"],["Iron ingot","Smelting",0,6.2,"Iron ore"],["Pine planks","Sawmilling",0,3.1,"Pine logs"],["Wheat flour","Milling",0,3.1,"Wheat"],["Linen thread","Textile production",0,6.2,"Flax"],["Chicken portions","Butchery",0,2.1,"Chickens"],["Perch fry","Aquaculture",0,4.2,"Perch"],["Cast bracket","Alloying",30,41.4,"Iron ingot + copper ingot",["Iron ingot","Copper ingot"]],["Structural steel","Alloying",70,73.4,"Iron ingot + nickel ingot",["Iron ingot","Nickel ingot"]]);
+  items.push(["Iron axe","Blacksmithing",30,44.7,"Iron ingot + tool handle",["Iron ingot","Tool handle"]]);
+  const modelLife={"Stone hoe":120,"Wide hoe":240,"Iron axe":1500,"Hand mill":220,"Wooden spoon":180,"Hand plane":320,"Stone chisel":310,"Bellows":520,"Stitching clamp":200};
   const option=(target,value,label)=>{
     const op=document.createElement("option");
     op.value=String(value);
     op.textContent=label;
     el(target).append(op);
   };
-  let names=[],price=0;
   const fmt=v=>Number(v.toFixed(3)).toString();
-  let outcomes=[],durability=[],count=0;
+  const put=(id,t)=>{el(id).textContent=t};
+  const grades=["Inferior","Normal","Superior"];
+  const tools=new Set(["Iron axe","Stitching clamp","Wide hoe","Hand plane","Stone chisel","Masterwork tool set","Bellows","Stone hoe","Wooden spoon","Wooden rake","Hand mill"]);
+  const fixtures=new Set(["Garden wall","Stone foundation","Workshop hearth","Stone arch","Bridge pier","Monument façade","Worktable"]);
+  const foods=new Set(["Wheat bread","Cow milk","Dried perch","Farmer’s hearty stew","Fresh curds","Aged wheel"]);
+  const components=new Set(["Iron ingot","Pine planks","Wheat flour","Linen thread","Chicken portions","Perch fry","Cast bracket","Structural steel"]);
+  const tierTwo=new Set(["Stoneworking","Fletchery","Smelting","Sawmilling","Milling","Dairying","Textile production","Butchery","Food preservation","Aquaculture"]);
+  function setInputs(){
+    const [,trade,,,input,explicit]=items[Number(el("item").value)];
+    const pair=input.split(" × ");
+    const units=explicit || (tierTwo.has(trade)?[]:Array(pair.length===2?Number(pair[0]):1).fill(pair.at(-1)));
+    const box=el("choices");
+    box.replaceChildren();
+    units.forEach((unit,i)=>{
+      const label=document.createElement("label");
+      label.className="form-label";
+      label.textContent=unit+(units.length>1&&!explicit?" "+(i+1):"");
+      const sel=document.createElement("select");
+      sel.className="form-select";
+      sel.id="aq-ing"+i;
+      grades.forEach((g,j)=>sel.add(new Option(g,String(70+30*j))));
+      sel.value="100";
+      sel.addEventListener("change",refresh);
+      label.appendChild(sel);
+      box.appendChild(label);
+    });
+  }
+  let outcomes=[],names=[],durability=[],count=0,price=0;
   function refresh(){
-    const skill=Number(el("skill").value),base=Number(el("uses").value);
+    const method=el("method").value,auto=method==="auto",artisan=method==="artisan";
+    const skill=Number(el("skill").value),grade=Number(el("grade").value);
     const [name,trade,unlock,mu,input]=items[Number(el("item").value)];
-    const locked=skill<unlock;
-    price=mu;
-    names=["Inferior "+name,name,"Superior "+name];
-    el("kindname").textContent=trade+" score";
-    el("level").textContent=skill;
-    el("base").textContent=base+" uses";
-    el("skill").setAttribute("aria-valuetext",trade+" "+skill+" of 100. Unlock at "+unlock);
-    el("uses").setAttribute("aria-valuetext",base+" uses");
-    el("offer").textContent="Village offer · "+fmt(mu)+" MU for every grade";
-    el("inputs").textContent="Materials · "+input;
-    el("result").textContent="";
+    const locked=!auto&&skill<unlock;
+    const tool=tools.has(name),fixed=fixtures.has(name);
+    const food=foods.has(name),component=components.has(name);
+    const choices=[...el("choices").querySelectorAll("select")];
+    const m=auto?Number(el("mean").value)/100:choices.length?choices.reduce((s,v)=>s+Number(v.value),0)/(100*choices.length):1;
+    const scale=m+skill/1000;
+    const width=fmt(20*scale)+"%";
+    el("material").hidden=locked;
+    el("choices").hidden=auto||!choices.length;
+    el("auto-input").hidden=!auto;
+    put("source",auto?"Graded materials":choices.length?"Grade by ingredient":"No graded inputs");
+    put("mat-label","Material factor · "+fmt(m*100)+"%");
+    el("mean").setAttribute("aria-valuetext",fmt(m*100)+"%");
+    put("window",width+" of bar");
+    el("band").style.width=width;
+    el("lane").setAttribute("aria-label","Target spans "+width+" of the bar");
+    put("detail","Base 20% · skill adds "+fmt(skill/50)+" percentage points");
+    put("time","Timing window · "+fmt(400*scale)+" ms");
+    const base=Number(el("uses").value);
+    el("machine").hidden=!auto;
+    el("manual").hidden=auto;
+    el("life").hidden=fixed||food||component;
+    el("perform").hidden=!artisan||locked;
     el("body").hidden=locked;
-    el("roll").disabled=locked;
+    el("actions").hidden=artisan||locked;
+    el("roll").disabled=artisan||locked;
     el("uses").disabled=locked;
+    put("kindname",trade+" score");
+    put("level",skill);
+    put("base",base+" "+(tool?"points":"uses"));
+    el("skill").setAttribute("aria-valuetext",trade+" "+skill+" of 100. Unlock at "+unlock);
+    el("uses").setAttribute("aria-valuetext",base+(tool?" points":" uses"));
+    put("offer",auto?"Operator skill · "+(70+10*grade)+"+":"Village offer · "+fmt(mu)+" MU");
+    put("result","");
     count=0;
+    outcomes=[];
     if(locked){
-      outcomes=[];
-      el("progress").textContent="Locked · requires "+trade+" "+unlock;
+      put("progress","Locked · requires "+trade+" "+unlock);
       return;
     }
-    const low=0.8/(1+(skill/15)**4);
-    const high=0.05*2**(-((100-skill)/10)*(1+unlock/100));
-    outcomes=[low,1-low-high,high];
-    const interval=Math.round(1/high).toLocaleString("en-US");
-    el("progress").textContent="Superior · about 1 in "+interval+" crafts";
-    durability=[base*0.75,base,base*1.25];
+    const scores=[0,1,2].map(i=>Number(el("score"+i).value));
+    const avg=scores.reduce((sum,x)=>sum+x,0)/3;
+    scores.forEach((v,i)=>{put("percent"+i,v+"%");el("score"+i).setAttribute("aria-valuetext",v+"%")});
+    const result=scores.every(x=>x>=95)?2:avg<75?0:1;
+    const rate=auto?[0,.02,.01,.001][grade]:.8/(1+(skill/15)**4);
+    const low=Math.min(1,Math.max(0,rate*(2-m)));
+    outcomes=artisan?grades.map((g,i)=>i===result?1:0):[low,1-low,0];
+    const limit=skill===100?"1,000":Math.max(1,10*Math.floor(skill/10));
+    put("progress",auto?"Grade "+grade+" · eligible automated output":artisan?"Average "+fmt(avg)+"% · "+grades[result]:"Standard limit · "+limit+(limit===1?" attempt":" attempts"));
+    price=mu;
+    names=auto?grades:["Inferior "+name,name,"Superior "+name];
+    durability=food?[mu*3,mu*4,mu*5]:tool?[Math.round(base*67/100),base,Math.round(base*133/100)]:[Math.round(base*.75),base,Math.round(base*1.25)];
+    put("namehead",auto?"Grade":"Item");
+    put("probhead",artisan?"Result":"Chance");
+    put("usehead",auto?"Per 1,000":food?"Minutes":fixed||component?"Wear":tool?"Points":"Uses");
     const summary=[];
     ["lo","mid","hi"].forEach((id,i)=>{
       const odds=fmt(outcomes[i]*100)+"%";
-      el("name"+i).textContent=names[i];
+      const shown=artisan?(i===result?"Selected":"—"):odds;
+      put("name"+i,names[i]);
       el(id).style.width=odds;
-      el("chance"+i).textContent=odds;
-      el("use"+i).textContent=durability[i];
-      summary.push(names[i]+" "+odds);
+      put("chance"+i,shown);
+      put("use"+i,auto?fmt(outcomes[i]*1000):fixed||component?"None":fmt(durability[i]));
+      summary.push(names[i]+" "+shown);
     });
     el("dist").setAttribute("aria-label",summary.join(", "));
-    const avg=outcomes.reduce((acc,w,i)=>acc+w*durability[i],0);
-    el("avg").textContent="Average life · "+fmt(avg)+" uses";
+    put("inputs",auto?"Expected counts across graded items":"Materials · "+input);
+    const expected=outcomes.reduce((acc,v,i)=>acc+v*durability[i],0);
+    put("avg",auto?"No personal tool or skill gain":fixed?"Permanent installation":component?"Graded ingredient":(artisan?"Result · ":"Mean · ")+fmt(expected)+(food?" min":tool?" points":" uses"));
+    put("roll",auto?"Simulate 1,000 items":"Simulate one craft");
   }
   function chooseRecipe(){
-    const unlock=items[Number(el("item").value)][2];
+    const [name,,unlock]=items[Number(el("item").value)];
     if(Number(el("skill").value)<unlock)el("skill").value=unlock;
+    el("uses").max=modelLife[name]>400?Math.ceil(modelLife[name]*1.5):400;
+    el("uses").step=tools.has(name)?1:4;
+    el("uses").value=modelLife[name]||100;
+    setInputs();
     refresh();
   }
   function chooseSkill(){
@@ -118,20 +228,29 @@
   for(const kind of new Set(items.map(r=>r[1])))option("kind",kind,kind);
   el("kind").addEventListener("change",chooseSkill);
   el("item").addEventListener("change",chooseRecipe);
-  el("skill").addEventListener("input",refresh);
-  el("uses").addEventListener("input",refresh);
+  for(const key of ["method","grade"])el(key).addEventListener("change",refresh);
+  for(const key of ["skill","uses","score0","score1","score2","mean"])el(key).addEventListener("input",refresh);
   el("roll").addEventListener("click",()=>{
-    if(!outcomes.length)return;
-    const n=Math.random();
-    const i=n<outcomes[0]?0:n<1-outcomes[2]?1:2;
+    if(!outcomes.length||el("method").value==="artisan")return;
+    if(el("method").value==="auto"){
+      let n=0;
+      for(let j=0;j<1000;j++)if(Math.random()<outcomes[0])n++;
+      put("result",n+" Inferior · "+(1000-n)+" Normal · 0 Superior");
+      return;
+    }
+    const k=Math.random()<outcomes[0]?0:1;
+    const title=items[Number(el("item").value)][0];
     count++;
-    el("result").textContent="Roll "+count+" · "+names[i]+" · "+durability[i]+" uses · "+fmt(price)+" MU";
+    const life=fixtures.has(title)||components.has(title)?"":fmt(durability[k])+(foods.has(title)?" min · ":tools.has(title)?" points · ":" uses · ");
+    put("result","Roll "+count+" · "+names[k]+" · "+life+fmt(price)+" MU");
   });
-  el("kind").value="Pottery";
+  el("kind").value="Boatbuilding";
   chooseSkill();
-  el("item").value=String(items.findIndex(x=>x[0]==="Bowl"));
+  el("item").value=String(items.findIndex(item=>item[0]==="Canoe"));
+  el("skill").value="80";
   chooseRecipe();
   el("dist").classList.add("aq-ready");
+  el("lane").classList.add("aq-ready");
 })();
 </script>
 

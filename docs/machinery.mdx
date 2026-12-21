@@ -45,18 +45,26 @@ import Jump from '@site/src/components/Jump';
 
 **Example · M24.** Build a treadle loom, convert it to a mechanical loom, then fit the automated pattern loom. The three steps take 40 minutes of assembly and cost **100,000 MU in parts plus 100,000 MU in fees** altogether. Preparing the parts in sequence adds about 17.4 hours with inputs ready. This estimate includes processing waits and excludes upstream gathering and manufacture. [Try the builder and operator checks](./skill-planner.mdx).
 
-## Operation and service {#operation-and-service}
+## Operation and queues {#operation-and-service}
 
-**Operation.** Start and collect each run by hand. Reserve the full ingredients for each queued batch. Divide the eligible time by the highest applicable machine rate once. A 21-second recipe takes 14 seconds at 1.5×. Separate stations may run different orders. Keep the original ingredient checks, hunger penalty, quality rolls, nourishment and prices. Pause on lost qualifications. The machine stays with its owner, who can sell or barter it. The municipality has no standing purchase offer.
+**Operation.** Start and collect each run by hand. Reserve the full ingredients for each machine queue. Divide the eligible time by the highest applicable machine rate once. A 21-second recipe takes 14 seconds at 1.5×. Only fully automated machines can continue at a separate station while the operator works elsewhere. Keep the original ingredient checks, hunger penalty, base nourishment and prices. Pause on lost qualifications. The machine stays with its owner, who can sell or barter it. The municipality has no standing purchase offer.
 
-**Queues and training.** Workshop queues pause at logout. Only prepared care and ordinary growth continue offline. Machines never harvest, replant, sell or begin a new cycle on their own. Only manual work earns practice. Extra heads, queued batches and offline time earn none. Each parallel gathering attempt uses one tool use and one shared chance, including misses. Keep the normal roll and attempt duration. Stop when the target is empty and reset the count on a new target. Equipment never reserves a resource or changes its richness.
+**Queues and training.** Each machine keeps the capacity stated in its design. The [Standard batch limit](./quality.mdx#standard) applies to the character’s own work. Workshop queues pause at logout. Only prepared care and ordinary growth continue offline. Machines never harvest, replant, sell or start another run on their own. Only personal work earns practice. Extra gathering heads and automated jobs earn none.
 
-**Placement.** Portable equipment travels with the player. Field equipment serves private plots, pens and ponds. Benches use workshop space. Each heavy installation includes one [stone foundation](./plots.mdx#work-on-an-existing-structure-additional-stone-or-finished-p) across its entire upgrade path. Count it once, including when converting an existing installation. Grade 3 shows a distinctive finish and identifies its maker and workshop on inspection. Prestige leaves quality and sale prices unchanged.
+**Parallel gathering.** Each attempt, including a miss, uses one shared resource chance. Check wear only on an ordinary inventory tool used for that attempt. Keep the usual extraction odds and timing. Stop at depletion and reset the count on a new target. Equipment never reserves a resource or changes its richness.
 
-**Service every 120 uses.** Each completed build or upgrade includes its first working set. Replace one part to restore 120 uses. Count each attempt, scan, batch or pond cycle, ten field squares or trees, or five pen places. Carry fractions forward. Keep ordinary tool wear separate and charge each cost only once.
+**Placement.** Portable equipment travels with the player. Field equipment serves private plots, pens and ponds. Benches use workshop space. Each heavy installation includes one [stone foundation](./plots.mdx#work-on-an-existing-structure-additional-stone-or-finished-p) across its entire upgrade path. Count it once, including when converting an existing installation. Grade 3 shows a distinctive finish and identifies its maker and workshop on inspection. The maker’s mark has no effect on output grades or sale prices.
 
-| Grade | Replacement part | Price (MU) | MU per use |
-| --- | --- | ---: | ---: |
-| 1 | Iron nails | 11.8 | 0.098 |
-| 2 | Cast bracket | 41.4 | 0.345 |
-| 3 | Metal fittings | 79.2 | 0.660 |
+## Automated output · D39 {#automated-output}
+
+**Fully automated output · D39.** Roll [Apparent Quality](./quality.mdx#material-quality) independently for each graded output. The table gives the base rates for each machine grade at M = 1. Multiply the Inferior rate by **2 − M** using the material factor for that execution. The remainder is Normal. Only [Artisan production](./quality.mdx#artisan) can yield Superior. Installed equipment, Mastery machines and vehicles have no wear, service interval or replacement parts. [Fuel](./plans.mdx#p16) remains a possible future operating cost.
+
+| Machine grade | Investment | Inferior | Normal | Superior |
+| --- | ---: | ---: | ---: | ---: |
+| 1 · Average | 50,000 MU | 2% | 98% | 0% |
+| 2 · Good | 100,000 MU | 1% | 99% | 0% |
+| 3 · Excellent | 200,000 MU | 0.1% | 99.9% | 0% |
+
+For 1,000 graded items at M = 1, expect about 20 Inferior items at grade 1, 10 at grade 2 and 1 at grade 3. With all Superior inputs, the grade 1 rate falls to 1.4%. With all Inferior inputs, it rises to 2.6%. Actual counts vary. A grade 3 automated loom can still make an Inferior cloak. A tailor seeking a Superior cloak must work on it personally.
+
+[Compare automated grades](./quality.mdx#interactive) · [Check the playtest](./tests.mdx#t122)

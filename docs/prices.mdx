@@ -10,7 +10,7 @@ import Jump from '@site/src/components/Jump';
 
 <Jump id="balance-within-each-tier" />
 
-**Balance within each tier.** Aim for net MU per hour of work within **±5% of the median** for professions at the same tier, recipe score and investment. Use comparable equipment and access. Include work the trade requires, such as finding a target, moving to it and making an attempt, even if it fails. Exclude idle time and time when a process runs unattended. Count any other work toward the trade that earned it. Moving up a tier deliberately raises the return for each step of work. The 5% tolerance applies only within the comparison group.
+**Balance within each tier.** Aim for net MU per hour of work within **±5% of the median** for professions at the same tier, recipe score and investment. Use comparable equipment and access. Include work the trade requires, such as finding a target, moving to it and making an attempt, even if it fails. Count Standard manufacturing while it occupies the character at the station. Exclude idle time, free waits and independent machine time. Count any other work toward the trade that earned it. Moving up a tier deliberately raises the return for each step of work. The 5% tolerance applies only within the comparison group.
 
 **After all professions are designed, rebalance every item and process together.** Follow each production chain from gathering through use or sale. Recheck inputs, yields, byproducts, active time, delays, concurrent work, fees, wear, automation, hunger and skill progression. Compare net MU per hour of work against the tier median for comparable players. Keep the tier premiums and review Mastery investments and payback separately. Update the [price list](./tier-1.mdx) and [calculator](./earnings.mdx) together.
 
@@ -27,8 +27,8 @@ import Jump from '@site/src/components/Jump';
 | Skill tier | Use the producing skill’s multiplier M. Each tier above the first adds 10 percentage points to the tier 1 rate. |
 | Work added | **G × (A + W) × M** pays for this step. Each recipe uses its own tier once. |
 | Materials | Use the quantities and ingredients actually consumed at their municipal values. Each component carries its materials and prior work forward once. Exclude player trade premiums and Apparent Quality. |
-| Wear | Divide standard setup cost by batches before replacement. The reference prices exclude shared facility charges. Deduct municipal planting and care fees when testing field income. |
-| Municipal offer | **Materials + wear + work added** for the batch. Divide by identical units or split the total among different outputs. Carry fractional MU through the chain. The maker’s current skill and the quality roll leave this offer unchanged. |
+| Equipment allowance | Spread the reference setup cost across the trial volume. “Wear” in the price tables refers to this allowance. The reference prices exclude shared facility charges. Deduct municipal planting and care fees when testing field income. |
+| Municipal offer | **Materials + wear + work added** for the batch. Divide by identical units or split the total among different outputs. Carry fractional MU through the chain. The maker’s current skill and the item’s grade leave this offer unchanged. |
 | Net earnings | Subtract materials, wear and other operating costs from sales. Multiply by **3,600 ÷ elapsed seconds** for net MU per hour. |
 
 | Tier | Skill group | Multiplier | Premium over tier 1 |
@@ -45,34 +45,39 @@ For eligible tier 1–3 items, the village store uses the same offer for everyon
 
 <Jump id="municipal-store-inventory" />
 
-**Municipal store inventory.** For the first version, assume the store has unlimited stock of the goods it lists. A farmer can buy seeds for unlocked crops even if no one in the village has sold seeds to the store. Skill and project requirements still apply. Posted prices stay fixed as local supply and demand change.
+**Municipal store inventory.** For the first version, assume the store has unlimited stock of the goods it lists. A farmer can buy seeds for unlocked crops even if no one in the village has sold seeds to the store. Skill and project requirements still apply. Posted prices stay fixed as local supply and demand change. For [ordinary tools](./barter.mdx#equipment-levels), only Level 2 in Normal quality has a retail listing. Level 1 is the starting method or basic replacement. Players supply Levels 3–5.
 
-**What the village buys (D06).** An isolated village buys eligible goods from the start. Players can also trade locally, and a Bridge opens global trade.
+<Jump id="buyback" />
+
+**What the village buys (D06 and D36).** From day one, the village buys only eligible, unused goods across all professions. First use ends eligibility even if the item loses no durability. Repairs and changes of owner never restore unused status. Players can also trade locally, and a Bridge opens global trade. The listed offer is what the village pays the seller.
 
 <Jump id="goods-or-services-how-players-sell-them" />
 
 | Goods or services | How players sell them |
 | --- | --- |
-| Ordinary tier 1–3 goods, including rare minerals and farm-raised young | The village buys any quantity at the [listed offer](./tier-1.mdx#trial-prices-for-323-entries). |
+| Ordinary tier 1–3 goods other than tools, including rare minerals and farm-raised young | The village buys any quantity of unused goods at the [listed offer](./tier-1.mdx). Players can trade used goods [in person](./inventory.mdx#in-person) only. |
+| [Ordinary tools](./barter.mdx#equipment-levels) | The village buys unused player-made tools at Levels 2–5 at the listed offer for that model, regardless of quality. Players can trade used tools [in person](./inventory.mdx#in-person) only. |
 | [Special forest exclusives](./special-resources.mdx#what-players-find) | Sell directly to the village at the listed price. All 32 qualify, including the eight animals. |
 | Ordinary live wild captures | Sell to a keeper or fill a matching municipal wildlife order. Every village offers these orders from day one. Skill and species unlocks still apply. |
 | Emergency berries, free starter supplies and goods bought from the store and resold unchanged | No municipal buyback. Players can sell eligible goods they produce with those supplies, such as apples grown from a starter sapling. |
 | Services and Mastery creations | Players negotiate terms directly. The village makes no routine offer. [D50](./decisions.mdx#d50) leaves periodic feast orders open. |
 
-**Shared facilities (D03).** Communal pens, pasture, workshops and other shared facilities have no entry fee. Players still cover consumables, equipment wear and [municipal field fees](./crops.mdx#municipal-field-fees-d03). The livestock ration already includes water.
+**Shared facilities (D03).** Communal pens, pasture, workshops and other shared facilities have no entry fee. Players still cover consumables, ordinary tool wear and [municipal field fees](./crops.mdx#municipal-field-fees-d03). The livestock ration already includes water.
 
-**Private equipment.** Replace working parts after **120 full uses**. The land and breeding adults do not wear out. Each field unit covers ten squares and each pen unit serves five animals. A 15-place pen needs three units, costing 36 MU up front and 0.30 MU per full cycle.
+<Jump id="private-equipment" />
 
-| Equipment | Setup (MU) | Full use | Wear (MU) |
+**Private equipment.** A setup is a one-time purchase. Fields, pens, ponds, beds and installed workshops have no durability meter, repair bill or replacement cycle. The land and breeding adults also remain in use. Each field unit covers ten squares and each pen unit serves five animals. A 15-place pen needs three units costing 36 MU up front.
+
+| Equipment | Setup (MU) | Trial unit | Allocation (MU) |
 | --- | ---: | --- | ---: |
 | Field equipment for 10 squares | 12 | Crop cycle | 0.10 |
 | Pen equipment for 5 animals | 12 | Care cycle | 0.10 |
 | Fish pond | 120 | Harvest | 1 |
 | Aquaponics bed | 360 | Harvest | 3 |
-| Basic workshop equipment | 120 | Batch | 1 |
-| Advanced workshop equipment | 240 | Batch | 2 |
-| Boatbuilding equipment | 360 | Batch | 3 |
+| Basic workshop equipment | 120 | Recipe | 1 |
+| Advanced workshop equipment | 240 | Recipe | 2 |
+| Boatbuilding equipment | 360 | Recipe | 3 |
 
-Use the [equipment allowance for each skill](./ingredient-rules.mdx#skill-active-steps-timed-steps-setup-mu-mu-per-batch) once per batch. Steps with a zero allowance carry no equipment charge. Private field and pen wear affects the owner’s net income. The store pays the same price for produce and livestock regardless of where they were raised.
+**Pricing trial only.** The tables spread each setup cost over 120 reference units to keep existing offers comparable. A 36 MU pen setup contributes 0.30 MU per cycle to this comparison. The village collects no such payment, and nothing breaks at 120. Count the [reference allowance](./ingredient-rules.mdx#skill-active-steps-timed-steps-setup-mu-mu-per-batch) once per recipe execution, even when a run contains many executions. For actual cash flow, record the purchase once and deduct only real operating costs, including ordinary tool replacements. Avoid counting the same expense twice.
 
 [View Tier 1 prices](./tier-1.mdx) · [Tier 2 prices](./tier-2.mdx) · [Tier 3 prices](./tier-3.mdx)

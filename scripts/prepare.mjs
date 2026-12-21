@@ -27,14 +27,20 @@ for(const filename of readdirSync('docs').sort().filter(x=>/\.mdx?$/.test(x))){
  const path='/docs'+slug+(slug.endsWith('/')?'':'/');
  let anchor='',heading='',label=title;
  index.push({title,label,path,body:''});
- for(const line of data.split('\n---\n').slice(1).join('\n').split('\n')){
-  if(!line||/^(import |\$\$|\\|<Simulator|<Pathways|<Tools|<CatalogDownload|\| [-:]+ \|)/.test(line))continue;
+ for(const line of data.split(/\r?\n---\r?\n/).slice(1).join('\n').split('\n')){
+  if(!line||/^(import |\$\$|\\|<Simulator|<Pathways|<Tools|<CatalogDownload|<ToolDownloads|P_\{|\| [-:]+ \|)/.test(line))continue;
   const sec=line.match(/^##+ (.+?) \{#([^\}]+)\}/);
   if(sec){heading=sec[1];anchor='#'+sec[2];index.push({title,label:heading,path:path+anchor,body:''});continue;}
   const id=line.match(/<Jump id="([^"]+)"/);
   if(id)anchor='#'+id[1];
   const raw=clean(line.replace(/^- \[.\] /,''));
   if(raw.length<4)continue;
+  if(id?.[1]?.startsWith('ot')){
+    const cols=line.split('|');
+    label=clean(cols[1]).split(' · ')[0];
+    index.push({title,label,path:path+anchor,body:raw});
+    continue;
+  }
   let lead=line.match(/\*\*([^\*]+)\*\*/);
   const task=line.match(/^- \[.\] /);
   label=task&&lead?lead[1]+' · '+heading:(line.startsWith('| **M')?lead[1]:heading||title);

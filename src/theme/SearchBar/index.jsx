@@ -6,7 +6,7 @@ import {createPortal} from 'react-dom';
 import MiniSearch from 'minisearch';
 import {useHistory} from '@docusaurus/router';
 
-const common=[['Skill & recipe planner','skill-planner'],['Machinery catalog','catalog'],['Municipal pricing','prices'],['Land ownership','plots'],['Open decisions','decisions']].map(([title,path])=>({title,label:title,path:'/docs/'+path+'/',body:''}));
+const common=[['Skill & recipe planner','skill-planner'],['Machinery catalog','catalog'],['Ordinary tools','ordinary-tools'],['Inventory & trade','inventory'],['Municipal pricing','prices'],['Land ownership','plots'],['Open decisions','decisions']].map(([title,path])=>({title,label:title,path:'/docs/'+path+'/',body:''}));
 function excerpt(body,query){
  if(!body)return '';
  const word=query.toLowerCase().split(/\s+/).sort((a,b)=>b.length-a.length)[0];
@@ -49,7 +49,12 @@ export default function SearchBar(){
   if(!q)return common;
   if(!engine)return [];
   const seen=new Set();
-  return engine.search(q,{prefix:true,combineWith:'AND',boost:{label:3,title:1.8}}).filter(hit=>{
+  const found=engine.search(q,{prefix:true,combineWith:'AND',boost:{label:3,title:1.8}});
+  if (/^[dtph]\d+[a-z]?$/i.test(q)) {
+    const exact=hit=>hit.label.split(' ')[0].toLowerCase()===q.toLowerCase();
+    found.sort((a,b)=>Number(exact(b))-Number(exact(a)));
+  }
+  return found.filter(hit=>{
     if(seen.has(hit.path))return false;seen.add(hit.path);return true;
   }).slice(0,16);
  },[engine,q]);

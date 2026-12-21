@@ -1,0 +1,4977 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rimebridge • D37 | Tools of the trades</title>
+<style>
+@font-face{font-family:Inter;src:url(../img/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+:root{font:15px/1.55 Inter,system-ui,sans-serif;color-scheme:dark;--bg:#09111b;--card:#101b29;--paper:#0c1623;--ink:#f1f6fb;--body:#c0cedf;--mute:#9fb3c8;--accent:#76e1fc;--blue:#132f43;--rule:#253749;--ok:#79dabf;--gold:#ffc681;--nav:252px}
+body{margin:0;background:var(--bg);color:var(--body);letter-spacing:-.015em}
+button,select,input{font:inherit;color:inherit;border:1px solid var(--rule);border-radius:7px;background:var(--card);padding:8px 12px}
+button,select,summary{cursor:pointer}
+button:hover,summary:hover,a:hover{color:var(--accent);border-color:var(--accent)}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+b,strong,h1,h2,h3{color:var(--ink)}h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.035em;line-height:1.22}h1{font-size:clamp(27px,3vw,42px);margin:7px 0 8px;font-weight:740}h2{font-size:20px}h3{font-size:17px}a{color:var(--accent)}
+header{padding:0 2.4vw;display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--rule);min-height:65px;background:var(--paper)}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:720;color:var(--ink);letter-spacing:-.05em}
+.brand svg{width:33px;height:33px}.crumb{border-left:1px solid var(--rule);padding-left:17px;font-size:14px;font-weight:540}
+.eyeline,.caption,.navTitle,.overline{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:710;color:var(--mute)}
+.grow{flex:1}.actions{display:flex;align-items:center;gap:9px}
+.actions button{font-size:13px;font-weight:550;padding:7px 12px}
+.layout{max-width:1620px;margin:auto;display:grid;grid-template-columns:var(--nav) minmax(0,1fr)}
+aside{background:var(--paper);border-right:1px solid var(--rule);height:100vh;position:sticky;top:0;overflow:auto;padding:0 12px 30px;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.searchBox{position:sticky;top:0;background:var(--paper);padding:21px 5px 13px;z-index:1}
+#search{width:100%;font-size:13px;padding:10px 12px;background:var(--bg)}
+#search::placeholder{color:var(--mute)}
+.navTitle{margin:15px 0 8px;padding-left:12px}.navTitle:first-child{margin-top:4px}
+#roles button{display:flex;align-items:baseline;width:100%;text-align:left;padding:8px 10px;gap:9px;font-size:13.5px;line-height:1.4;background:none;border:1px solid transparent;font-weight:490}
+#roles button span{font-size:11px;font-variant-numeric:tabular-nums;color:var(--mute);font-weight:560}
+#roles button:hover{background:var(--card)}#roles [aria-current=true]{background:var(--blue);color:var(--accent);font-weight:660}#roles button[aria-current=true] span{color:var(--accent)}
+main{padding:24px clamp(20px,3.5vw,65px) 55px;width:100%;max-width:1290px;min-width:0;margin:0 auto}
+#pager{display:flex;align-items:center;gap:7px;margin-bottom:18px}
+#pager button{background:none;line-height:1.2;font-size:13px;padding:7px 11px}
+#pager .counter{font-size:13px;color:var(--mute);margin-right:7px}
+.hero{position:relative;isolation:isolate;background:#0e2235;border:1px solid #284059;overflow:hidden;padding:23px 27px;border-radius:13px;min-height:147px;display:flex;flex-direction:column;justify-content:center}
+.hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0c1829 0%,#0d1b2ef5 32%,#0a1728a9 53%,#0b1a2930 85%),url(../img/rimebridge.png) no-repeat 55% 47% / cover;z-index:-1}
+.hero .eyeline{color:#8de5ff}.hero p{font-size:14px;color:#d4e4f7;font-weight:510}
+.tabs{display:flex;flex-wrap:wrap;gap:16px;border-bottom:1px solid var(--rule);margin:11px 0 17px}
+.tabs button{border:none;background:none;border-bottom:2px solid transparent;border-radius:0;padding:10px 0;font-size:14px;font-weight:570}
+.tabs button[aria-pressed=true]{color:var(--accent);border-color:currentColor}
+.scope{font-size:14px;line-height:1.65;max-width:88ch;margin:17px 0 19px}
+.scope b{color:var(--ink)}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 11px}
+.quality{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mute)}.quality select{padding:6px 8px;color:var(--ink);font-size:13px}
+.tools{background:var(--card);border-radius:11px;border:1px solid var(--rule);overflow:hidden;font-variant-numeric:tabular-nums}
+.trow{position:relative;display:grid;grid-template-columns:minmax(0,1.75fr) .45fr .89fr .8fr .62fr;gap:12px;text-align:left;align-items:center;width:100%;padding:13px 18px;border:0;border-bottom:1px solid var(--rule);border-radius:0;font-size:14px;line-height:1.35;background:none}
+.trow:last-child{border-bottom:0}.trow>*:not(:first-child){text-align:right}
+.trow b{font-weight:590}.tn{display:flex;gap:10px;align-items:center;min-width:0}.tn small{color:var(--mute);font-weight:520;padding:4px 6px;background:#1b2a3b;border-radius:5px;font-size:11px;min-width:26px;text-align:center}.tn>span{min-width:0;overflow-wrap:anywhere}.trow:first-child{padding-top:11px;padding-bottom:11px;background:#172437;font-size:11.5px;font-weight:540;color:#a9bdd0}
+button.trow:hover{background:#142437;color:var(--ink);border-color:var(--rule)}button.trow[aria-pressed=true]{box-shadow:inset 3px 0 var(--accent);background:var(--blue);color:#e4f6ff}
+button.trow[aria-pressed=true] .tn b,button.trow[aria-pressed=true] .tn small{color:var(--accent)}button.trow[aria-pressed=true] .tn small{background:#17445c}
+button.trow:focus-visible{outline-offset:-3px}.trow .bump{color:var(--ok);font-weight:540}.baseline{font-size:13px;color:var(--mute)}.afterTable{margin:9px 0;color:var(--mute);font-size:12px;line-height:1.5}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:21px 0 14px}
+.panel{background:var(--card);padding:20px;border:1px solid var(--rule);border-radius:11px;min-width:0}
+.panel h3{margin:6px 0 11px}.caption{color:var(--accent);letter-spacing:.115em}
+.info{font-size:13px;color:var(--body);line-height:1.6}
+.summary{font-size:15px;font-weight:570;color:var(--ink);margin:4px 0 5px}
+.items{padding:12px 0;display:flex;flex-wrap:wrap;gap:6px}.items span{display:inline-block;background:#192839;border:1px solid #2c3e51;border-radius:6px;color:#e3edfc;font-size:12.5px;padding:5px 9px}
+.ask{font-size:12px;line-height:1.55;color:var(--mute);padding:0 0 4px}
+.money{border-top:1px solid var(--rule);margin-top:12px;padding-top:8px;font-variant-numeric:tabular-nums}
+.money div{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:13px;margin:4px 0}.money b{font-weight:570;text-align:right}
+.calc{padding:18px 20px;border:1px solid var(--rule);background:var(--paper);border-radius:11px}
+.calc h3{margin:0 0 7px}
+.calcInputs{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0}
+.calcInputs label{display:grid;gap:5px;flex:1;min-width:120px;width:100%;font-size:12px;color:var(--mute)}
+.calcInputs input{color:var(--ink);min-width:0;width:100%;padding:6px 9px;font-size:15px}
+.calc .result{font-weight:580;color:var(--ok);font-size:14px}.calc .warn{color:var(--gold)}
+.foot{margin:18px 0;padding:12px 0;border:solid var(--rule);border-width:1px 0;font-size:12px;color:var(--mute)}
+.footerAction{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.footerAction button{font-size:13px}
+.next{color:var(--accent)}.hideDesk{display:none}
+dialog{max-height:87dvh;max-width:min(92vw,655px);border:1px solid #30465d;color:var(--body);background:var(--paper);border-radius:14px;padding:24px 28px}
+dialog::backdrop{background:#020711cc}dialog h2{margin:5px 0 15px}dialog h3{margin:21px 0 6px;font-size:15px;color:var(--accent)}dialog p{font-size:14px;line-height:1.6}
+dialog .close{float:right;padding:6px 12px;font-size:13px}.noHits{padding:10px 9px;font-size:13px}.noHits button{text-decoration:underline}
+#print{display:none}
+@media(min-width:1450px){:root{--nav:292px}.trow{padding:15px 21px}.hero{min-height:166px}.panel{padding:23px}#roles button{font-size:14px}}
+@media(max-width:1080px){:root{--nav:218px}main{padding:22px}.trow{padding:13px 12px;font-size:13px;gap:8px}.tn{gap:7px}.hero{padding:22px}.cards{gap:10px}.panel{padding:16px}}
+@media(max-width:840px){.layout{display:block}aside{display:none}.hideDesk{display:block}#mobile{min-width:0;flex:1;font-weight:600;width:60%;font-size:14px}#pager .eyeline,#pager .counter,#pager .grow{display:none}.crumb{display:none}header{min-height:58px;padding:8px 16px;gap:6px}.brand{font-size:18px}.actions button{font-size:12px;padding:7px}.cards{grid-template-columns:1fr}.hero:before{background-position:74% 50%}main{padding:18px}}
+@media(max-width:580px){.brand svg{width:26px;height:26px}.brand{font-size:17px;gap:6px}.actions{gap:5px}header{padding:8px 11px}.actions button{font-size:11.5px}.hero{padding:16px;min-height:130px}.hero h1{font-size:25px}.hero p{font-size:12px}.hero:before{background-size:cover}.eyeline,.caption{font-size:10px}.scope{margin:14px 0;font-size:13px}.trow{grid-template-columns:1fr .96fr 1.24fr .9fr;font-size:13.5px;padding:11px 13px;gap:5px}.trow>span:not(:first-child){text-align:left}.trow .tn{grid-column:1/-1;font-size:14px;margin-bottom:4px}.trow:first-child>span:first-child{display:none}.trow:first-child{font-size:11px}.tabs{gap:12px}.tabs button{font-size:12px}.topline{flex-wrap:wrap;gap:6px}.topline h2{font-size:16px}.quality{font-size:0;gap:0}.quality select{font-size:12px;max-width:152px}main{padding:14px}.calc{padding:15px}#pager{margin-bottom:12px}.afterTable{font-size:11px}.scope b{display:block}.hero p{max-width:235px}.actions .printBut{display:none}}
+#market{font-size:13.5px;line-height:1.55;padding:12px 15px;border-radius:8px;margin-top:12px;background:#0c2637;color:#d2e8f2}#market b{color:#75e2cd}#market span{color:var(--mute)}.tn small{min-width:30px;text-align:center}
+</style>
+<script>if(self!==parent)document.documentElement.classList.add('embedded');</script>
+<style>
+@media screen {
+ :root[data-theme=light]{color-scheme:light;--bg:#f9fcff;--card:#fff;--paper:#edf5fa;--ink:#112b41;--body:#31495c;--mute:#496478;--accent:#006980;--blue:#e3f5fc;--rule:#cfdee9;--ok:#13755f;--gold:#985214}
+ :root[data-theme=light] #market span{color:#bad1e6}
+ .hero h1{color:white}
+ .embedded header,.embedded .layout aside,.embedded #pager :is(.eyeline,.grow,.counter){display:none}
+ .embedded .layout{display:block}
+ .embedded main{padding:14px}
+ .embedded #mobile{display:block;min-width:0;flex:1;font-weight:600;width:60%;font-size:14px}
+ .embedded #pager button{min-height:40px}
+ .embedded .hero{min-height:120px}
+ .embedded .footerAction{flex-wrap:wrap}
+ .embedded .footerAction button{min-width:0}
+ .embedded .scope{margin-block:1em}
+ .embedded .calcInputs label{min-width:min(138px,100%)}
+ .embedded .topline h2{font-size:17px}
+ .embedded .tabs{flex-wrap:wrap}
+ .embedded dialog[open]{position:fixed;top:1em;margin:0 auto;max-height:min(92vh,620px)}
+ @media(max-width:450px){.embedded main{padding:10px}.embedded .hero p{max-width:100%}.embedded .trow{padding:10px 8px}.embedded #mobile{font-size:13px}.embedded .trow:first-child{font-size:10px}}
+}
+</style>
+<script defer src="./frame.js"></script>
+</head><body>
+<header><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><path d="M3 26 15 9l6 8L29 4l16 22-9-5-7-9-8 13-6-8-5 6z" fill="#58d7f5"/><path d="M4 29q20-13 40 0v9l-6-2c-2-12-26-12-28 0l-6 2z" fill="#24a7dc"/><path d="M13 39q5-4 11-1t11-1M17 44q3-2 7-1t7-1" stroke="#54daf7" stroke-width="2.7" stroke-linecap="round"/></svg> Rimebridge</div><span class="crumb">Tools of the trades</span><div class="grow"></div>
+<div class="actions"><button onclick="openRules()">How it works</button><button class="printBut" onclick="window.print()">Print guide</button><button onclick="download()">Save CSV</button></div></header>
+<div class="layout"><aside><div class="searchBox"><input id="search" type="search" placeholder="Search tools or trades" aria-label="Search professions, tools, makers or parts"></div><nav id="roles" aria-label="Professions"></nav></aside>
+<main id="main">
+<div id="pager"><span class="eyeline">D37 &nbsp; / &nbsp; Ordinary tools</span><div class="grow"></div>
+<select class="hideDesk" id="mobile" aria-label="Choose profession"></select><span class="counter" id="counter"></span>
+<button aria-label="Previous profession" onclick="step(-1)">←</button><button aria-label="Next profession" onclick="step(1)">→</button></div>
+<div id="show"></div>
+<div class="topline"><h2>Tool progression</h2>
+<label class="quality">Apparent Quality<select id="quality" aria-label="Apparent Quality"><option value="0.67">Inferior · −33%</option><option selected value="1">Normal</option><option value="1.33">Superior · +33%</option></select></label></div>
+<div class="tools" id="compare"></div><div id="market" aria-live="polite"></div>
+<p id="caption" class="afterTable"></p>
+<section id="detail" class="cards" aria-live="polite"></section>
+<section class="calc"><h3>Does the tool pay for itself?</h3>
+<p class="info" id="calcHint"></p><div class="calcInputs"><label>Tool price paid (MU)<input id="cost" type="number" min="0" max="999999999" step="any" inputmode="decimal"></label><label>Net MU per work hour<input id="rate" type="number" value="514.29" step="any" min="0" max="999999999" inputmode="decimal"></label></div>
+<p id="break" class="result" aria-live="polite"></p><p class="afterTable" id="worth"></p></section>
+<div id="mastery" class="foot"></div><div class="footerAction"><button onclick="openRules()">Rules</button><button onclick="download()">Save CSV</button><button id="next"  class="next" onclick="step(1)"></button></div>
+<section class="panel" id="inline-rules" hidden></section>
+</main></div>
+<dialog id="guide"><button class="close" onclick="document.querySelector('dialog').close()">Close</button><div class="eyeline">D37 · Tool rules</div><h2>How the catalog works</h2><div id="rules"></div></dialog>
+<div id="print" aria-hidden="true"></div>
+<script>
+const jobs=[
+  {
+    "n": 1,
+    "prof": "Crop farmer",
+    "skill": "Farming",
+    "label": "Tilling rows",
+    "key": "OT01",
+    "base": "Starter hoe",
+    "kind": "width",
+    "unit": "tilling pass",
+    "sec": 1,
+    "scope": "Walk a straight strip and prepare several squares side by side. Lift the tool at the fence or the edge of the plot.",
+    "note": "One pass spends one use if any soil changes. Skip prepared squares. The plow is pushed by hand. Planting, growth, watering and harvesting keep their own timing.",
+    "example": "100 unprepared squares in one strip",
+    "tools": [
+      {
+        "name": "Stone hoe",
+        "maker": "Stoneworking",
+        "route": "Mining",
+        "prev": 80,
+        "tier": 2,
+        "level": 50,
+        "req": 0,
+        "life": 120,
+        "inputs": [
+          [
+            "Stone",
+            1,
+            1
+          ]
+        ],
+        "mat": 1,
+        "wear": 0,
+        "cost": 1,
+        "time": 7,
+        "labor": 5.5,
+        "price": 6.5,
+        "existing": true,
+        "id": "OT01-1",
+        "bonus": 2,
+        "equipmentLevel": 2,
+        "retail": 8.13
+      },
+      {
+        "name": "Iron hoe",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 30,
+        "req": 30,
+        "life": 180,
+        "inputs": [
+          [
+            "Iron ingot",
+            1,
+            6.2
+          ]
+        ],
+        "mat": 6.2,
+        "wear": 2,
+        "cost": 8.2,
+        "time": 21,
+        "labor": 10.8,
+        "price": 19,
+        "existing": false,
+        "id": "OT01-2",
+        "bonus": 4,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Wide hoe",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 50,
+        "req": 50,
+        "life": 240,
+        "inputs": [
+          [
+            "Iron ingot",
+            2,
+            6.2
+          ]
+        ],
+        "mat": 12.4,
+        "wear": 2,
+        "cost": 14.4,
+        "time": 42,
+        "labor": 36,
+        "price": 50.4,
+        "existing": true,
+        "id": "OT01-3",
+        "bonus": 6,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Push plow",
+        "maker": "Carpentry",
+        "route": "Sawmilling",
+        "prev": 80,
+        "tier": 3,
+        "level": 80,
+        "req": 70,
+        "life": 300,
+        "inputs": [
+          [
+            "Oak beams",
+            1,
+            15.7
+          ],
+          [
+            "Iron plate",
+            1,
+            11.8
+          ],
+          [
+            "Cast bracket",
+            1,
+            41.4
+          ]
+        ],
+        "mat": 68.9,
+        "wear": 1,
+        "cost": 69.9,
+        "time": 42,
+        "labor": 57.6,
+        "price": 127.5,
+        "existing": false,
+        "id": "OT01-4",
+        "bonus": 12,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Mechanical seed drill",
+      "Irrigation system",
+      "Steam harvester"
+    ]
+  },
+  {
+    "n": 2,
+    "prof": "Orchard farmer",
+    "skill": "Farming",
+    "label": "Picking apples",
+    "key": "OT02",
+    "base": "Hand picking",
+    "kind": "speed",
+    "unit": "tree picked",
+    "sec": 1,
+    "scope": "Position a basket below a ripe tree and gather that tree’s entire pick in one motion. Better baskets shorten the hand-picking pass.",
+    "note": "Each tree keeps its own watering schedule, fruit count and sapling return. No faster ripening. The grower still needs to harvest by hand.",
+    "example": "One ripe tree at the field trial pace",
+    "tools": [
+      {
+        "name": "Twig picking basket",
+        "maker": "Fletchery",
+        "route": "Logging",
+        "prev": 80,
+        "tier": 2,
+        "level": 0,
+        "req": 0,
+        "life": 600,
+        "inputs": [
+          [
+            "Pine logs",
+            1,
+            1
+          ]
+        ],
+        "mat": 1,
+        "wear": 0,
+        "cost": 1,
+        "time": 7,
+        "labor": 1.1,
+        "price": 2.1,
+        "existing": false,
+        "id": "OT02-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 2.63
+      },
+      {
+        "name": "Linen picking sling",
+        "maker": "Tailoring",
+        "route": "Textile production",
+        "prev": 80,
+        "tier": 3,
+        "level": 20,
+        "req": 30,
+        "life": 2400,
+        "inputs": [
+          [
+            "Plain linen",
+            1,
+            20.2
+          ]
+        ],
+        "mat": 20.2,
+        "wear": 1,
+        "cost": 21.2,
+        "time": 14,
+        "labor": 4.8,
+        "price": 26,
+        "existing": false,
+        "id": "OT02-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Padded picking bag",
+        "maker": "Leatherworking",
+        "route": "Butchery",
+        "prev": 80,
+        "tier": 3,
+        "level": 50,
+        "req": 50,
+        "life": 3500,
+        "inputs": [
+          [
+            "Hide",
+            1,
+            1
+          ],
+          [
+            "Felt",
+            1,
+            29
+          ]
+        ],
+        "mat": 30,
+        "wear": 1,
+        "cost": 31,
+        "time": 28,
+        "labor": 24,
+        "price": 55,
+        "existing": false,
+        "id": "OT02-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Telescoping fruit picker",
+        "maker": "Carpentry",
+        "route": "Sawmilling",
+        "prev": 80,
+        "tier": 3,
+        "level": 80,
+        "req": 70,
+        "life": 5200,
+        "inputs": [
+          [
+            "Spruce boards",
+            1,
+            9.4
+          ],
+          [
+            "Linen thread",
+            1,
+            6.2
+          ],
+          [
+            "Fitted handle",
+            1,
+            24.5
+          ]
+        ],
+        "mat": 40.1,
+        "wear": 1,
+        "cost": 41.1,
+        "time": 42,
+        "labor": 57.6,
+        "price": 98.7,
+        "existing": false,
+        "id": "OT02-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Cider press",
+      "Mechanical fruit picker",
+      "Industrial cider mill"
+    ]
+  },
+  {
+    "n": 3,
+    "prof": "Livestock keeper",
+    "skill": "Animal husbandry",
+    "label": "Feeding a pen",
+    "key": "OT03",
+    "base": "Communal feed scoop",
+    "kind": "speed",
+    "unit": "feeding visit",
+    "sec": 7,
+    "scope": "Fill the troughs in a single pen during the first feeding or a scheduled second feed. A better scoop reduces the time at that visit.",
+    "note": "Keep the ration and number of places fixed. The keeper must return for care. Water, growth and collection are separate.",
+    "example": "One pen feeding, excluding the wait",
+    "tools": [
+      {
+        "name": "Feed scoop",
+        "maker": "Fletchery",
+        "route": "Logging",
+        "prev": 80,
+        "tier": 2,
+        "level": 0,
+        "req": 0,
+        "life": 160,
+        "inputs": [
+          [
+            "Pine logs",
+            1,
+            1
+          ]
+        ],
+        "mat": 1,
+        "wear": 0,
+        "cost": 1,
+        "time": 7,
+        "labor": 1.1,
+        "price": 2.1,
+        "existing": false,
+        "id": "OT03-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 2.63
+      },
+      {
+        "name": "Marked grain measure",
+        "maker": "Pottery",
+        "route": "Stoneworking",
+        "prev": 80,
+        "tier": 3,
+        "level": 20,
+        "req": 30,
+        "life": 260,
+        "inputs": [
+          [
+            "Clay",
+            1,
+            1
+          ]
+        ],
+        "mat": 1,
+        "wear": 1,
+        "cost": 2,
+        "time": 14,
+        "labor": 4.8,
+        "price": 6.8,
+        "existing": false,
+        "id": "OT03-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Stave feed bucket",
+        "maker": "Carpentry",
+        "route": "Sawmilling",
+        "prev": 80,
+        "tier": 3,
+        "level": 40,
+        "req": 50,
+        "life": 420,
+        "inputs": [
+          [
+            "Spruce boards",
+            2,
+            9.4
+          ]
+        ],
+        "mat": 18.8,
+        "wear": 1,
+        "cost": 19.8,
+        "time": 28,
+        "labor": 19.2,
+        "price": 39,
+        "existing": false,
+        "id": "OT03-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Divided ration carrier",
+        "maker": "Carpentry",
+        "route": "Sawmilling",
+        "prev": 80,
+        "tier": 3,
+        "level": 70,
+        "req": 70,
+        "life": 650,
+        "inputs": [
+          [
+            "Maple boards",
+            1,
+            11.5
+          ],
+          [
+            "Tin ingot",
+            1,
+            7.4
+          ],
+          [
+            "Leather belt",
+            1,
+            4.4
+          ]
+        ],
+        "mat": 23.3,
+        "wear": 1,
+        "cost": 24.3,
+        "time": 42,
+        "labor": 50.4,
+        "price": 74.7,
+        "existing": false,
+        "id": "OT03-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Mechanical feeder",
+      "Automatic watering system",
+      "Feeding and care station"
+    ]
+  },
+  {
+    "n": 4,
+    "prof": "Dairy farmer",
+    "skill": "Dairying",
+    "label": "Collecting milk",
+    "key": "OT04A",
+    "base": "Shared milk pail",
+    "kind": "speed",
+    "unit": "milk batch",
+    "sec": 7,
+    "scope": "Set the pail beside a milk animal and strain its milk as you collect it. The bonus covers the milk recipe.",
+    "note": "Works with cow, goat, sheep and yak milk. Each source animal spends its allocated care input. Cream and butter use their regular recipes.",
+    "example": "One batch of cow milk",
+    "tools": [
+      {
+        "name": "Wooden milk pail",
+        "maker": "Carpentry",
+        "route": "Sawmilling",
+        "prev": 80,
+        "tier": 3,
+        "level": 0,
+        "req": 0,
+        "life": 160,
+        "inputs": [
+          [
+            "Pine planks",
+            1,
+            3.1
+          ]
+        ],
+        "mat": 3.1,
+        "wear": 1,
+        "cost": 4.1,
+        "time": 14,
+        "labor": 2.4,
+        "price": 6.5,
+        "existing": false,
+        "id": "OT04A-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 8.13
+      },
+      {
+        "name": "Spouted milk pail",
+        "maker": "Pottery",
+        "route": "Stoneworking",
+        "prev": 80,
+        "tier": 3,
+        "level": 30,
+        "req": 30,
+        "life": 300,
+        "inputs": [
+          [
+            "Clay",
+            2,
+            1
+          ]
+        ],
+        "mat": 2,
+        "wear": 1,
+        "cost": 3,
+        "time": 28,
+        "labor": 14.4,
+        "price": 17.4,
+        "existing": false,
+        "id": "OT04A-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Straining pail",
+        "maker": "Carpentry",
+        "route": "Sawmilling",
+        "prev": 80,
+        "tier": 3,
+        "level": 50,
+        "req": 50,
+        "life": 440,
+        "inputs": [
+          [
+            "Maple boards",
+            1,
+            11.5
+          ],
+          [
+            "Plain linen",
+            1,
+            20.2
+          ]
+        ],
+        "mat": 31.7,
+        "wear": 1,
+        "cost": 32.7,
+        "time": 28,
+        "labor": 24,
+        "price": 56.7,
+        "existing": false,
+        "id": "OT04A-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Twin-screen milk pail",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 70,
+        "req": 70,
+        "life": 800,
+        "inputs": [
+          [
+            "Tin ingot",
+            1,
+            7.4
+          ],
+          [
+            "Plain linen",
+            1,
+            20.2
+          ],
+          [
+            "Iron nails",
+            1,
+            11.8
+          ]
+        ],
+        "mat": 39.4,
+        "wear": 2,
+        "cost": 41.4,
+        "time": 63,
+        "labor": 75.6,
+        "price": 117,
+        "existing": false,
+        "id": "OT04A-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Mechanical milking pump",
+      "Cream separator",
+      "Automated creamery"
+    ]
+  },
+  {
+    "n": 4,
+    "prof": "Dairy farmer",
+    "skill": "Cheesemaking",
+    "label": "Setting curds",
+    "key": "OT04B",
+    "base": "Shared curd ladle",
+    "kind": "speed",
+    "unit": "cheese batch",
+    "sec": 14,
+    "scope": "Cut the curd into uniform pieces and drain the whey. The tool speeds cutting and draining, including the timed drain.",
+    "note": "Use the milk or dairy product specified by the recipe. This is a separate job from collecting milk and does not add a portion.",
+    "example": "One batch of fresh curds, including draining",
+    "tools": [
+      {
+        "name": "Curd ladle",
+        "maker": "Fletchery",
+        "route": "Logging",
+        "prev": 80,
+        "tier": 2,
+        "level": 0,
+        "req": 0,
+        "life": 100,
+        "inputs": [
+          [
+            "Pine logs",
+            1,
+            1
+          ]
+        ],
+        "mat": 1,
+        "wear": 0,
+        "cost": 1,
+        "time": 7,
+        "labor": 1.1,
+        "price": 2.1,
+        "existing": false,
+        "id": "OT04B-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 2.63
+      },
+      {
+        "name": "Slotted curd paddle",
+        "maker": "Fletchery",
+        "route": "Logging",
+        "prev": 80,
+        "tier": 2,
+        "level": 30,
+        "req": 30,
+        "life": 180,
+        "inputs": [
+          [
+            "Birch logs",
+            1,
+            3
+          ]
+        ],
+        "mat": 3,
+        "wear": 0,
+        "cost": 3,
+        "time": 7,
+        "labor": 3.3,
+        "price": 6.3,
+        "existing": false,
+        "id": "OT04B-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Wire curd cutter",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 50,
+        "req": 50,
+        "life": 260,
+        "inputs": [
+          [
+            "Iron ingot",
+            1,
+            6.2
+          ],
+          [
+            "Tool handle",
+            1,
+            14.9
+          ]
+        ],
+        "mat": 21.1,
+        "wear": 2,
+        "cost": 23.1,
+        "time": 42,
+        "labor": 36,
+        "price": 59.1,
+        "existing": false,
+        "id": "OT04B-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Adjustable curd harp",
+        "maker": "Carpentry",
+        "route": "Sawmilling",
+        "prev": 80,
+        "tier": 3,
+        "level": 70,
+        "req": 70,
+        "life": 380,
+        "inputs": [
+          [
+            "Maple boards",
+            1,
+            11.5
+          ],
+          [
+            "Nickel ingot",
+            1,
+            14.8
+          ],
+          [
+            "Linen thread",
+            1,
+            6.2
+          ]
+        ],
+        "mat": 32.5,
+        "wear": 1,
+        "cost": 33.5,
+        "time": 42,
+        "labor": 50.4,
+        "price": 83.9,
+        "existing": false,
+        "id": "OT04B-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Mechanical milking pump",
+      "Cream separator",
+      "Automated creamery"
+    ]
+  },
+  {
+    "n": 5,
+    "prof": "Fish farmer",
+    "skill": "Aquaculture",
+    "label": "Landing pond stock",
+    "key": "OT05",
+    "base": "Pond dip net",
+    "kind": "speed",
+    "unit": "pond collection",
+    "sec": 7,
+    "scope": "Draw a harvest net across a stocked pond and empty the catch into a basin. Only the collection step runs faster.",
+    "note": "Requires Canals and Waterworks. Keep the 21-second growth time, stocking step and feed. Carry fractional yields forward. Aquaponics uses the same collection action.",
+    "example": "One collection in a 35-second pond cycle",
+    "tools": [
+      {
+        "name": "Cord dip net",
+        "maker": "Textile production",
+        "route": "Farming",
+        "prev": 80,
+        "tier": 2,
+        "level": 0,
+        "req": 0,
+        "life": 200,
+        "inputs": [
+          [
+            "Flax",
+            1,
+            3
+          ]
+        ],
+        "mat": 3,
+        "wear": 1,
+        "cost": 4,
+        "time": 14,
+        "labor": 2.2,
+        "price": 6.2,
+        "existing": false,
+        "id": "OT05-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 7.75
+      },
+      {
+        "name": "Birch landing net",
+        "maker": "Carpentry",
+        "route": "Fletchery",
+        "prev": 80,
+        "tier": 3,
+        "level": 30,
+        "req": 30,
+        "life": 380,
+        "inputs": [
+          [
+            "Handle blank",
+            1,
+            11.5
+          ],
+          [
+            "Linen thread",
+            1,
+            6.2
+          ]
+        ],
+        "mat": 17.7,
+        "wear": 1,
+        "cost": 18.7,
+        "time": 28,
+        "labor": 14.4,
+        "price": 33.1,
+        "existing": false,
+        "id": "OT05-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Weighted scoop net",
+        "maker": "Tailoring",
+        "route": "Textile production",
+        "prev": 80,
+        "tier": 3,
+        "level": 50,
+        "req": 50,
+        "life": 480,
+        "inputs": [
+          [
+            "Plain linen",
+            1,
+            20.2
+          ],
+          [
+            "Tin ingot",
+            1,
+            7.4
+          ]
+        ],
+        "mat": 27.6,
+        "wear": 1,
+        "cost": 28.6,
+        "time": 28,
+        "labor": 24,
+        "price": 52.6,
+        "existing": false,
+        "id": "OT05-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Hooped pond seine",
+        "maker": "Tailoring",
+        "route": "Textile production",
+        "prev": 80,
+        "tier": 3,
+        "level": 80,
+        "req": 70,
+        "life": 760,
+        "inputs": [
+          [
+            "Linen cord",
+            1,
+            29
+          ],
+          [
+            "Plain linen",
+            1,
+            20.2
+          ],
+          [
+            "Iron ingot",
+            1,
+            6.2
+          ]
+        ],
+        "mat": 55.4,
+        "wear": 1,
+        "cost": 56.4,
+        "time": 42,
+        "labor": 57.6,
+        "price": 114,
+        "existing": false,
+        "id": "OT05-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Mechanical pond feeder",
+      "Pond aerator",
+      "Advanced hatchery"
+    ]
+  },
+  {
+    "n": 6,
+    "prof": "Miner",
+    "skill": "Mining",
+    "label": "Surface deposits",
+    "key": "OT06A",
+    "base": "Starter pick",
+    "kind": "extra",
+    "unit": "rock attempt",
+    "sec": 5,
+    "scope": "Chip a second seam in the same rock when the pick finds a purchase. Each seam draws separately from the deposit.",
+    "note": "Keep the five-second swing and estimated two seconds of movement. A poor rock stays poor. A second seam cannot reveal a locked ore.",
+    "example": "100 starts on rocks with capacity",
+    "tools": [
+      {
+        "name": "Stone pick",
+        "maker": "Stoneworking",
+        "route": "Mining",
+        "prev": 80,
+        "tier": 2,
+        "level": 30,
+        "req": 0,
+        "life": 320,
+        "inputs": [
+          [
+            "Stone",
+            2,
+            1
+          ]
+        ],
+        "mat": 2,
+        "wear": 0,
+        "cost": 2,
+        "time": 14,
+        "labor": 6.6,
+        "price": 8.6,
+        "existing": false,
+        "id": "OT06A-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 10.75
+      },
+      {
+        "name": "Iron pick",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 30,
+        "req": 30,
+        "life": 900,
+        "inputs": [
+          [
+            "Iron ingot",
+            1,
+            6.2
+          ],
+          [
+            "Tool handle",
+            1,
+            14.9
+          ]
+        ],
+        "mat": 21.1,
+        "wear": 2,
+        "cost": 23.1,
+        "time": 42,
+        "labor": 21.6,
+        "price": 44.7,
+        "existing": false,
+        "id": "OT06A-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Steel pick",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 70,
+        "req": 50,
+        "life": 1800,
+        "inputs": [
+          [
+            "Structural steel",
+            1,
+            73.4
+          ],
+          [
+            "Fitted handle",
+            1,
+            24.5
+          ]
+        ],
+        "mat": 97.9,
+        "wear": 2,
+        "cost": 99.9,
+        "time": 42,
+        "labor": 50.4,
+        "price": 150.3,
+        "existing": false,
+        "id": "OT06A-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Tungsten pick",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 90,
+        "tier": 3,
+        "level": 90,
+        "req": 70,
+        "life": 2400,
+        "inputs": [
+          [
+            "Tungsten ingot",
+            1,
+            30.8
+          ],
+          [
+            "Iron plate",
+            1,
+            11.8
+          ],
+          [
+            "Fitted handle",
+            1,
+            24.5
+          ]
+        ],
+        "mat": 67.1,
+        "wear": 2,
+        "cost": 69.1,
+        "time": 63,
+        "labor": 97.2,
+        "price": 166.3,
+        "existing": false,
+        "id": "OT06A-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Prospecting instrument",
+      "Mechanical rock drill",
+      "Portable steam drilling rig"
+    ]
+  },
+  {
+    "n": 6,
+    "prof": "Miner",
+    "skill": "Deep Mining",
+    "label": "Working cave veins",
+    "key": "OT06B",
+    "base": "Cave hand pick",
+    "kind": "speed",
+    "unit": "cave attempt",
+    "sec": 14,
+    "scope": "Seat a wedge in a cave seam and split the exposed mineral free. Shorten the underground attempt without changing the mineral table.",
+    "note": "Requires Mountain Mines. Cave access and the Deep Mining score still determine eligible minerals. The underground equipment allowance remains separate.",
+    "example": "One cave attempt",
+    "tools": [
+      {
+        "name": "Stone splitting wedge",
+        "maker": "Stoneworking",
+        "route": "Mining",
+        "prev": 80,
+        "tier": 2,
+        "level": 30,
+        "req": 0,
+        "life": 200,
+        "inputs": [
+          [
+            "Stone",
+            2,
+            1
+          ]
+        ],
+        "mat": 2,
+        "wear": 0,
+        "cost": 2,
+        "time": 14,
+        "labor": 6.6,
+        "price": 8.6,
+        "existing": false,
+        "id": "OT06B-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 10.75
+      },
+      {
+        "name": "Iron drift",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 30,
+        "req": 30,
+        "life": 360,
+        "inputs": [
+          [
+            "Iron ingot",
+            1,
+            6.2
+          ]
+        ],
+        "mat": 6.2,
+        "wear": 2,
+        "cost": 8.2,
+        "time": 21,
+        "labor": 10.8,
+        "price": 19,
+        "existing": false,
+        "id": "OT06B-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Nickel wedge set",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 50,
+        "req": 50,
+        "life": 550,
+        "inputs": [
+          [
+            "Nickel ingot",
+            2,
+            14.8
+          ]
+        ],
+        "mat": 29.6,
+        "wear": 2,
+        "cost": 31.6,
+        "time": 42,
+        "labor": 36,
+        "price": 67.6,
+        "existing": false,
+        "id": "OT06B-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Tungsten seam splitter",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 90,
+        "tier": 3,
+        "level": 90,
+        "req": 70,
+        "life": 800,
+        "inputs": [
+          [
+            "Tungsten ingot",
+            1,
+            30.8
+          ],
+          [
+            "Fitted handle",
+            1,
+            24.5
+          ]
+        ],
+        "mat": 55.3,
+        "wear": 2,
+        "cost": 57.3,
+        "time": 42,
+        "labor": 64.8,
+        "price": 122.1,
+        "existing": false,
+        "id": "OT06B-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Prospecting instrument",
+      "Mechanical rock drill",
+      "Portable steam drilling rig"
+    ]
+  },
+  {
+    "n": 7,
+    "prof": "Lumberjack",
+    "skill": "Logging",
+    "label": "Felling timber",
+    "key": "OT07",
+    "base": "Starter axe",
+    "kind": "extra",
+    "unit": "logging attempt",
+    "sec": 5,
+    "scope": "Work a second cut into the same stand during one swing. Each cut has its own success roll and uses a chance in the stand.",
+    "note": "The axe cannot change the species mix or reach another stand. A good axe is worth taking on a long trip even when a cheaper tool is enough for a few logs.",
+    "example": "100 starts in stocked stands",
+    "tools": [
+      {
+        "name": "Stone axe",
+        "maker": "Stoneworking",
+        "route": "Mining",
+        "prev": 80,
+        "tier": 2,
+        "level": 30,
+        "req": 0,
+        "life": 360,
+        "inputs": [
+          [
+            "Stone",
+            2,
+            1
+          ]
+        ],
+        "mat": 2,
+        "wear": 0,
+        "cost": 2,
+        "time": 14,
+        "labor": 6.6,
+        "price": 8.6,
+        "existing": false,
+        "id": "OT07-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 10.75
+      },
+      {
+        "name": "Iron axe",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 30,
+        "req": 30,
+        "life": 1500,
+        "inputs": [
+          [
+            "Iron ingot",
+            1,
+            6.2
+          ],
+          [
+            "Tool handle",
+            1,
+            14.9
+          ]
+        ],
+        "mat": 21.1,
+        "wear": 2,
+        "cost": 23.1,
+        "time": 42,
+        "labor": 21.6,
+        "price": 44.7,
+        "existing": false,
+        "id": "OT07-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Steel axe",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 70,
+        "req": 50,
+        "life": 2200,
+        "inputs": [
+          [
+            "Structural steel",
+            1,
+            73.4
+          ],
+          [
+            "Fitted handle",
+            1,
+            24.5
+          ]
+        ],
+        "mat": 97.9,
+        "wear": 2,
+        "cost": 99.9,
+        "time": 42,
+        "labor": 50.4,
+        "price": 150.3,
+        "existing": false,
+        "id": "OT07-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Tungsten axe",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 90,
+        "tier": 3,
+        "level": 90,
+        "req": 70,
+        "life": 2800,
+        "inputs": [
+          [
+            "Tungsten ingot",
+            1,
+            30.8
+          ],
+          [
+            "Iron plate",
+            1,
+            11.8
+          ],
+          [
+            "Fitted handle",
+            1,
+            24.5
+          ]
+        ],
+        "mat": 67.1,
+        "wear": 2,
+        "cost": 69.1,
+        "time": 63,
+        "labor": 97.2,
+        "price": 166.3,
+        "existing": false,
+        "id": "OT07-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Mechanical felling jack",
+      "Powered crosscut saw",
+      "Steam tree harvester"
+    ]
+  },
+  {
+    "n": 8,
+    "prof": "Hunter and trapper",
+    "skill": "Hunting",
+    "label": "Taking game",
+    "key": "OT08A",
+    "base": "Starter bow",
+    "kind": "extra",
+    "unit": "hunting attempt",
+    "sec": 5,
+    "scope": "Fit a quiver to the bow for a quick follow-up shot at a second animal in the same patch. Reserve a second arrow before firing.",
+    "note": "A second attempt needs another encounter. Each animal can yield game or a live capture, never both. Switch to the capture kit for live animals. No combat bonuses.",
+    "example": "100 hunts with spare arrows and encounters",
+    "tools": [
+      {
+        "name": "Bark quiver",
+        "maker": "Fletchery",
+        "route": "Logging",
+        "prev": 80,
+        "tier": 2,
+        "level": 0,
+        "req": 0,
+        "life": 240,
+        "inputs": [
+          [
+            "Pine logs",
+            1,
+            1
+          ]
+        ],
+        "mat": 1,
+        "wear": 0,
+        "cost": 1,
+        "time": 7,
+        "labor": 1.1,
+        "price": 2.1,
+        "existing": false,
+        "id": "OT08A-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 2.63
+      },
+      {
+        "name": "Hide quiver",
+        "maker": "Leatherworking",
+        "route": "Butchery",
+        "prev": 80,
+        "tier": 3,
+        "level": 20,
+        "req": 30,
+        "life": 480,
+        "inputs": [
+          [
+            "Hide",
+            1,
+            1
+          ]
+        ],
+        "mat": 1,
+        "wear": 1,
+        "cost": 2,
+        "time": 14,
+        "labor": 4.8,
+        "price": 6.8,
+        "existing": false,
+        "id": "OT08A-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Divided quiver",
+        "maker": "Leatherworking",
+        "route": "Butchery",
+        "prev": 80,
+        "tier": 3,
+        "level": 50,
+        "req": 50,
+        "life": 760,
+        "inputs": [
+          [
+            "Hide",
+            2,
+            1
+          ],
+          [
+            "Linen thread",
+            1,
+            6.2
+          ]
+        ],
+        "mat": 8.2,
+        "wear": 1,
+        "cost": 9.2,
+        "time": 42,
+        "labor": 36,
+        "price": 45.2,
+        "existing": false,
+        "id": "OT08A-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Quick-draw quiver",
+        "maker": "Leatherworking",
+        "route": "Butchery",
+        "prev": 80,
+        "tier": 3,
+        "level": 80,
+        "req": 70,
+        "life": 1100,
+        "inputs": [
+          [
+            "Hide",
+            2,
+            1
+          ],
+          [
+            "Felt",
+            1,
+            29
+          ],
+          [
+            "Leather belt",
+            1,
+            4.4
+          ]
+        ],
+        "mat": 35.4,
+        "wear": 1,
+        "cost": 36.4,
+        "time": 56,
+        "labor": 76.8,
+        "price": 113.2,
+        "existing": false,
+        "id": "OT08A-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Mechanical game caller",
+      "Self-resetting trap",
+      "Hunting blind and trap line"
+    ]
+  },
+  {
+    "n": 8,
+    "prof": "Hunter and trapper",
+    "skill": "Catching",
+    "label": "Handling live animals",
+    "key": "OT08B",
+    "base": "Simple restraint",
+    "kind": "speed",
+    "unit": "capture handled",
+    "sec": 7,
+    "scope": "Fit a restraint and secure one living animal. Better straps shorten the seven-second handling step after the encounter.",
+    "note": "Species, eligibility and Lodge restrictions still apply. One capture produces one live animal. Hunting and capture tools are mutually exclusive for that encounter.",
+    "example": "One eligible live capture",
+    "tools": [
+      {
+        "name": "Pelt wrap",
+        "maker": "Leatherworking",
+        "route": "Butchery",
+        "prev": 80,
+        "tier": 3,
+        "level": 0,
+        "req": 0,
+        "life": 150,
+        "inputs": [
+          [
+            "Pelt",
+            1,
+            1
+          ]
+        ],
+        "mat": 1,
+        "wear": 1,
+        "cost": 2,
+        "time": 14,
+        "labor": 2.4,
+        "price": 4.4,
+        "existing": false,
+        "id": "OT08B-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 5.5
+      },
+      {
+        "name": "Knotless snare",
+        "maker": "Textile production",
+        "route": "Farming",
+        "prev": 80,
+        "tier": 2,
+        "level": 30,
+        "req": 30,
+        "life": 260,
+        "inputs": [
+          [
+            "Flax",
+            2,
+            3
+          ]
+        ],
+        "mat": 6,
+        "wear": 1,
+        "cost": 7,
+        "time": 28,
+        "labor": 13.2,
+        "price": 20.2,
+        "existing": false,
+        "id": "OT08B-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Padded restraint",
+        "maker": "Leatherworking",
+        "route": "Butchery",
+        "prev": 80,
+        "tier": 3,
+        "level": 50,
+        "req": 50,
+        "life": 480,
+        "inputs": [
+          [
+            "Hide",
+            1,
+            1
+          ],
+          [
+            "Felt",
+            1,
+            29
+          ]
+        ],
+        "mat": 30,
+        "wear": 1,
+        "cost": 31,
+        "time": 28,
+        "labor": 24,
+        "price": 55,
+        "existing": false,
+        "id": "OT08B-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Quick-release harness",
+        "maker": "Leatherworking",
+        "route": "Butchery",
+        "prev": 80,
+        "tier": 3,
+        "level": 80,
+        "req": 70,
+        "life": 750,
+        "inputs": [
+          [
+            "Hide",
+            2,
+            1
+          ],
+          [
+            "Door hinges",
+            1,
+            19
+          ],
+          [
+            "Plain linen",
+            1,
+            20.2
+          ]
+        ],
+        "mat": 41.2,
+        "wear": 1,
+        "cost": 42.2,
+        "time": 56,
+        "labor": 76.8,
+        "price": 119,
+        "existing": false,
+        "id": "OT08B-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Mechanical game caller",
+      "Self-resetting trap",
+      "Hunting blind and trap line"
+    ]
+  },
+  {
+    "n": 9,
+    "prof": "Fisher",
+    "skill": "Fishing",
+    "label": "Local waters",
+    "key": "OT09A",
+    "base": "Starter rod",
+    "kind": "extra",
+    "unit": "local fishing attempt",
+    "sec": 5,
+    "scope": "Fish a second hook on the same cast when the line runs clear. Each hook needs its own bait and a remaining chance in that spot.",
+    "note": "Freshwater only. The second hook draws from the same catch table. It cannot create bait, unlock a fish or refill the spot.",
+    "example": "100 casts with spare bait and capacity",
+    "tools": [
+      {
+        "name": "Pine fishing pole",
+        "maker": "Fletchery",
+        "route": "Logging",
+        "prev": 80,
+        "tier": 2,
+        "level": 0,
+        "req": 0,
+        "life": 220,
+        "inputs": [
+          [
+            "Pine logs",
+            1,
+            1
+          ]
+        ],
+        "mat": 1,
+        "wear": 0,
+        "cost": 1,
+        "time": 7,
+        "labor": 1.1,
+        "price": 2.1,
+        "existing": false,
+        "id": "OT09A-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 2.63
+      },
+      {
+        "name": "Birch fishing rod",
+        "maker": "Fletchery",
+        "route": "Logging",
+        "prev": 80,
+        "tier": 2,
+        "level": 30,
+        "req": 30,
+        "life": 480,
+        "inputs": [
+          [
+            "Birch logs",
+            1,
+            3
+          ],
+          [
+            "Flax",
+            1,
+            3
+          ]
+        ],
+        "mat": 6,
+        "wear": 0,
+        "cost": 6,
+        "time": 14,
+        "labor": 6.6,
+        "price": 12.6,
+        "existing": false,
+        "id": "OT09A-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Spliced ash rod",
+        "maker": "Fletchery",
+        "route": "Logging",
+        "prev": 80,
+        "tier": 2,
+        "level": 50,
+        "req": 50,
+        "life": 760,
+        "inputs": [
+          [
+            "Ash logs",
+            1,
+            6
+          ],
+          [
+            "Linen thread",
+            1,
+            6.2
+          ]
+        ],
+        "mat": 12.2,
+        "wear": 0,
+        "cost": 12.2,
+        "time": 14,
+        "labor": 11,
+        "price": 23.2,
+        "existing": false,
+        "id": "OT09A-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Ironwood fishing rod",
+        "maker": "Fletchery",
+        "route": "Logging",
+        "prev": 90,
+        "tier": 2,
+        "level": 90,
+        "req": 70,
+        "life": 1100,
+        "inputs": [
+          [
+            "Ironwood logs",
+            1,
+            10
+          ],
+          [
+            "Linen cord",
+            1,
+            29
+          ],
+          [
+            "Nickel ingot",
+            1,
+            14.8
+          ]
+        ],
+        "mat": 53.8,
+        "wear": 0,
+        "cost": 53.8,
+        "time": 21,
+        "labor": 29.7,
+        "price": 83.5,
+        "existing": false,
+        "id": "OT09A-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Geared fishing reel",
+      "Mechanical longline",
+      "Powered net winch"
+    ]
+  },
+  {
+    "n": 9,
+    "prof": "Fisher",
+    "skill": "Deep-sea fishing",
+    "label": "Offshore lines",
+    "key": "OT09B",
+    "base": "Deck handline",
+    "kind": "speed",
+    "unit": "ocean attempt",
+    "sec": 21,
+    "scope": "Brace the line against the gunwale and draw it in by hand. A better rig shortens one eligible offshore attempt.",
+    "note": "Requires the Port, Canals and Waterworks, a vessel and the fishing route. Never opens submarine grounds. The deck rig and a powered winch cannot accelerate the same catch.",
+    "example": "One offshore attempt",
+    "tools": [
+      {
+        "name": "Braided handline",
+        "maker": "Textile production",
+        "route": "Farming",
+        "prev": 80,
+        "tier": 2,
+        "level": 20,
+        "req": 0,
+        "life": 150,
+        "inputs": [
+          [
+            "Flax",
+            2,
+            3
+          ]
+        ],
+        "mat": 6,
+        "wear": 1,
+        "cost": 7,
+        "time": 28,
+        "labor": 8.8,
+        "price": 15.8,
+        "existing": false,
+        "id": "OT09B-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 19.75
+      },
+      {
+        "name": "Cleated handline",
+        "maker": "Carpentry",
+        "route": "Sawmilling",
+        "prev": 80,
+        "tier": 3,
+        "level": 30,
+        "req": 30,
+        "life": 220,
+        "inputs": [
+          [
+            "Birch boards",
+            1,
+            7.3
+          ],
+          [
+            "Linen thread",
+            1,
+            6.2
+          ]
+        ],
+        "mat": 13.5,
+        "wear": 1,
+        "cost": 14.5,
+        "time": 28,
+        "labor": 14.4,
+        "price": 28.9,
+        "existing": false,
+        "id": "OT09B-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Deep-water hand reel",
+        "maker": "Carpentry",
+        "route": "Sawmilling",
+        "prev": 80,
+        "tier": 3,
+        "level": 60,
+        "req": 50,
+        "life": 320,
+        "inputs": [
+          [
+            "Maple boards",
+            1,
+            11.5
+          ],
+          [
+            "Linen cord",
+            1,
+            29
+          ]
+        ],
+        "mat": 40.5,
+        "wear": 1,
+        "cost": 41.5,
+        "time": 28,
+        "labor": 28.8,
+        "price": 70.3,
+        "existing": false,
+        "id": "OT09B-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Geared deck hand reel",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 80,
+        "req": 70,
+        "life": 500,
+        "inputs": [
+          [
+            "Nickel ingot",
+            1,
+            14.8
+          ],
+          [
+            "Cast bracket",
+            1,
+            41.4
+          ],
+          [
+            "Linen cord",
+            1,
+            29
+          ]
+        ],
+        "mat": 85.2,
+        "wear": 2,
+        "cost": 87.2,
+        "time": 63,
+        "labor": 86.4,
+        "price": 173.6,
+        "existing": false,
+        "id": "OT09B-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Geared fishing reel",
+      "Mechanical longline",
+      "Powered net winch"
+    ]
+  },
+  {
+    "n": 10,
+    "prof": "Miller",
+    "skill": "Milling",
+    "label": "Grinding grain",
+    "key": "OT10",
+    "base": "Communal mill",
+    "kind": "speed",
+    "unit": "grain batch",
+    "sec": 7,
+    "scope": "Fit hand stones or a guided crank to process one grain recipe faster. Load fresh grain for each batch.",
+    "note": "The tool has no hopper or automatic restart. A hand mill installed in a build is consumed as a part and cannot also stay equipped.",
+    "example": "One wheat flour batch",
+    "tools": [
+      {
+        "name": "Hand mill",
+        "maker": "Stoneworking",
+        "route": "Mining",
+        "prev": 80,
+        "tier": 2,
+        "level": 30,
+        "req": 0,
+        "life": 220,
+        "inputs": [
+          [
+            "Stone",
+            2,
+            1
+          ]
+        ],
+        "mat": 2,
+        "wear": 0,
+        "cost": 2,
+        "time": 14,
+        "labor": 6.6,
+        "price": 8.6,
+        "existing": true,
+        "id": "OT10-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 10.75
+      },
+      {
+        "name": "Grooved quern",
+        "maker": "Stoneworking",
+        "route": "Mining",
+        "prev": 80,
+        "tier": 2,
+        "level": 50,
+        "req": 30,
+        "life": 350,
+        "inputs": [
+          [
+            "Stone",
+            3,
+            1
+          ]
+        ],
+        "mat": 3,
+        "wear": 0,
+        "cost": 3,
+        "time": 21,
+        "labor": 16.5,
+        "price": 19.5,
+        "existing": false,
+        "id": "OT10-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Cranked quern",
+        "maker": "Carpentry",
+        "route": "Sawmilling",
+        "prev": 80,
+        "tier": 3,
+        "level": 50,
+        "req": 50,
+        "life": 500,
+        "inputs": [
+          [
+            "Hand mill",
+            1,
+            8.6
+          ],
+          [
+            "Tool handle",
+            1,
+            14.9
+          ]
+        ],
+        "mat": 23.5,
+        "wear": 1,
+        "cost": 24.5,
+        "time": 28,
+        "labor": 24,
+        "price": 48.5,
+        "existing": false,
+        "id": "OT10-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Adjustable burr mill",
+        "maker": "Carpentry",
+        "route": "Sawmilling",
+        "prev": 80,
+        "tier": 3,
+        "level": 80,
+        "req": 70,
+        "life": 800,
+        "inputs": [
+          [
+            "Hand mill",
+            1,
+            8.6
+          ],
+          [
+            "Cast bracket",
+            1,
+            41.4
+          ],
+          [
+            "Oak beams",
+            1,
+            15.7
+          ]
+        ],
+        "mat": 65.7,
+        "wear": 1,
+        "cost": 66.7,
+        "time": 42,
+        "labor": 57.6,
+        "price": 124.3,
+        "existing": false,
+        "id": "OT10-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Mechanical grain mill",
+      "Windmill",
+      "Tower windmill"
+    ]
+  },
+  {
+    "n": 11,
+    "prof": "Baker",
+    "skill": "Baking",
+    "label": "Working dough",
+    "key": "OT11",
+    "base": "Shared baking board",
+    "kind": "speed",
+    "unit": "baking batch",
+    "sec": 7,
+    "scope": "Roll and portion dough during the hands-on stage of any Baking recipe. Start the oven as usual.",
+    "note": "Only the preparation step speeds up. A loaf still needs the same flour and the full oven timer. Baking and Cooking each keep their own tools.",
+    "example": "Wheat bread preparation within a 14-second bake",
+    "tools": [
+      {
+        "name": "Dough scraper",
+        "maker": "Fletchery",
+        "route": "Logging",
+        "prev": 80,
+        "tier": 2,
+        "level": 0,
+        "req": 0,
+        "life": 150,
+        "inputs": [
+          [
+            "Pine logs",
+            1,
+            1
+          ]
+        ],
+        "mat": 1,
+        "wear": 0,
+        "cost": 1,
+        "time": 7,
+        "labor": 1.1,
+        "price": 2.1,
+        "existing": false,
+        "id": "OT11-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 2.63
+      },
+      {
+        "name": "Birch rolling pin",
+        "maker": "Fletchery",
+        "route": "Logging",
+        "prev": 80,
+        "tier": 2,
+        "level": 30,
+        "req": 30,
+        "life": 250,
+        "inputs": [
+          [
+            "Birch logs",
+            1,
+            3
+          ]
+        ],
+        "mat": 3,
+        "wear": 0,
+        "cost": 3,
+        "time": 7,
+        "labor": 3.3,
+        "price": 6.3,
+        "existing": false,
+        "id": "OT11-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Fitted rolling pin",
+        "maker": "Carpentry",
+        "route": "Fletchery",
+        "prev": 80,
+        "tier": 3,
+        "level": 50,
+        "req": 50,
+        "life": 540,
+        "inputs": [
+          [
+            "Handle blank",
+            1,
+            11.5
+          ],
+          [
+            "Fitted handle",
+            1,
+            24.5
+          ]
+        ],
+        "mat": 36,
+        "wear": 1,
+        "cost": 37,
+        "time": 28,
+        "labor": 24,
+        "price": 61,
+        "existing": false,
+        "id": "OT11-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Adjustable dough roller",
+        "maker": "Carpentry",
+        "route": "Sawmilling",
+        "prev": 80,
+        "tier": 3,
+        "level": 80,
+        "req": 70,
+        "life": 760,
+        "inputs": [
+          [
+            "Oak beams",
+            1,
+            15.7
+          ],
+          [
+            "Iron nails",
+            1,
+            11.8
+          ],
+          [
+            "Tin ingot",
+            1,
+            7.4
+          ]
+        ],
+        "mat": 34.9,
+        "wear": 1,
+        "cost": 35.9,
+        "time": 42,
+        "labor": 57.6,
+        "price": 93.5,
+        "existing": false,
+        "id": "OT11-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Mechanical dough mixer",
+      "Multi-deck oven",
+      "Rotary bakery oven"
+    ]
+  },
+  {
+    "n": 12,
+    "prof": "Butcher",
+    "skill": "Butchery",
+    "label": "Dressing game and livestock",
+    "key": "OT12",
+    "base": "Shared dressing knife",
+    "kind": "speed",
+    "unit": "butchery recipe",
+    "sec": 7,
+    "scope": "Open and portion one animal at a dressing bench. The set speeds up the entire cutting operation.",
+    "note": "Each eligible animal gives its listed portions. A paired hide or pelt costs no extra tool use and gives no extra practice roll.",
+    "example": "One rabbit batch with its pelt",
+    "tools": [
+      {
+        "name": "Stone skinning knife",
+        "maker": "Stoneworking",
+        "route": "Mining",
+        "prev": 80,
+        "tier": 2,
+        "level": 0,
+        "req": 0,
+        "life": 160,
+        "inputs": [
+          [
+            "Stone",
+            1,
+            1
+          ]
+        ],
+        "mat": 1,
+        "wear": 0,
+        "cost": 1,
+        "time": 7,
+        "labor": 1.1,
+        "price": 2.1,
+        "existing": false,
+        "id": "OT12-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 2.63
+      },
+      {
+        "name": "Iron boning knife",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 30,
+        "req": 30,
+        "life": 300,
+        "inputs": [
+          [
+            "Iron ingot",
+            1,
+            6.2
+          ]
+        ],
+        "mat": 6.2,
+        "wear": 2,
+        "cost": 8.2,
+        "time": 21,
+        "labor": 10.8,
+        "price": 19,
+        "existing": false,
+        "id": "OT12-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Butcher’s cleaver",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 50,
+        "req": 50,
+        "life": 520,
+        "inputs": [
+          [
+            "Iron ingot",
+            1,
+            6.2
+          ],
+          [
+            "Tool handle",
+            1,
+            14.9
+          ]
+        ],
+        "mat": 21.1,
+        "wear": 2,
+        "cost": 23.1,
+        "time": 42,
+        "labor": 36,
+        "price": 59.1,
+        "existing": false,
+        "id": "OT12-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Balanced carving set",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 80,
+        "req": 70,
+        "life": 850,
+        "inputs": [
+          [
+            "Nickel ingot",
+            1,
+            14.8
+          ],
+          [
+            "Fitted handle",
+            1,
+            24.5
+          ],
+          [
+            "Hide",
+            1,
+            1
+          ]
+        ],
+        "mat": 40.3,
+        "wear": 2,
+        "cost": 42.3,
+        "time": 63,
+        "labor": 86.4,
+        "price": 128.7,
+        "existing": false,
+        "id": "OT12-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Mechanical meat cutter",
+      "Powered portioning table",
+      "Automated butcher station"
+    ]
+  },
+  {
+    "n": 13,
+    "prof": "Food preserver",
+    "skill": "Food preservation",
+    "label": "Drying, curing and smoking",
+    "key": "OT13",
+    "base": "Shared curing tray",
+    "kind": "speed",
+    "unit": "preservation recipe",
+    "sec": 14,
+    "scope": "Spread the food evenly across a ventilated tray. A more even layer shortens the curing cycle for one fish or game batch.",
+    "note": "The tray must be loaded by hand. Keep species, ingredients and nourishment unchanged. Raw fish still gives a quarter of the basic dried portion.",
+    "example": "One basic dried fish",
+    "tools": [
+      {
+        "name": "Split-stick tray",
+        "maker": "Fletchery",
+        "route": "Logging",
+        "prev": 80,
+        "tier": 2,
+        "level": 0,
+        "req": 0,
+        "life": 120,
+        "inputs": [
+          [
+            "Pine logs",
+            1,
+            1
+          ]
+        ],
+        "mat": 1,
+        "wear": 0,
+        "cost": 1,
+        "time": 7,
+        "labor": 1.1,
+        "price": 2.1,
+        "existing": false,
+        "id": "OT13-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 2.63
+      },
+      {
+        "name": "Slatted drying tray",
+        "maker": "Carpentry",
+        "route": "Sawmilling",
+        "prev": 80,
+        "tier": 3,
+        "level": 30,
+        "req": 30,
+        "life": 200,
+        "inputs": [
+          [
+            "Birch boards",
+            1,
+            7.3
+          ]
+        ],
+        "mat": 7.3,
+        "wear": 1,
+        "cost": 8.3,
+        "time": 14,
+        "labor": 7.2,
+        "price": 15.5,
+        "existing": false,
+        "id": "OT13-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Perforated curing tray",
+        "maker": "Pottery",
+        "route": "Stoneworking",
+        "prev": 80,
+        "tier": 3,
+        "level": 50,
+        "req": 50,
+        "life": 280,
+        "inputs": [
+          [
+            "Clay",
+            2,
+            1
+          ]
+        ],
+        "mat": 2,
+        "wear": 1,
+        "cost": 3,
+        "time": 28,
+        "labor": 24,
+        "price": 27,
+        "existing": false,
+        "id": "OT13-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Stacked vent tray",
+        "maker": "Carpentry",
+        "route": "Sawmilling",
+        "prev": 80,
+        "tier": 3,
+        "level": 70,
+        "req": 70,
+        "life": 400,
+        "inputs": [
+          [
+            "Maple boards",
+            1,
+            11.5
+          ],
+          [
+            "Iron plate",
+            1,
+            11.8
+          ],
+          [
+            "Plain linen",
+            1,
+            20.2
+          ]
+        ],
+        "mat": 43.5,
+        "wear": 1,
+        "cost": 44.5,
+        "time": 42,
+        "labor": 50.4,
+        "price": 94.9,
+        "existing": false,
+        "id": "OT13-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Drying cabinet",
+      "Smoking kiln",
+      "Automated curing house"
+    ]
+  },
+  {
+    "n": 14,
+    "prof": "Cook",
+    "skill": "Cooking",
+    "label": "Preparing meals",
+    "key": "OT14",
+    "base": "Shared kitchen utensils",
+    "kind": "speed",
+    "unit": "cooking recipe",
+    "sec": 7,
+    "scope": "Use the utensil during chopping, mixing or stirring on either Cooking route. The more ingredients a recipe handles, the more preparation time it saves.",
+    "note": "Only the hands-on portion changes. The simmer timer, servings and nourishment stay fixed. A chef can purchase ingredients for any unlocked recipe.",
+    "example": "Meat broth preparation within a 14-second recipe",
+    "tools": [
+      {
+        "name": "Wooden spoon",
+        "maker": "Fletchery",
+        "route": "Logging",
+        "prev": 80,
+        "tier": 2,
+        "level": 0,
+        "req": 0,
+        "life": 180,
+        "inputs": [
+          [
+            "Pine logs",
+            1,
+            1
+          ]
+        ],
+        "mat": 1,
+        "wear": 0,
+        "cost": 1,
+        "time": 7,
+        "labor": 1.1,
+        "price": 2.1,
+        "existing": true,
+        "id": "OT14-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 2.63
+      },
+      {
+        "name": "Birch chopping board",
+        "maker": "Carpentry",
+        "route": "Sawmilling",
+        "prev": 80,
+        "tier": 3,
+        "level": 20,
+        "req": 30,
+        "life": 300,
+        "inputs": [
+          [
+            "Birch boards",
+            1,
+            7.3
+          ]
+        ],
+        "mat": 7.3,
+        "wear": 1,
+        "cost": 8.3,
+        "time": 14,
+        "labor": 4.8,
+        "price": 13.1,
+        "existing": false,
+        "id": "OT14-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Chef’s knife",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 50,
+        "req": 50,
+        "life": 520,
+        "inputs": [
+          [
+            "Iron ingot",
+            1,
+            6.2
+          ],
+          [
+            "Tool handle",
+            1,
+            14.9
+          ]
+        ],
+        "mat": 21.1,
+        "wear": 2,
+        "cost": 23.1,
+        "time": 42,
+        "labor": 36,
+        "price": 59.1,
+        "existing": false,
+        "id": "OT14-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Chef’s preparation set",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 80,
+        "req": 70,
+        "life": 900,
+        "inputs": [
+          [
+            "Nickel ingot",
+            1,
+            14.8
+          ],
+          [
+            "Fitted handle",
+            1,
+            24.5
+          ],
+          [
+            "Birch boards",
+            1,
+            7.3
+          ]
+        ],
+        "mat": 46.6,
+        "wear": 2,
+        "cost": 48.6,
+        "time": 63,
+        "labor": 86.4,
+        "price": 135,
+        "existing": false,
+        "id": "OT14-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Mechanical food processor",
+      "Steam cooking kettle",
+      "Industrial kitchen"
+    ]
+  },
+  {
+    "n": 15,
+    "prof": "Sawmiller",
+    "skill": "Sawmilling",
+    "label": "Sawing timber",
+    "key": "OT15",
+    "base": "Shared pit saw",
+    "kind": "speed",
+    "unit": "sawmilling recipe",
+    "sec": 7,
+    "scope": "Use the guide to hold a log steady and follow the cut. Each manual saw stroke advances the same board recipe faster.",
+    "note": "One log still yields the specified board, plank or beam. Cutting faster yields no extra offcuts. This tool works on felled logs only.",
+    "example": "One log sawn into boards",
+    "tools": [
+      {
+        "name": "Wooden saw guide",
+        "maker": "Fletchery",
+        "route": "Logging",
+        "prev": 80,
+        "tier": 2,
+        "level": 0,
+        "req": 0,
+        "life": 200,
+        "inputs": [
+          [
+            "Pine logs",
+            1,
+            1
+          ]
+        ],
+        "mat": 1,
+        "wear": 0,
+        "cost": 1,
+        "time": 7,
+        "labor": 1.1,
+        "price": 2.1,
+        "existing": false,
+        "id": "OT15-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 2.63
+      },
+      {
+        "name": "Iron tooth saw",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 30,
+        "req": 30,
+        "life": 300,
+        "inputs": [
+          [
+            "Iron ingot",
+            1,
+            6.2
+          ]
+        ],
+        "mat": 6.2,
+        "wear": 2,
+        "cost": 8.2,
+        "time": 21,
+        "labor": 10.8,
+        "price": 19,
+        "existing": false,
+        "id": "OT15-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Tension frame saw",
+        "maker": "Carpentry",
+        "route": "Sawmilling",
+        "prev": 80,
+        "tier": 3,
+        "level": 50,
+        "req": 50,
+        "life": 500,
+        "inputs": [
+          [
+            "Maple boards",
+            1,
+            11.5
+          ],
+          [
+            "Iron ingot",
+            1,
+            6.2
+          ]
+        ],
+        "mat": 17.7,
+        "wear": 1,
+        "cost": 18.7,
+        "time": 28,
+        "labor": 24,
+        "price": 42.7,
+        "existing": false,
+        "id": "OT15-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Steel-backed rip saw",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 80,
+        "req": 70,
+        "life": 1000,
+        "inputs": [
+          [
+            "Structural steel",
+            1,
+            73.4
+          ],
+          [
+            "Fitted handle",
+            1,
+            24.5
+          ]
+        ],
+        "mat": 97.9,
+        "wear": 2,
+        "cost": 99.9,
+        "time": 42,
+        "labor": 57.6,
+        "price": 157.5,
+        "existing": false,
+        "id": "OT15-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Sawmill carriage",
+      "Circular sawmill",
+      "Steam sawmill"
+    ]
+  },
+  {
+    "n": 16,
+    "prof": "Carpenter",
+    "skill": "Carpentry",
+    "label": "Fitting and finishing",
+    "key": "OT16",
+    "base": "Shared bench tools",
+    "kind": "speed",
+    "unit": "carpentry recipe",
+    "sec": 14,
+    "scope": "True an edge with a plane or finish a turned part with a scraper. Each completed recipe costs one point, regardless of its board count.",
+    "note": "Check Sawmilling or Fletchery for the product. When the tool breaks, the first usable compatible spare in the ordered list takes over.",
+    "example": "One pine stool",
+    "tools": [
+      {
+        "name": "Stone scraper",
+        "maker": "Stoneworking",
+        "route": "Mining",
+        "prev": 80,
+        "tier": 2,
+        "level": 0,
+        "req": 0,
+        "life": 140,
+        "inputs": [
+          [
+            "Stone",
+            1,
+            1
+          ]
+        ],
+        "mat": 1,
+        "wear": 0,
+        "cost": 1,
+        "time": 7,
+        "labor": 1.1,
+        "price": 2.1,
+        "existing": false,
+        "id": "OT16-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 2.63
+      },
+      {
+        "name": "Birch smoothing block",
+        "maker": "Fletchery",
+        "route": "Logging",
+        "prev": 80,
+        "tier": 2,
+        "level": 30,
+        "req": 30,
+        "life": 230,
+        "inputs": [
+          [
+            "Birch logs",
+            1,
+            3
+          ]
+        ],
+        "mat": 3,
+        "wear": 0,
+        "cost": 3,
+        "time": 7,
+        "labor": 3.3,
+        "price": 6.3,
+        "existing": false,
+        "id": "OT16-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Hand plane",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 50,
+        "req": 50,
+        "life": 320,
+        "inputs": [
+          [
+            "Iron ingot",
+            1,
+            6.2
+          ]
+        ],
+        "mat": 6.2,
+        "wear": 2,
+        "cost": 8.2,
+        "time": 21,
+        "labor": 18,
+        "price": 26.2,
+        "existing": true,
+        "id": "OT16-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Adjustable jointer plane",
+        "maker": "Carpentry",
+        "route": "Sawmilling",
+        "prev": 80,
+        "tier": 3,
+        "level": 80,
+        "req": 70,
+        "life": 500,
+        "inputs": [
+          [
+            "Hand plane",
+            1,
+            26.2
+          ],
+          [
+            "Oak beams",
+            1,
+            15.7
+          ],
+          [
+            "Iron nails",
+            1,
+            11.8
+          ]
+        ],
+        "mat": 53.7,
+        "wear": 1,
+        "cost": 54.7,
+        "time": 42,
+        "labor": 57.6,
+        "price": 112.3,
+        "existing": false,
+        "id": "OT16-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Mechanical planer",
+      "Woodturning lathe",
+      "Automated joinery workshop"
+    ]
+  },
+  {
+    "n": 17,
+    "prof": "Fletcher and woodcarver",
+    "skill": "Fletchery",
+    "label": "Shaping bows and carvings",
+    "key": "OT17",
+    "base": "Shared carving blade",
+    "kind": "speed",
+    "unit": "fletchery batch",
+    "sec": 7,
+    "scope": "Sight the grain, clamp the stock and shave it to shape. The tool applies to bow sets and carved goods.",
+    "note": "A finished bow set and its arrows count as one recipe. Keep the specified wood species and quantity, even with a better carving tool.",
+    "example": "One meadow set",
+    "tools": [
+      {
+        "name": "Knapped scraper",
+        "maker": "Stoneworking",
+        "route": "Mining",
+        "prev": 80,
+        "tier": 2,
+        "level": 0,
+        "req": 0,
+        "life": 180,
+        "inputs": [
+          [
+            "Stone",
+            1,
+            1
+          ]
+        ],
+        "mat": 1,
+        "wear": 0,
+        "cost": 1,
+        "time": 7,
+        "labor": 1.1,
+        "price": 2.1,
+        "existing": false,
+        "id": "OT17-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 2.63
+      },
+      {
+        "name": "Iron carving knife",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 30,
+        "req": 30,
+        "life": 300,
+        "inputs": [
+          [
+            "Iron ingot",
+            1,
+            6.2
+          ]
+        ],
+        "mat": 6.2,
+        "wear": 2,
+        "cost": 8.2,
+        "time": 21,
+        "labor": 10.8,
+        "price": 19,
+        "existing": false,
+        "id": "OT17-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Twin-grip drawknife",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 50,
+        "req": 50,
+        "life": 500,
+        "inputs": [
+          [
+            "Iron ingot",
+            1,
+            6.2
+          ],
+          [
+            "Handle blank",
+            1,
+            11.5
+          ]
+        ],
+        "mat": 17.7,
+        "wear": 2,
+        "cost": 19.7,
+        "time": 42,
+        "labor": 36,
+        "price": 55.7,
+        "existing": false,
+        "id": "OT17-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Guided carving vise",
+        "maker": "Carpentry",
+        "route": "Sawmilling",
+        "prev": 80,
+        "tier": 3,
+        "level": 80,
+        "req": 70,
+        "life": 720,
+        "inputs": [
+          [
+            "Oak beams",
+            1,
+            15.7
+          ],
+          [
+            "Iron nails",
+            1,
+            11.8
+          ],
+          [
+            "Iron ingot",
+            1,
+            6.2
+          ]
+        ],
+        "mat": 33.7,
+        "wear": 1,
+        "cost": 34.7,
+        "time": 42,
+        "labor": 57.6,
+        "price": 92.3,
+        "existing": false,
+        "id": "OT17-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Arrow shaft cutter",
+      "Mechanical carving lathe",
+      "Pattern-copying lathe"
+    ]
+  },
+  {
+    "n": 18,
+    "prof": "Boatbuilder",
+    "skill": "Boatbuilding",
+    "label": "Shaping a hull",
+    "key": "OT18",
+    "base": "Shared boatyard tools",
+    "kind": "speed",
+    "unit": "boatbuilding batch",
+    "sec": 28,
+    "scope": "Bevel and fit the boards of a raft, boat or hull. Larger builds have more hands-on fitting work to accelerate.",
+    "note": "The tool speeds the two active steps per input. Setting time stays fixed. Ordinary boats can be built inland. A ship still requires Shipbuilding and a Port.",
+    "example": "Fitting a raft within its 42-second recipe",
+    "tools": [
+      {
+        "name": "Wooden caulking mallet",
+        "maker": "Fletchery",
+        "route": "Logging",
+        "prev": 80,
+        "tier": 2,
+        "level": 20,
+        "req": 0,
+        "life": 70,
+        "inputs": [
+          [
+            "Birch logs",
+            1,
+            3
+          ]
+        ],
+        "mat": 3,
+        "wear": 0,
+        "cost": 3,
+        "time": 7,
+        "labor": 2.2,
+        "price": 5.2,
+        "existing": false,
+        "id": "OT18-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 6.5
+      },
+      {
+        "name": "Iron adze",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 30,
+        "req": 30,
+        "life": 140,
+        "inputs": [
+          [
+            "Iron ingot",
+            1,
+            6.2
+          ],
+          [
+            "Handle blank",
+            1,
+            11.5
+          ]
+        ],
+        "mat": 17.7,
+        "wear": 2,
+        "cost": 19.7,
+        "time": 42,
+        "labor": 21.6,
+        "price": 41.3,
+        "existing": false,
+        "id": "OT18-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Boatwright’s bevel",
+        "maker": "Carpentry",
+        "route": "Sawmilling",
+        "prev": 80,
+        "tier": 3,
+        "level": 60,
+        "req": 50,
+        "life": 200,
+        "inputs": [
+          [
+            "Maple boards",
+            1,
+            11.5
+          ],
+          [
+            "Door hinges",
+            1,
+            19
+          ]
+        ],
+        "mat": 30.5,
+        "wear": 1,
+        "cost": 31.5,
+        "time": 28,
+        "labor": 28.8,
+        "price": 60.3,
+        "existing": false,
+        "id": "OT18-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Compound hull gauge",
+        "maker": "Carpentry",
+        "route": "Sawmilling",
+        "prev": 80,
+        "tier": 3,
+        "level": 80,
+        "req": 70,
+        "life": 270,
+        "inputs": [
+          [
+            "Oak beams",
+            1,
+            15.7
+          ],
+          [
+            "Cast bracket",
+            1,
+            41.4
+          ],
+          [
+            "Fitted handle",
+            1,
+            24.5
+          ]
+        ],
+        "mat": 81.6,
+        "wear": 1,
+        "cost": 82.6,
+        "time": 42,
+        "labor": 57.6,
+        "price": 140.2,
+        "existing": false,
+        "id": "OT18-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Plank steamer",
+      "Mechanical hull former",
+      "Adjustable dry dock"
+    ]
+  },
+  {
+    "n": 19,
+    "prof": "Stoneworker and mason",
+    "skill": "Stoneworking",
+    "label": "Shaping raw stone",
+    "key": "OT19A",
+    "base": "Shared stone hammer",
+    "kind": "speed",
+    "unit": "stoneworking recipe",
+    "sec": 7,
+    "scope": "Turn a stone or a group of stones into one finished recipe. Better striking faces shorten crushing and shaping.",
+    "note": "A pestle and its clay count as one batch. The same rule covers mineral fertilizer and tools. The stoneworker can make the first mallet with the shared hammer.",
+    "example": "One stone hoe",
+    "tools": [
+      {
+        "name": "Stone mallet",
+        "maker": "Stoneworking",
+        "route": "Mining",
+        "prev": 80,
+        "tier": 2,
+        "level": 0,
+        "req": 0,
+        "life": 170,
+        "inputs": [
+          [
+            "Stone",
+            1,
+            1
+          ]
+        ],
+        "mat": 1,
+        "wear": 0,
+        "cost": 1,
+        "time": 7,
+        "labor": 1.1,
+        "price": 2.1,
+        "existing": false,
+        "id": "OT19A-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 2.63
+      },
+      {
+        "name": "Iron-faced mallet",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 30,
+        "req": 30,
+        "life": 320,
+        "inputs": [
+          [
+            "Iron ingot",
+            1,
+            6.2
+          ]
+        ],
+        "mat": 6.2,
+        "wear": 2,
+        "cost": 8.2,
+        "time": 21,
+        "labor": 10.8,
+        "price": 19,
+        "existing": false,
+        "id": "OT19A-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Dressing hammer",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 50,
+        "req": 50,
+        "life": 580,
+        "inputs": [
+          [
+            "Nickel ingot",
+            1,
+            14.8
+          ],
+          [
+            "Tool handle",
+            1,
+            14.9
+          ]
+        ],
+        "mat": 29.7,
+        "wear": 2,
+        "cost": 31.7,
+        "time": 42,
+        "labor": 36,
+        "price": 67.7,
+        "existing": false,
+        "id": "OT19A-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Tungsten bush hammer",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 90,
+        "tier": 3,
+        "level": 90,
+        "req": 70,
+        "life": 850,
+        "inputs": [
+          [
+            "Tungsten ingot",
+            1,
+            30.8
+          ],
+          [
+            "Fitted handle",
+            1,
+            24.5
+          ]
+        ],
+        "mat": 55.3,
+        "wear": 2,
+        "cost": 57.3,
+        "time": 42,
+        "labor": 64.8,
+        "price": 122.1,
+        "existing": false,
+        "id": "OT19A-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Mechanical stone saw",
+      "Stone dressing machine",
+      "Monumental stone gantry"
+    ]
+  },
+  {
+    "n": 19,
+    "prof": "Stoneworker and mason",
+    "skill": "Masonry",
+    "label": "Laying masonry",
+    "key": "OT19B",
+    "base": "Shared trowel",
+    "kind": "speed",
+    "unit": "masonry recipe",
+    "sec": 28,
+    "scope": "Trim and fit each stone input while laying a wall, hearth, arch or pier. A masonry chisel improves fitting speed.",
+    "note": "A completed garden wall costs one point on the chisel. A broken chisel disappears after the job. A compatible spare lets the next job start.",
+    "example": "Fitting two building stones in a garden wall",
+    "tools": [
+      {
+        "name": "Mason’s wooden float",
+        "maker": "Fletchery",
+        "route": "Logging",
+        "prev": 80,
+        "tier": 2,
+        "level": 20,
+        "req": 0,
+        "life": 120,
+        "inputs": [
+          [
+            "Birch logs",
+            1,
+            3
+          ]
+        ],
+        "mat": 3,
+        "wear": 0,
+        "cost": 3,
+        "time": 7,
+        "labor": 2.2,
+        "price": 5.2,
+        "existing": false,
+        "id": "OT19B-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 6.5
+      },
+      {
+        "name": "Iron pointing trowel",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 30,
+        "req": 30,
+        "life": 190,
+        "inputs": [
+          [
+            "Iron ingot",
+            1,
+            6.2
+          ]
+        ],
+        "mat": 6.2,
+        "wear": 2,
+        "cost": 8.2,
+        "time": 21,
+        "labor": 10.8,
+        "price": 19,
+        "existing": false,
+        "id": "OT19B-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Stone chisel",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 70,
+        "req": 50,
+        "life": 310,
+        "inputs": [
+          [
+            "Nickel ingot",
+            1,
+            14.8
+          ]
+        ],
+        "mat": 14.8,
+        "wear": 2,
+        "cost": 16.8,
+        "time": 21,
+        "labor": 25.2,
+        "price": 42,
+        "existing": true,
+        "id": "OT19B-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Tungsten bolster chisel",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 90,
+        "tier": 3,
+        "level": 90,
+        "req": 70,
+        "life": 480,
+        "inputs": [
+          [
+            "Tungsten ingot",
+            1,
+            30.8
+          ],
+          [
+            "Fitted handle",
+            1,
+            24.5
+          ]
+        ],
+        "mat": 55.3,
+        "wear": 2,
+        "cost": 57.3,
+        "time": 42,
+        "labor": 64.8,
+        "price": 122.1,
+        "existing": false,
+        "id": "OT19B-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Mechanical stone saw",
+      "Stone dressing machine",
+      "Monumental stone gantry"
+    ]
+  },
+  {
+    "n": 20,
+    "prof": "Potter",
+    "skill": "Pottery",
+    "label": "Throwing and trimming",
+    "key": "OT20",
+    "base": "Shared potter’s wheel",
+    "kind": "speed",
+    "unit": "pottery batch",
+    "sec": 7,
+    "scope": "Guide the rim or trim a tile blank while the clay is wet. The bonus applies to shaping each piece of the batch.",
+    "note": "Clay requirements and kiln time stay fixed. The tool cannot raise the chance of Superior pottery or improve a vessel’s capacity.",
+    "example": "Shaping a bowl within a 14-second recipe",
+    "tools": [
+      {
+        "name": "Wooden potter’s rib",
+        "maker": "Fletchery",
+        "route": "Logging",
+        "prev": 80,
+        "tier": 2,
+        "level": 0,
+        "req": 0,
+        "life": 180,
+        "inputs": [
+          [
+            "Pine logs",
+            1,
+            1
+          ]
+        ],
+        "mat": 1,
+        "wear": 0,
+        "cost": 1,
+        "time": 7,
+        "labor": 1.1,
+        "price": 2.1,
+        "existing": false,
+        "id": "OT20-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 2.63
+      },
+      {
+        "name": "Clay profile guide",
+        "maker": "Pottery",
+        "route": "Stoneworking",
+        "prev": 80,
+        "tier": 3,
+        "level": 20,
+        "req": 30,
+        "life": 290,
+        "inputs": [
+          [
+            "Clay",
+            1,
+            1
+          ]
+        ],
+        "mat": 1,
+        "wear": 1,
+        "cost": 2,
+        "time": 14,
+        "labor": 4.8,
+        "price": 6.8,
+        "existing": false,
+        "id": "OT20-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Wire trimming loop",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 50,
+        "req": 50,
+        "life": 500,
+        "inputs": [
+          [
+            "Iron ingot",
+            1,
+            6.2
+          ],
+          [
+            "Handle blank",
+            1,
+            11.5
+          ]
+        ],
+        "mat": 17.7,
+        "wear": 2,
+        "cost": 19.7,
+        "time": 42,
+        "labor": 36,
+        "price": 55.7,
+        "existing": false,
+        "id": "OT20-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Adjustable potter’s calipers",
+        "maker": "Carpentry",
+        "route": "Sawmilling",
+        "prev": 80,
+        "tier": 3,
+        "level": 70,
+        "req": 70,
+        "life": 660,
+        "inputs": [
+          [
+            "Maple boards",
+            1,
+            11.5
+          ],
+          [
+            "Door hinges",
+            1,
+            19
+          ],
+          [
+            "Linen thread",
+            1,
+            6.2
+          ]
+        ],
+        "mat": 36.7,
+        "wear": 1,
+        "cost": 37.7,
+        "time": 42,
+        "labor": 50.4,
+        "price": 88.1,
+        "existing": false,
+        "id": "OT20-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Treadle pottery wheel",
+      "Mechanical clay press",
+      "Multi-chamber ceramic kiln"
+    ]
+  },
+  {
+    "n": 21,
+    "prof": "Metallurgist",
+    "skill": "Smelting",
+    "label": "Crucible handling",
+    "key": "OT21A",
+    "base": "Shared furnace tongs",
+    "kind": "speed",
+    "unit": "smelting batch",
+    "sec": 7,
+    "scope": "Grip and pour a crucible during loading and handling. A steadier grip speeds up the active work on each unit of ore.",
+    "note": "The furnace wait stays fixed. Stone cannot be smelted. Keep the Mining and Smelting scores for the selected ingot or alloy.",
+    "example": "Handling one iron ingot within a 14-second smelt",
+    "tools": [
+      {
+        "name": "Heat mitts",
+        "maker": "Leatherworking",
+        "route": "Butchery",
+        "prev": 80,
+        "tier": 3,
+        "level": 0,
+        "req": 0,
+        "life": 180,
+        "inputs": [
+          [
+            "Hide",
+            1,
+            1
+          ]
+        ],
+        "mat": 1,
+        "wear": 1,
+        "cost": 2,
+        "time": 14,
+        "labor": 2.4,
+        "price": 4.4,
+        "existing": false,
+        "id": "OT21A-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 5.5
+      },
+      {
+        "name": "Crucible lifter",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 30,
+        "req": 30,
+        "life": 300,
+        "inputs": [
+          [
+            "Iron ingot",
+            1,
+            6.2
+          ]
+        ],
+        "mat": 6.2,
+        "wear": 2,
+        "cost": 8.2,
+        "time": 21,
+        "labor": 10.8,
+        "price": 19,
+        "existing": false,
+        "id": "OT21A-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Long furnace tongs",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 50,
+        "req": 50,
+        "life": 520,
+        "inputs": [
+          [
+            "Iron ingot",
+            2,
+            6.2
+          ]
+        ],
+        "mat": 12.4,
+        "wear": 2,
+        "cost": 14.4,
+        "time": 42,
+        "labor": 36,
+        "price": 50.4,
+        "existing": false,
+        "id": "OT21A-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Locking furnace tongs",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 80,
+        "req": 70,
+        "life": 800,
+        "inputs": [
+          [
+            "Nickel ingot",
+            1,
+            14.8
+          ],
+          [
+            "Iron plate",
+            1,
+            11.8
+          ],
+          [
+            "Leather belt",
+            1,
+            4.4
+          ]
+        ],
+        "mat": 31,
+        "wear": 2,
+        "cost": 33,
+        "time": 63,
+        "labor": 86.4,
+        "price": 119.4,
+        "existing": false,
+        "id": "OT21A-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Improved smelting furnace",
+      "Rolling mill",
+      "Industrial blast furnace"
+    ]
+  },
+  {
+    "n": 21,
+    "prof": "Metallurgist",
+    "skill": "Alloying",
+    "label": "Casting and finishing",
+    "key": "OT21B",
+    "base": "Shared casting ladle",
+    "kind": "speed",
+    "unit": "alloy batch",
+    "sec": 14,
+    "scope": "Guide the pour and level the cast during the active steps. A better pouring lip gives the worker more control.",
+    "note": "The metal must still set. Both Smelting and Deep Mining routes keep their existing prerequisites. A purchased metal can fill an unlocked input.",
+    "example": "Handling one iron plate within a 21-second cast",
+    "tools": [
+      {
+        "name": "Clay pouring cup",
+        "maker": "Pottery",
+        "route": "Stoneworking",
+        "prev": 80,
+        "tier": 3,
+        "level": 0,
+        "req": 0,
+        "life": 110,
+        "inputs": [
+          [
+            "Clay",
+            1,
+            1
+          ]
+        ],
+        "mat": 1,
+        "wear": 1,
+        "cost": 2,
+        "time": 14,
+        "labor": 2.4,
+        "price": 4.4,
+        "existing": false,
+        "id": "OT21B-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 5.5
+      },
+      {
+        "name": "Lipped iron ladle",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 30,
+        "req": 30,
+        "life": 180,
+        "inputs": [
+          [
+            "Iron ingot",
+            1,
+            6.2
+          ]
+        ],
+        "mat": 6.2,
+        "wear": 2,
+        "cost": 8.2,
+        "time": 21,
+        "labor": 10.8,
+        "price": 19,
+        "existing": false,
+        "id": "OT21B-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Braced casting ladle",
+        "maker": "Alloying",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 50,
+        "req": 50,
+        "life": 280,
+        "inputs": [
+          [
+            "Iron plate",
+            1,
+            11.8
+          ],
+          [
+            "Nickel ingot",
+            1,
+            14.8
+          ]
+        ],
+        "mat": 26.6,
+        "wear": 2,
+        "cost": 28.6,
+        "time": 42,
+        "labor": 36,
+        "price": 64.6,
+        "existing": false,
+        "id": "OT21B-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Pivoting foundry ladle",
+        "maker": "Alloying",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 80,
+        "req": 70,
+        "life": 580,
+        "inputs": [
+          [
+            "Structural steel",
+            1,
+            73.4
+          ],
+          [
+            "Cast bracket",
+            1,
+            41.4
+          ]
+        ],
+        "mat": 114.8,
+        "wear": 2,
+        "cost": 116.8,
+        "time": 42,
+        "labor": 57.6,
+        "price": 174.4,
+        "existing": false,
+        "id": "OT21B-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Improved smelting furnace",
+      "Rolling mill",
+      "Industrial blast furnace"
+    ]
+  },
+  {
+    "n": 22,
+    "prof": "Blacksmith",
+    "skill": "Blacksmithing",
+    "label": "Managing forge heat",
+    "key": "OT22",
+    "base": "Shared forge fan",
+    "kind": "speed",
+    "unit": "forge recipe",
+    "sec": 7,
+    "scope": "Work the air supply during a heat. A better bellows shortens the heating timer. The two manual smithing steps per input stay intact.",
+    "note": "This trial gives bellows a benefit before fuel exists. A wide hoe needs two inputs and has a 14-second heating phase. No fuel, free metal or extra output is assumed.",
+    "example": "Heating one batch of nails within a 21-second job",
+    "tools": [
+      {
+        "name": "Hide fan",
+        "maker": "Leatherworking",
+        "route": "Butchery",
+        "prev": 80,
+        "tier": 3,
+        "level": 0,
+        "req": 0,
+        "life": 170,
+        "inputs": [
+          [
+            "Hide",
+            1,
+            1
+          ]
+        ],
+        "mat": 1,
+        "wear": 1,
+        "cost": 2,
+        "time": 14,
+        "labor": 2.4,
+        "price": 4.4,
+        "existing": false,
+        "id": "OT22-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 5.5
+      },
+      {
+        "name": "Pocket bellows",
+        "maker": "Leatherworking",
+        "route": "Butchery",
+        "prev": 80,
+        "tier": 3,
+        "level": 30,
+        "req": 30,
+        "life": 300,
+        "inputs": [
+          [
+            "Hide",
+            1,
+            1
+          ],
+          [
+            "Pine planks",
+            1,
+            3.1
+          ]
+        ],
+        "mat": 4.1,
+        "wear": 1,
+        "cost": 5.1,
+        "time": 28,
+        "labor": 14.4,
+        "price": 19.5,
+        "existing": false,
+        "id": "OT22-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Bellows",
+        "maker": "Leatherworking",
+        "route": "Butchery",
+        "prev": 80,
+        "tier": 3,
+        "level": 70,
+        "req": 50,
+        "life": 520,
+        "inputs": [
+          [
+            "Hide",
+            2,
+            1
+          ]
+        ],
+        "mat": 2,
+        "wear": 1,
+        "cost": 3,
+        "time": 28,
+        "labor": 33.6,
+        "price": 36.6,
+        "existing": true,
+        "id": "OT22-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Double-chamber bellows",
+        "maker": "Leatherworking",
+        "route": "Butchery",
+        "prev": 90,
+        "tier": 3,
+        "level": 90,
+        "req": 70,
+        "life": 920,
+        "inputs": [
+          [
+            "Hide",
+            3,
+            1
+          ],
+          [
+            "Door hinges",
+            1,
+            19
+          ],
+          [
+            "Maple boards",
+            1,
+            11.5
+          ]
+        ],
+        "mat": 33.5,
+        "wear": 1,
+        "cost": 34.5,
+        "time": 70,
+        "labor": 108,
+        "price": 142.5,
+        "existing": false,
+        "id": "OT22-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Mechanical bellows",
+      "Power hammer",
+      "Precision metalworking lathe"
+    ]
+  },
+  {
+    "n": 23,
+    "prof": "Textile producer",
+    "skill": "Textile production",
+    "label": "Spinning and weaving",
+    "key": "OT23",
+    "base": "Shared spindle",
+    "kind": "speed",
+    "unit": "textile batch",
+    "sec": 7,
+    "scope": "Guide the fibres under even tension during the active spinning or weaving step. Fit the tool to either a flax or wool job.",
+    "note": "Keep the source route, material consumption and finishing wait. Care inputs still use the corresponding animal’s production slot.",
+    "example": "Spinning linen thread within a 14-second recipe",
+    "tools": [
+      {
+        "name": "Drop spindle",
+        "maker": "Fletchery",
+        "route": "Logging",
+        "prev": 80,
+        "tier": 2,
+        "level": 0,
+        "req": 0,
+        "life": 180,
+        "inputs": [
+          [
+            "Pine logs",
+            1,
+            1
+          ]
+        ],
+        "mat": 1,
+        "wear": 0,
+        "cost": 1,
+        "time": 7,
+        "labor": 1.1,
+        "price": 2.1,
+        "existing": false,
+        "id": "OT23-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 2.63
+      },
+      {
+        "name": "Notched distaff",
+        "maker": "Fletchery",
+        "route": "Logging",
+        "prev": 80,
+        "tier": 2,
+        "level": 30,
+        "req": 30,
+        "life": 280,
+        "inputs": [
+          [
+            "Birch logs",
+            1,
+            3
+          ]
+        ],
+        "mat": 3,
+        "wear": 0,
+        "cost": 3,
+        "time": 7,
+        "labor": 3.3,
+        "price": 6.3,
+        "existing": false,
+        "id": "OT23-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Tensioned shuttle",
+        "maker": "Carpentry",
+        "route": "Sawmilling",
+        "prev": 80,
+        "tier": 3,
+        "level": 50,
+        "req": 50,
+        "life": 420,
+        "inputs": [
+          [
+            "Maple boards",
+            1,
+            11.5
+          ],
+          [
+            "Linen thread",
+            1,
+            6.2
+          ]
+        ],
+        "mat": 17.7,
+        "wear": 1,
+        "cost": 18.7,
+        "time": 28,
+        "labor": 24,
+        "price": 42.7,
+        "existing": false,
+        "id": "OT23-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Copper roller shuttle",
+        "maker": "Carpentry",
+        "route": "Sawmilling",
+        "prev": 80,
+        "tier": 3,
+        "level": 80,
+        "req": 70,
+        "life": 680,
+        "inputs": [
+          [
+            "Oak beams",
+            1,
+            15.7
+          ],
+          [
+            "Copper ingot",
+            1,
+            11.6
+          ],
+          [
+            "Linen thread",
+            1,
+            6.2
+          ]
+        ],
+        "mat": 33.5,
+        "wear": 1,
+        "cost": 34.5,
+        "time": 42,
+        "labor": 57.6,
+        "price": 92.1,
+        "existing": false,
+        "id": "OT23-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Spinning wheel",
+      "Carding and combing frame",
+      "Powered textile mill"
+    ]
+  },
+  {
+    "n": 24,
+    "prof": "Tailor",
+    "skill": "Tailoring",
+    "label": "Cutting and stitching",
+    "key": "OT24",
+    "base": "Shared needle and shears",
+    "kind": "speed",
+    "unit": "tailoring batch",
+    "sec": 14,
+    "scope": "Cut a pattern and stitch the marked seams faster on one garment or sail. Assign the tool to one order at a time.",
+    "note": "Use the cloth route on the recipe. A better tool cannot replace fine cloth or turn a wool-only input into linen.",
+    "example": "One work shirt",
+    "tools": [
+      {
+        "name": "Wooden seam gauge",
+        "maker": "Fletchery",
+        "route": "Logging",
+        "prev": 80,
+        "tier": 2,
+        "level": 0,
+        "req": 0,
+        "life": 110,
+        "inputs": [
+          [
+            "Pine logs",
+            1,
+            1
+          ]
+        ],
+        "mat": 1,
+        "wear": 0,
+        "cost": 1,
+        "time": 7,
+        "labor": 1.1,
+        "price": 2.1,
+        "existing": false,
+        "id": "OT24-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 2.63
+      },
+      {
+        "name": "Iron needle set",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 30,
+        "req": 30,
+        "life": 180,
+        "inputs": [
+          [
+            "Iron ingot",
+            1,
+            6.2
+          ]
+        ],
+        "mat": 6.2,
+        "wear": 2,
+        "cost": 8.2,
+        "time": 21,
+        "labor": 10.8,
+        "price": 19,
+        "existing": false,
+        "id": "OT24-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Tailor’s shears",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 50,
+        "req": 50,
+        "life": 310,
+        "inputs": [
+          [
+            "Iron ingot",
+            2,
+            6.2
+          ]
+        ],
+        "mat": 12.4,
+        "wear": 2,
+        "cost": 14.4,
+        "time": 42,
+        "labor": 36,
+        "price": 50.4,
+        "existing": false,
+        "id": "OT24-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Spring-loaded shears",
+        "maker": "Blacksmithing",
+        "route": "Smelting",
+        "prev": 80,
+        "tier": 3,
+        "level": 80,
+        "req": 70,
+        "life": 440,
+        "inputs": [
+          [
+            "Nickel ingot",
+            1,
+            14.8
+          ],
+          [
+            "Door hinges",
+            1,
+            19
+          ],
+          [
+            "Leather belt",
+            1,
+            4.4
+          ]
+        ],
+        "mat": 38.2,
+        "wear": 2,
+        "cost": 40.2,
+        "time": 63,
+        "labor": 86.4,
+        "price": 126.6,
+        "existing": false,
+        "id": "OT24-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Treadle loom",
+      "Mechanical loom",
+      "Automated pattern loom"
+    ]
+  },
+  {
+    "n": 25,
+    "prof": "Leatherworker",
+    "skill": "Leatherworking",
+    "label": "Holding leather seams",
+    "key": "OT25",
+    "base": "Shared lacing bench",
+    "kind": "speed",
+    "unit": "leatherworking batch",
+    "sec": 14,
+    "scope": "Clamp the seam and keep the leather under tension while lacing. Stronger jaws leave both hands free to stitch.",
+    "note": "A pelt works only where the recipe permits it. A two-hide pair of bellows or a four-hide trunk consumes one clamp use for the whole job.",
+    "example": "One leather belt",
+    "tools": [
+      {
+        "name": "Wooden seam peg",
+        "maker": "Fletchery",
+        "route": "Logging",
+        "prev": 80,
+        "tier": 2,
+        "level": 0,
+        "req": 0,
+        "life": 110,
+        "inputs": [
+          [
+            "Pine logs",
+            1,
+            1
+          ]
+        ],
+        "mat": 1,
+        "wear": 0,
+        "cost": 1,
+        "time": 7,
+        "labor": 1.1,
+        "price": 2.1,
+        "existing": false,
+        "id": "OT25-1",
+        "bonus": 5,
+        "equipmentLevel": 2,
+        "retail": 2.63
+      },
+      {
+        "name": "Stitching clamp",
+        "maker": "Carpentry",
+        "route": "Fletchery",
+        "prev": 80,
+        "tier": 3,
+        "level": 30,
+        "req": 30,
+        "life": 200,
+        "inputs": [
+          [
+            "Handle blank",
+            1,
+            11.5
+          ]
+        ],
+        "mat": 11.5,
+        "wear": 1,
+        "cost": 12.5,
+        "time": 14,
+        "labor": 7.2,
+        "price": 19.7,
+        "existing": true,
+        "id": "OT25-2",
+        "bonus": 10,
+        "equipmentLevel": 3,
+        "retail": null
+      },
+      {
+        "name": "Padded stitching pony",
+        "maker": "Carpentry",
+        "route": "Sawmilling",
+        "prev": 80,
+        "tier": 3,
+        "level": 50,
+        "req": 50,
+        "life": 320,
+        "inputs": [
+          [
+            "Maple boards",
+            1,
+            11.5
+          ],
+          [
+            "Felt",
+            1,
+            29
+          ]
+        ],
+        "mat": 40.5,
+        "wear": 1,
+        "cost": 41.5,
+        "time": 28,
+        "labor": 24,
+        "price": 65.5,
+        "existing": false,
+        "id": "OT25-3",
+        "bonus": 15,
+        "equipmentLevel": 4,
+        "retail": null
+      },
+      {
+        "name": "Swivel stitching horse",
+        "maker": "Carpentry",
+        "route": "Sawmilling",
+        "prev": 80,
+        "tier": 3,
+        "level": 80,
+        "req": 70,
+        "life": 470,
+        "inputs": [
+          [
+            "Oak beams",
+            1,
+            15.7
+          ],
+          [
+            "Door hinges",
+            1,
+            19
+          ],
+          [
+            "Leather belt",
+            1,
+            4.4
+          ]
+        ],
+        "mat": 39.1,
+        "wear": 1,
+        "cost": 40.1,
+        "time": 42,
+        "labor": 57.6,
+        "price": 97.7,
+        "existing": false,
+        "id": "OT25-4",
+        "bonus": 20,
+        "equipmentLevel": 5,
+        "retail": null
+      }
+    ],
+    "machines": [
+      "Leather splitter",
+      "Mechanical stitching machine",
+      "Precision leatherwork station"
+    ]
+  }
+];
+const groups=[[1,'Farms & livestock'],[6,'Gathering & the wild'],[10,'Food & kitchens'],[15,'Wood & construction'],[21,'Metal, cloth & leather']];
+const guide=[
+['01   Start with ordinary equipment','Level 1 is the starter tool, a shared implement or a basic method. Starter equipment and basic replacements have no resale value. The village stocks only Level 2 tools in Normal quality at 1.25 times its buyback offer. Round to the nearest 0.01 MU, with ties rounded up.'],
+['02   Find a supplier','Players can make Levels 2–5. Levels 3–5 come exclusively from players. Craft your own, commission a maker or trade locally from day one. The Bridge opens global trade. Trial operator scores are 0, 30, 50 and 70. Skill, facility and project requirements still apply.'],
+['03   Build one tool','Use the listed parts, bought or made, and fresh tools when called for. The maker needs both displayed scores and earlier route unlocks. A buyer only needs the operating skill to use it. Each model stands alone unless the recipe lists a previous tool.'],
+['04   Price the work','Price all materials at their municipal values. Add the workshop allowance once and the work for this step. Work in MU equals the higher of 1 or the unlock score divided by 10, times the number of seven-second steps, times 1.10 for Tier 2 or 1.20 for Tier 3. Each input unit adds the maker’s normal step count. A traded part can change actual cost.'],
+['05   Apply quality once','Inferior starts at 67% of base durability and Superior at 133%. Round once to whole points. First use ends store buyback and marketplace eligibility. Used tools can trade in person. Repairs lower maximum durability. At zero the tool disappears.'],
+['06   Respect the clock','A 20% bonus divides the named work time by 1.20. Waiting, walking and searching keep their usual duration. Manufacturing costs one point per tool per completed recipe, even with several outputs. Only personal online work earns practice.'],
+['07   Keep one roll per attempt','Gathering checks wear on every attempt, even a miss. Inferior, Normal and Superior tools lose one point with probability 85%, 75% and 65%. A bonus attempt needs capacity and supplies. Only the first attempt earns practice. The four starting gathering trades keep five-second actions.'],
+['08   Keep Mastery separate','Apply one speed bonus per stage. Assisted work still wears any required hand tools. Full automation uses no personal tools and earns no practice. Mastery equipment has no Apparent Quality, wear or maintenance. Fuel remains a proposal under P16.'],
+['09   Compare like with like','Compare against Level 1. Use the shop price for Normal Level 2. For player trades, replace the illustrative buyback value with the agreed price. Only time reused for paid work counts. Assume full rows and stocked targets. Gathering saves only the five-second action.']
+];
+</script>
+<script>const $=id=>document.getElementById(id), nfmt=(x,d=2)=>Number(x).toLocaleString('en-US',{maximumFractionDigits:d}),mu=n=>nfmt(n)+' MU',duration=n=>nfmt(n)+' s';
+const trades=jobs.filter((x,i)=>!i||jobs[i-1].n!==x.n);
+const group=n=>groups.filter(g=>g[0]<=n).at(-1)[1];
+const act=id=>jobs.find(j=>j.key===id);
+const life=(t,f)=>Math.floor((t.life*Math.round(100*f)+50)/100);
+const rate=t=>t.bonus/100;
+const label=(j,t)=>j.kind==='width'?t.bonus+' squares':j.kind==='extra'?'+'+t.bonus+'% roll':'+'+t.bonus+'% speed';
+const material=t=>t.inputs.map(([k,n])=>n+' × '+k).join(' + ');
+const shop=(t,f=q())=>t.retail!=null&&f===1;
+const estimate=(t,f=q())=>shop(t,f)?t.retail:t.price;
+const q=()=>Number($('quality').value);
+const gates=t=>t.maker+' '+t.level+' · '+t.route+' '+t.prev;
+const hours=s=>{const m=Math.round(s/60);return m===0?nfmt(s,1)+' s':m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')};
+const saved=(j,t)=>j.kind==='width'?j.sec*(t.bonus-1):j.sec*t.bonus/(100+t.bonus);
+const gathers=j=>['Mining','Deep Mining','Logging','Fishing','Deep-sea fishing','Hunting','Catching'].includes(j.skill);
+const wearRate=(j,f=q())=>gathers(j)?(f<1?.85:f>1?.65:.75):1;
+function sample(j,t){
+ if(j.kind==='width')return Math.ceil(100/t.bonus)+' passes instead of 100';
+ if(j.kind==='extra')return (100+t.bonus)+' expected attempts per 100 starts';
+ return duration(j.sec)+' → '+duration(j.sec/(1+rate(t)))+' for this step';
+}
+function effect(j,t){
+ if(j.kind==='width')return 'Prepare up to '+t.bonus+' adjacent squares per pass. A final partial pass still costs one use.';
+ if(j.kind==='extra')return 'Each start has a '+t.bonus+'% chance to run a second attempt. Each attempt spends one shared chance and checks wear, even on a miss. No second practice check.';
+ return 'Work this stage at '+nfmt(1+rate(t))+'× normal speed. Save '+duration(saved(j,t))+' on the example. Apply this rate to the eligible part of each recipe.';
+}
+let job=jobs[0],sel=0;
+function nav(){
+ const f=$('search').value.trim().toLowerCase();
+ let rows='',prev='';
+ for(const t of trades){
+  const matches=jobs.filter(j=>j.n===t.n).flatMap(j=>j.tools.map((u,i)=>({j,i,name:[j.key,j.prof,j.skill,j.label,j.base,u.id,u.name,u.maker,material(u)].join(' ').toLowerCase()}))).filter(x=>x.name.includes(f));
+  if(!matches.length)continue;
+  let g=group(t.n); if(g!==prev)rows+='<div class="navTitle">'+g+'</div>';prev=g;
+  const m=matches[0];rows+='<button data-prof="'+t.n+'" aria-current="'+(t.n===job.n)+'" onclick="go('+jobs.indexOf(m.j)+','+m.i+')"><span>'+String(t.n).padStart(2,'0')+'</span>'+t.prof+'</button>';
+ }
+ $('roles').innerHTML=rows||'<div class="noHits">No matching trades. <button onclick="clearSearch()">Clear search</button></div>';
+}
+function clearSearch(){$('search').value='';nav()}
+function go(pos,i=0){
+ job=jobs[pos];sel=i;nav();$('mobile').value=job.n;
+ $('counter').textContent=job.n+' of 25';
+ $('next').textContent=trades[job.n%25].prof+' →';
+ const modes=jobs.filter(j=>j.n===job.n);
+ $('show').innerHTML='<div class="hero"><div class="eyeline">'+group(job.n)+'</div><h1>'+job.prof+'</h1><p>'+job.skill+' &nbsp; · &nbsp; '+job.key+'</p></div>'+
+ (modes.length>1?'<div class="tabs">'+modes.map(j=>'<button aria-pressed="'+(j===job)+'" onclick="go('+jobs.indexOf(j)+')">'+j.label+'</button>').join('')+'</div>':'')+
+ '<p class="scope"><b>'+job.label+'.</b> '+job.scope+'</p>';
+ $('mastery').innerHTML='<b>Later in Mastery · M'+String(job.n).padStart(2,'0')+'</b> &nbsp; '+job.machines.join(' &nbsp; / &nbsp; ')+'. One productivity bonus per stage.';
+ $('cost').value=estimate(job.tools[sel]);
+ compare();window.scrollTo(0,0);
+ const active=$('roles').querySelector('[aria-current="true"]');
+ if(active){const top=active.offsetTop;const side=document.querySelector('aside');if(top-side.scrollTop<88||top-side.scrollTop+active.offsetHeight>side.clientHeight)side.scrollTop=top-126}
+}
+function step(s){clearSearch();go(jobs.findIndex(j=>j.n===(job.n-1+s+25)%25+1))}
+function pick(i){sel=i;for(const [n,b] of [...$('compare').querySelectorAll('button')].entries())b.setAttribute('aria-pressed',n===sel);$('cost').value=estimate(job.tools[sel]);details()}
+function compare(){
+ const j=job;
+ $('compare').innerHTML='<div class="trow"><span>Equipment</span><span>Use at</span><span>'+(j.kind==='width'?'Per pass':j.kind==='extra'?'Extra try':'Work rate')+'</span><span>Points</span><span>Offer¹</span></div>'+
+ '<div class="trow baseline"><span class="tn"><small>L1</small>'+j.base+'</span><span>0</span><span>'+(j.kind==='width'?'1 square':'Base')+'</span><span>—</span><span>—</span></div>'+
+ j.tools.map((t,i)=>'<button aria-pressed="'+(i===sel)+'" class="trow" onclick="pick('+i+')"><span class="tn"><small>L'+t.equipmentLevel+'</small><span><b>'+t.name+'</b></span></span><span>'+t.req+'</span><span class="bump">'+(j.kind==='width'?t.bonus+' squares':(j.kind==='extra'?'':'+')+t.bonus+'%')+'</span><span>'+nfmt(life(t,q()))+'</span><span>'+nfmt(t.price)+'</span></button>').join('');
+ $('caption').textContent='¹ Village buyback in MU for unused player-made tools at any quality. Select a row for its recipe. “Use at” is your '+j.skill+' score. One work unit is one '+j.unit+'.';
+ details();
+}
+function stats(rows){return '<div class="money">'+rows.map(([x,y])=>'<div><span>'+x+'</span><b>'+y+'</b></div>').join('')+'</div>'}
+function details(){
+ const t=job.tools[sel],j=job,dur=life(t,q());
+ $('cost').dataset.auto=estimate(t);
+ const attempts=dur/wearRate(j);
+ const heading=shop(t)?'Level 2 · Municipal store or player trade':'Level '+t.equipmentLevel+' · Player supply only';
+ const how=shop(t)?'Buy a Normal '+t.name.toLowerCase()+' for <b>'+mu(t.retail)+'</b>, make it yourself or trade with a player.':t.retail!=null?'Craft or trade for this quality. The store sells only Normal at '+mu(t.retail)+'.':'Craft it, commission a maker or trade with another player. The village never stocks this model.';
+ $('market').innerHTML='<b>'+heading+'</b> &nbsp; '+how+' <span>Local trade is open from day one. The Bridge opens global trade.</span>';
+ $('detail').innerHTML='<article class="panel"><div class="caption">'+t.id+' &nbsp; / &nbsp; '+(t.existing?'Existing recipe':'Proposed recipe')+'</div><h3>'+t.name+'</h3><p class="info"><b>Maker</b> &nbsp;'+gates(t)+'</p>'+
+ '<div class="items">'+t.inputs.map(([k,n,v])=>'<span title="'+mu(n*v)+' in materials">'+n+' × '+k+'</span>').join('')+'</div>'+
+ '<div class="ask">Build one in '+duration(t.time)+'. Buy the parts or make them yourself. The maker needs both listed scores and the earlier skill unlocks.</div>'+
+ stats([['Parts + workshop allowance',mu(t.mat)+' + '+mu(t.wear)],['Manufacturing cost',mu(t.cost)],['Work added',mu(t.labor)],['Unused offer',mu(t.price)]])+'</article>'+
+ '<article class="panel"><div class="caption">In use &nbsp; / &nbsp; '+j.skill+' '+t.req+'</div><h3>'+sample(j,t)+'</h3><p class="ask">'+j.example+'.</p><p class="info">'+effect(j,t)+'</p><p class="info" style="margin-top:9px">'+j.note+'</p>'+
+ stats([['Starting durability',nfmt(dur)+' points'],...(gathers(j)?[['Chance of wear',nfmt(wearRate(j)*100)+'%'],['Mean attempts',nfmt(attempts,1)]]:[]),[shop(t)?'At the store price':'At the reference offer',nfmt(estimate(t)/attempts,4)+' MU per '+(gathers(j)?'attempt':'use')]])+'</article>';
+ $('calcHint').textContent='Compare with the basic method ('+j.base.toLowerCase()+'). '+(shop(t)?'The starting price includes the 25% store markup. Enter a different amount for a player trade.':'The village buyback is a starting estimate only. Enter the price or barter value agreed with the maker.');
+ pay();
+}
+function pay(){
+ const t=job.tools[sel],j=job,d=life(t,q())/wearRate(j),cost=Number($('cost').value),hour=Number($('rate').value);
+ const r=$('break');r.className='result';
+ if(['cost','rate'].some(x=>!$(x).value||!$(x).validity.valid)){r.textContent='Enter a nonnegative amount in both fields.';$('worth').textContent='';return}
+ const sec=saved(j,t),time=sec*d,earned=hour*time/3600,delta=earned-cost,needed=cost===0?0:hour===0?Infinity:Math.ceil(3600*cost/(hour*sec)-1e-10);
+ if(delta<0)r.classList.add('warn');
+ r.textContent=cost===0?'No purchase to recover.':hour===0?'No paid work in the saved time.':needed<=d?'Estimated payback after '+nfmt(needed)+' of '+nfmt(d)+' uses.':'Estimated shortfall of '+mu(-delta)+' over '+nfmt(d)+' uses.';
+ $('worth').textContent='Potential time saved over this tool’s life is about '+hours(time)+'. At this rate that time is worth '+mu(earned)+' before the purchase. '+(j.kind==='width'?'Assumes each pass is full and takes one second. ':j.kind==='extra'?'Assumes enough capacity for second attempts. Only the five-second action is saved. Travel stays the same. ':'Assumes repeats of the example step. ')+'Idle time earns nothing. '+(gathers(j)?'Estimated uses are the mean number of attempts before breakage, assuming no repairs.':'')+'';
+}
+function openRules(){
+ if (self!==parent) {
+   const rules=document.getElementById('inline-rules');
+   rules.hidden=!rules.hidden;
+   return;
+ }
+ $('guide').showModal();
+}
+$('rules').innerHTML=guide.map(([h,b])=>'<h3>'+h+'</h3><p>'+b+'</p>').join('');
+$('inline-rules').innerHTML=$('rules').innerHTML;
+$('search').oninput=nav;
+$('mobile').innerHTML=trades.map(j=>'<option value="'+j.n+'">'+String(j.n).padStart(2,'0')+' · '+j.prof+'</option>').join('');
+$('mobile').onchange=e=>go(jobs.findIndex(j=>j.n===+e.target.value));$('quality').onchange=()=>{const t=job.tools[sel];const last=Number($('cost').dataset.auto);if(+$('cost').value===last)$('cost').value=estimate(t);compare()};
+$('rate').oninput=$('cost').oninput=pay;
+function download(){
+ const data=[['ID','Profession','Level 1 starter or shared method','Equipment level','Supply','Municipal retail MU (Normal only)','Activity','Operating skill','Operator score','Tool','Bonus','Wear unit','Inferior uses','Normal uses','Superior uses','Maker','Maker score','Route','Route score','Ingredients','Materials MU','Workshop allowance MU','Manufacturing cost MU','Build seconds','Work MU','Unused municipal offer MU','Recipe status','Scope','Limits','Example','Example effect']];
+ for(const j of jobs)for(const t of j.tools)data.push([t.id,j.prof,j.base,t.equipmentLevel,t.retail==null?'Players only':'Players or store (Normal only)',t.retail??'',j.label,j.skill,t.req,t.name,(j.kind==='width'?t.bonus+' squares':t.bonus+(j.kind==='extra'?'% second attempt':'% faster')),j.unit,life(t,.67),t.life,life(t,1.33),t.maker,t.level,t.route,t.prev,material(t),t.mat,t.wear,t.cost,t.time,t.labor,t.price,t.existing?'Existing':'Proposed',j.scope,j.note,j.example,sample(j,t)]);
+ const blob=new Blob(['\uFEFF'+data.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8;'});
+ const el=document.createElement('a');el.href=URL.createObjectURL(blob);el.download='Rimebridge-D37-Tools.csv';document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(el.href),3000);
+}
+const chosen=jobs.findIndex(j=>j.key===location.hash.slice(1).toUpperCase());
+go(Math.max(0,chosen));</script>
+<style>
+@page{size:A4 portrait;margin:0}
+@media print{
+ html,body{width:210mm;margin:0;background:white;color:#283d52;font-family:Inter,Arial,sans-serif;font-size:11px;line-height:1.43;letter-spacing:-.01em;color-scheme:light;--ink:#0c263d;--mute:#526982;--accent:#076484;--gold:#93540b;--ok:#14795e;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .layout,header,dialog{display:none!important}
+ #print{display:block}
+ .sheet{width:210mm;height:296mm;position:relative;padding:10.5mm 12mm;break-inside:avoid;break-after:page;background:white}
+ .sheet:last-child{break-after:auto}
+ .sheet a{text-decoration:none;color:#096681}
+ .sheet h1{font-size:30px;line-height:1.24;margin:5px 0 8px}.sheet h2{font-size:18px;margin:0 0 6px}
+ .sheet h3{font-size:14px;letter-spacing:-.025em;color:#10485f}
+ .sheet .eyeline{color:#0e6b82;letter-spacing:.14em;font-size:10px}
+ .phead,.pfoot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+ .phead{padding-bottom:10px;margin-bottom:17px;border-bottom:1px solid #bdd0db;color:#39617a}
+ .pfoot{position:absolute;bottom:8.5mm;left:12mm;right:12mm;padding-top:9px;border-top:1px solid #c0d1db;color:#4e6679;font-size:10px}
+ .phead b{letter-spacing:.02em;color:#102e48}.phead .brand{font-size:15px;color:#132e47;gap:6px}.phead .brand svg{width:23px;height:23px}
+ .coverpic{height:179px;position:relative;overflow:hidden;border-radius:10px;margin-bottom:17px;background:#0c1829}
+ .coverpic .hero{position:absolute;inset:0;border:none;padding:23px 27px;min-height:0}
+ .coverpic .hero:before{background-position:50% 49%}
+ .coverpic .eyeline{color:#97e9fb}.coverpic h1{color:#fff;font-size:35px;max-width:68%;margin:8px 0}.coverpic .hero p{font-size:12px;max-width:70%}
+ .pintro{margin-bottom:16px;font-size:12px}.pindex{font-variant-numeric:tabular-nums}
+ .pindex a{display:grid;grid-template-columns:34px 210px 1fr 39px;align-items:center;border-bottom:1px solid #dce6eb;gap:3px;font-size:11px;padding:4.4px 7px}
+ .pindex strong{font-weight:630}.pindex a>span{color:#527082}.pindex a b{text-align:right;color:#136e84}.pindex a:nth-child(2n+1){background:#f3f7fa}
+ .pindex a.bar{color:white;background:#16334a;font-weight:600;border-radius:4px;padding-block:7px}.pindex .bar>span,.pindex .bar b,.pindex .bar strong{color:#fff}
+ .storeline{margin:5px 0 9px;padding:5px 8px;color:#164960;background:#e6f5f4;border-radius:4px;font-size:11px}.double .storeline{font-size:10.5px;padding:3px 7px;margin:0 0 6px}.double .pjob{margin-top:11px}.rule{margin-top:9px;padding-top:7px;border-top:1px solid #cfdee4}.rule h3{margin-bottom:3px;font-size:13px}.rule p{font-size:11.5px;line-height:1.42}
+ .pguide{border-radius:6px;padding:11px 14px;background:#ecf6f8;line-height:1.5;font-size:11.4px;margin:13px 0}
+ .pjob{margin-top:18px}
+ .pjob .ptitle{display:flex;gap:7px;align-items:baseline;justify-content:space-between;margin-bottom:7px}
+ .ptitle span{font-size:11px;color:#416679}.pjob p{font-size:12.5px;line-height:1.55;margin-bottom:12px}
+ .sheet table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:11.6px;line-height:1.42;font-variant-numeric:tabular-nums}
+ .sheet th,.sheet td{padding:9px 7px;text-align:left;border-bottom:1px solid #d4e3e9;vertical-align:middle;overflow-wrap:anywhere}
+ .sheet tbody tr:nth-child(even){background:#f3f7f9}
+ .sheet table th{font-weight:580;font-size:10.6px;background:#16334b;color:#fff;border-bottom:0}
+ .sheet table .rt{text-align:right}
+ .sheet small{display:block;color:#4f697c;font-size:10.6px;font-weight:460;margin-top:2px}.sheet table b{font-weight:660}
+ .sheet .usage{margin:21px 0 9px}
+ .sheet .usage td,.sheet .usage th{padding:8px;text-align:right}.sheet .usage td:first-child,.sheet .usage th:first-child{text-align:left}
+ .sheet .usage th{background:#deeaf0;color:#163951;border-bottom:1px solid #b0cad5;font-weight:640}
+ .pnote{font-weight:470;margin:8px 0 13px;font-size:11.7px;line-height:1.48}
+ .pnote b{color:#0f6374}
+ .pmeasure{border-top:1px solid #c0d1db;margin-top:20px;padding-top:13px}
+ .pmeasure p{font-size:12px;margin:7px 0 12px}
+ .pmach{padding-top:9px;color:#566e7f;font-size:11px}.pmach b{color:#176274}
+ .double .pjob{margin-top:10px}
+ .double .pjob+.pjob{border-top:1px solid #bdd2da;padding-top:10px}
+ .double .pjob p{font-size:11.1px;line-height:1.4;margin-bottom:7px}.double .pjob h2{font-size:15.5px;margin:0}
+ .double table{font-size:10.7px;line-height:1.3}.double table td,.double table th{padding:4.7px 6px}
+ .double .usage{margin:8px 0 6px}.double .usage td,.double .usage th{padding:4.5px 6px}
+ .double .pnote{font-size:10.8px;line-height:1.4;margin:4px 0}
+ .double .pmach{font-size:10px}.double small{font-size:9.6px}
+}</style>
+<script>
+function printPage(id,inner,tag='',extra=''){
+ return '<section id="page'+id+'" class="sheet '+extra+'"><div class="phead"><div class="brand">'+document.querySelector('header .brand').innerHTML+'</div><span>D37 &nbsp; / &nbsp; Ordinary tools &nbsp; • &nbsp; Trade guide</span><a href="#page1">Profession index</a></div><div class="pbody">'+inner+'</div><div class="pfoot"><span>'+tag+'</span><a href="#page2">Reading the tables</a><b>'+String(id).padStart(2,'0')+' &nbsp; / &nbsp; 27</b></div></section>'
+}
+const intro='<div class="coverpic"><div class="hero"><span class="eyeline">D37 &nbsp; / &nbsp; Field guide</span><h1>Tools of the trades</h1><p>25 professions &nbsp; · &nbsp; 30 skills &nbsp; · &nbsp; 124 tools</p></div></div>'+
+ '<p class="pintro">Level 1 is the starter method. Villages sell Level 2 in Normal quality. Players make Levels 2–5 and supply all higher models. Choose a profession below. <a href="#page2"><b>Read the rules on page 2 →</b></a></p>'+
+ '<div class="pindex"><a class="bar" href="#page2"><span>No.</span><strong>Profession</strong><span>Activity</span><b>Page</b></a>'+trades.map(t=>'<a href="#page'+(t.n+2)+'"><span>'+String(t.n).padStart(2,'0')+'</span><strong>'+t.prof+'</strong><span>'+jobs.filter(j=>j.n===t.n).map(j=>j.label).join(' / ')+'</span><b>'+(t.n+2)+'</b></a>').join('')+'</div>';
+const gl='<span class="eyeline">How to read this guide</span><h1>One trade at a time</h1><div class="pguide"><b>Start with the user’s skill.</b> The score beside the effect is for the operator. Makers need both skills shown. Cost covers parts and workshop allowance. Offer is the village buyback. An asterisk marks an existing recipe. Bonuses, lifetimes and scores are trial values.</div>'+
+ guide.map(([h,p])=>'<div class="rule"><h3>'+h+'</h3><p>'+p+'</p></div>').join('');
+function printJob(j,double){
+ let vals=j.tools;
+ let ht='<div class="pjob"><div class="ptitle"><h2>'+j.key+' &nbsp; '+j.label+'</h2><span>'+j.skill+' &nbsp; / &nbsp; L1 · '+j.base+'</span></div><p>'+j.scope+'</p><div class="storeline"><b>Store · L2 Normal</b> &nbsp; '+vals[0].name+' · '+mu(vals[0].retail)+' &nbsp; &nbsp; <b>L3–L5</b> &nbsp; Player supply only</div>';
+ ht+='<table><colgroup><col style="width:25%"><col style="width:22.5%"><col style="width:26.5%"><col style="width:7%"><col style="width:9%"><col style="width:10%"></colgroup><thead><tr><th>Tool · use at · effect</th><th>Maker &amp; route</th><th>Parts for one</th><th class="rt">Sec</th><th class="rt">Cost</th><th class="rt">Offer</th></tr></thead><tbody>'+
+ vals.map((t,i)=>'<tr><td><b>L'+t.equipmentLevel+' &nbsp;'+t.name+(t.existing?' *':'')+'</b><small>'+t.req+' &nbsp; · &nbsp; '+(j.kind==='extra'?t.bonus+'% extra try':label(j,t))+'</small></td><td>'+t.maker+' '+t.level+'<small>'+t.route+' '+t.prev+'</small></td><td>'+material(t)+'</td><td class="rt">'+t.time+'</td><td class="rt">'+nfmt(t.cost)+'</td><td class="rt"><b>'+nfmt(t.price)+'</b></td></tr>').join('')+'</tbody></table>';
+ ht+='<table class="usage"><colgroup><col style="width:31%"><col><col><col><col></colgroup><thead><tr><th>Durability · points</th>'+[2,3,4,5].map(n=>'<th>Level '+n+'</th>').join('')+'</tr></thead><tbody>';
+ for(const [title,mul] of [['Inferior  −33%',.67],['Normal',1],['Superior  +33%',1.33]])ht+='<tr><td>'+title+'</td>'+vals.map(t=>'<td>'+nfmt(life(t,mul))+'</td>').join('')+'</tr>';
+ ht+='</tbody></table><div class="pnote"><b>In practice &nbsp;</b>'+j.note+(gathers(j)?' Each attempt checks wear, including misses. See page 2.':'')+'</div>';
+ if(!double){
+ ht+='<div class="pmeasure"><h3>Compare one job</h3><p>'+j.example+'. Payback uses Normal quality, store price for L2, illustrative trades at buyback for L3–L5 and 514.29 MU per hour saved.</p><table><colgroup><col style="width:33%"><col style="width:46%"><col style="width:21%"></colgroup><thead><tr><th>Tool</th><th>Effect on the example</th><th class="rt">Jobs to pay off</th></tr></thead><tbody>'+vals.map(t=>'<tr><td>'+t.name+'</td><td>'+sample(j,t)+'</td><td class="rt">'+nfmt(Math.ceil(estimate(t,1)*3600/514.29/saved(j,t)-1e-10))+'</td></tr>').join('')+'</tbody></table></div>';
+ }
+ return ht+'</div>';
+}
+$('print').innerHTML=printPage(1,intro,'Rimebridge · Tools of the trades')+printPage(2,gl,'Economy · Manufacturing and barter')+trades.map(t=>{
+ const z=jobs.filter(j=>j.n===t.n),two=z.length>1;
+ return printPage(t.n+2,'<div class="eyeline">'+group(t.n)+' &nbsp; / &nbsp; Profession '+String(t.n).padStart(2,'0')+'</div><h1>'+t.prof+'</h1>'+z.map(j=>printJob(j,two)).join('')+'<div class="pmach"><b>Mastery · M'+String(t.n).padStart(2,'0')+'</b> &nbsp; '+t.machines.join(' &nbsp; / &nbsp; ')+'</div>','MU per tool · * Existing recipe',two?'double':'');
+}).join('');
+</script>
+<!-- Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-Italic[opsz,wght].ttf: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ -->
+</body></html>

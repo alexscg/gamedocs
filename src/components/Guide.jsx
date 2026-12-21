@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
-import {Sprout,Castle,Coins,Factory,Map,GitFork,ArrowUpRight,ArrowRight,SlidersHorizontal,Pickaxe,ChartNoAxesCombined,Scale,Shapes,NotebookTabs,Download,LandPlot,Compass} from 'lucide-react';
+import {Sprout,Castle,Coins,Factory,Map,GitFork,ArrowUpRight,ArrowRight,Backpack,Hammer,SlidersHorizontal,Pickaxe,ChartNoAxesCombined,Scale,Shapes,NotebookTabs,Download,LandPlot,Compass} from 'lucide-react';
 
 const paths = [
   ['Skills & professions','Plan a trade, follow a production chain or retrain for a different craft.',GitFork,'skills'],
@@ -17,7 +17,9 @@ const tools=[
   ['Extraction success','See how experience changes the chance of coming away empty-handed.',Pickaxe,'extraction'],
   ['Resource odds','Compare the mix of resources a successful attempt can yield.',Shapes,'resource-odds'],
   ['Earnings calculator','Compare municipal earnings, input costs and time spent working.',ChartNoAxesCombined,'earnings'],
-  ['Apparent Quality','Vary skill and recipe requirements to see the odds of each quality grade.',Scale,'quality'],
+  ['Apparent Quality','Compare Standard batches, Artisan scores and automated results for different ingredients.',Scale,'quality'],
+  ['Ordinary tools','Compare 124 upgrades, inspect each recipe and see when a new tool pays for itself.',Hammer,'ordinary-tools'],
+  ['Inventory pouch','Arrange a stoneworker’s pouch and change the order of spare tools.',Backpack,'inventory'],
   ['Land survey','Advance the village through six projects and watch new plots open.',LandPlot,'land-survey'],
 ];
 export function Hero(){
@@ -51,4 +53,7 @@ export function CatalogDownload(){
 export function PageFooter(){
  return <footer className="rb-footer"><div className="home-width"><span><Compass size={17}/> Rimebridge &nbsp; / &nbsp; Game design</span>
  <nav aria-label="More resources"><Link to="/docs/about/">About</Link><Link to="/docs/roadmap/">Design log</Link><Link to="/docs/history/">History</Link></nav></div></footer>
+}
+export function ToolDownloads(){
+ return <a className="rb-download" href={useBaseUrl('/Rimebridge-Tools.pdf')} download><NotebookTabs size={22}/> <span>Download Tools of the trades <small>PDF · 27 pages</small></span><Download size={18}/></a>;
 }

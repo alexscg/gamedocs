@@ -1,9 +1,73 @@
 ---
-title: "Inventory & local trade"
+title: "Inventory & trade"
 slug: /inventory
-sidebar_label: "Inventory & local trade"
+sidebar_label: "Inventory & trade"
 ---
+
+import Jump from '@site/src/components/Jump';
+
+import Simulator from '@site/src/components/Simulator';
 
 **Weight never limits what a player can carry or how fast they move.** Stone, timber, grain, tools, and finished goods all use the same inventory rules. Inventory slots and stack sizes may limit storage. Players never need a hauler, a vehicle, or a freight run to move goods.
 
-**Orders and contributions.** Players can use inventory anywhere in the village to sell to the municipality or trade through the barter board. To contribute, visit [Town Hall → Infrastructure Projects](./projects.mdx#town-hall-infrastructure-projects). Select the amount from inventory and confirm the transfer. A mason can submit building stone in batches over several visits.
+## The pouch and the list · D38B {#pouch}
+
+The first playtest pairs a freeform pouch with an ordered list beneath it. Both show the same inventory. Players can group tools by hand, stack matching goods separately by AQ grade and use a small equipment belt for shortcuts. The game remembers pouch positions and list order separately between sessions. Moving items closer together never creates extra storage. [T36](./tests.mdx#t36) covers capacity and stack sizes.
+
+<Jump id="next-spare" />
+
+**Which spare comes next?** The list shows quantities, quality and remaining durability where applicable. When a [manufacturing tool breaks](./quality.mdx#interruptions), the game scans the saved list from the top and uses the first compatible spare the player can operate. Only reordering the list changes priority. Dragging items in the pouch or temporarily sorting or filtering the view leaves that order intact.
+
+**Stoneworker’s example.** Drag the Superior mallet across the pouch and check **Next spare**. Then use the arrows to move it above the ordinary mallet in the list. The Superior mallet now comes first, wherever it sits in the pouch.
+
+<Jump id="interactive" />
+
+<Simulator name="inventory" title="Stoneworker’s pouch and spare tool order" />
+
+**Orders and contributions.** Players can use inventory anywhere in the village to sell to the municipality or open the marketplace from the player menu. To contribute, visit [Town Hall → Infrastructure Projects](./projects.mdx#town-hall-infrastructure-projects). Select the amount from inventory and confirm the transfer. A mason can submit building stone in batches over several visits.
+
+## Trade channels · D38 {#trade}
+
+**Trading is free at launch.** There are no posting, cancellation or transaction fees. Both marketplaces require unused equipment on either side of a trade. Players can trade new or used goods [in person](./inventory.mdx#in-person) at any price they agree on, in MU, goods or both. Players can buy tools before they have the skills to operate them. They still need the usual skills to use equipment or make a recipe.
+
+| Where to trade | Access | Equipment | How the exchange completes |
+| --- | --- | --- | --- |
+| In person | Any two nearby players | New or used | Both confirm the same locked offer. |
+| Village Marketplace | Within the village from day one | Unused only | The first player to meet and accept all terms completes the trade. |
+| Global Marketplace | The Bridge opens remote trade | Unused only | The same binding offer rules apply across villages. |
+
+## In-person trade {#in-person}
+
+**Open the trade window.** Any two nearby players can trade, including visitors, citizens of different villages and players without citizenship. No Bridge, village membership or marketplace slot is required. In a single two-sided window, each player has a panel for items, quantities and MU, with a separate **Confirm** checkbox. Both can inspect each item’s materials, properties, quality and remaining durability where applicable. Unequal exchanges and gifts are allowed. One side may be empty.
+
+1. **Review for three seconds.** Every change to either offer disables both confirmation boxes and restarts the full three-second countdown. This includes adding, removing or replacing an item and changing a quantity or MU amount. Both players can review and edit during the countdown.
+
+2. **Lock both sides.** After three seconds without an edit, either player can check **Confirm**. The first check immediately locks both panels. Neither player can change any item, quantity or MU amount while the other reviews the offer.
+
+3. **Complete or revise.** The second confirmation transfers both sides together, exactly once. Before that happens, either player can select **Request changes** to clear both checks and unlock both panels. Any further edit restarts the countdown. Both players must confirm again.
+
+**Cancel safely.** Either player can cancel before completion. If either disconnects before both have confirmed, the trade cancels automatically. In both cases each player keeps everything they offered.
+
+**Filled pouches · playtest only.** A stoneworker offers a pouch holding two mallets and a stack of stone for MU. Try showing the pouch as one expandable offer and then as separate lines for the pouch and each item or stack. Can both players tell exactly what will change hands, including each tool’s quality and durability? Swap a mallet before confirmation to check that the three-second review restarts. The first confirmation must lock the contents too. If the recipient lacks space or the exchange ends early, verify that both players keep everything. On success, the pouch, its contents and payment must transfer together exactly once.
+
+## Marketplace offers {#marketplace}
+
+**Browse and post.** Search **Browse** for people offering an item or looking for it. In **Create offer**, specify the exact bundle on each side. Each bundle can include several items, MU or both. **My offers** shows active listings and lets the poster cancel them. **History** shows completed and expired trades.
+
+**Set the quality requirement.** Show [Apparent Quality](./quality.mdx#material-quality) for every graded product, including ingredients, food and building components. Display the actual grade of each eligible item on offer. For each eligible item requested, choose **Any quality** (default), **Normal or better** or **Superior only**. The unused-equipment rule applies to both sides, so there is no minimum durability setting.
+
+**Post a binding offer.** The marketplace holds the poster’s goods and MU in escrow, unavailable to use or spend. The first player to supply and accept the entire requested bundle completes the exchange immediately, even if the poster is offline. No further approval is needed. To sell a batch in smaller lots, post separate offers. Each counts as one listing.
+
+**Cancel or expire.** The poster can cancel an open offer at any time. Each open offer expires seven real-world days after posting, including time offline. There is no automatic renewal. Cancellation or expiration returns all escrowed items and MU. Completion, cancellation and expiration each free the slot immediately.
+
+**One permanent limit across both marketplaces.** Unlocking the first Tier 2 or Tier 3 skill raises the total number of active offers. Retraining or abandoning a skill never reduces an earned limit. Opening the Global Marketplace adds no extra slots.
+
+| Character milestone | Total active offers |
+| --- | ---: |
+| New character | 5 |
+| First Tier 2 skill unlocked | 10 |
+| First Tier 3 skill unlocked | 20 |
+
+**Price comparison.** In both the trade window and marketplace, show each side’s municipal reference value where available. In the [farmer’s offer](./barter.mdx#farmers-offer), 30 wheat are worth 60 MU and the unused wide hoe is worth 50.40 MU. The 9.60 MU difference is for comparison only. Players set their own terms. For used goods, the reference value shows what the village would pay for an eligible unused item. The village makes [no offer for used goods](./prices.mdx#buyback), regardless of remaining durability.
+
+[All interactive tools](./intro.mdx#tools) · [Test the pouch](./tests.mdx#t124) · [Future improvements](./plans.mdx#barter-and-tool-durability)

@@ -13,7 +13,7 @@ module.exports = {guide:[
   group('Farming & animals','leaf',['crops','livestock']),
   group('Items & recipes','box',['items','ingredient-rules','quality']),
   group('Hunger & food','apple',['hunger','food']),
-  group('Economy & trade','coins',['prices','earnings','work-time','tier-1','tier-2','tier-3','materials','barter','inventory']),
+  group('Economy & trade','coins',['prices','earnings','work-time','tier-1','tier-2','tier-3','materials','barter','ordinary-tools','inventory']),
   group('Village life','village',['infrastructure','projects','growth','citizenship','moving','inactivity','nations']),
   group('Land & property','map',['plots','land-survey','mortgages']),
   header('Mastery'),

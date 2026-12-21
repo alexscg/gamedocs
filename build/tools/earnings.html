@@ -49,8 +49,8 @@
       <div class="viz-controls">
         <label class="form-label">Initial tilling<select class="form-select" id="rb-hoe">
           <option value="0">Already prepared</option><option value="1">Starter · 1 square</option>
-          <option value="2">Stone · 2 squares</option><option value="4">Metal trial · 4 squares</option>
-          <option value="6">Wide · 6 squares</option><option value="12">Plow trial · 12 squares</option>
+          <option value="2">Stone · 2 squares</option><option value="4">Iron hoe · 4 squares</option>
+          <option value="6">Wide hoe · 6 squares</option><option value="12">Push plow · 12 squares</option>
           <option value="24">Machinery trial · 24 squares</option>
         </select></label>
         <label class="form-label">Seconds per action<input id="rb-pace" class="form-control" type="number" min="0.1" max="60" step="0.1" value="1"></label>
@@ -69,7 +69,7 @@
   <div class="viz-controls" id="rb-choices" hidden>
     <label class="form-label">Comparison earnings per 7 s (MU)<input class="form-control" id="rb-peer" type="number" min="0.01" max="100" step="0.01" value="1"></label>
     <label class="form-label" id="rb-choicefield" hidden><span id="rb-optionlabel">Ingredient</span><select class="form-select" id="rb-choice"></select></label>
-    <label class="form-label" id="rb-lifefield" hidden>Equipment life in batches<input type="number" min="1" max="10000" step="1" value="120" id="rb-life" class="form-control"></label>
+    <label class="form-label" id="rb-lifefield" hidden>Setup cost spread over this many cycles<input type="number" min="1" max="10000" step="1" value="120" id="rb-life" class="form-control"></label>
   </div>
   <div class="viz-controls">
     <label id="rb-motionfield" class="form-label"><span class="rb-pair">Travel or setup per active step <span id="rb-motionval"></span></span><input type="range" id="rb-motion" class="form-range" min="0" max="10" value="2" step="0.5"></label>
@@ -263,7 +263,7 @@
     line((pen?"Young animals":x.inputs[0][0]+" · average")+" · "+quantity(units)+" × "+fmt(unitPrice),sales);
     if(!pen)line("Prepared stock · "+n+" × "+fmt(x.price),-stock);
     line(pen?"Feed and water · "+fmt(feedPct)+"%":"Wheat feed · "+n+" × "+fmt(feed/n),-feed);
-    if(!pen)line("Pond wear",-wear);
+    if(!pen)line("Pond setup allocation",-wear);
     line((pen?"Pen":"Pond")+" alone · "+fmt(own*3600/seconds)+" MU/hour",own,true);
     line("Other work · "+fmt(wait*busy/100)+" s",other);
     line("Combined net",net,true);
@@ -386,12 +386,12 @@
       const suffix=x.kind==="care"?" care":x.kind==="encounter"?" encounter":"";
       line(fmt(q*count)+" × "+n+suffix+" at "+fmt(p),-p*q*count);
     }
-    if(x.O)line("Equipment wear on "+fmt(x.O*120)+" MU",-charge*count);
+    if(x.O)line("Setup allocation on "+fmt(x.O*120)+" MU",-charge*count);
     if(wait)line("Other work at comparison rate · "+fmt(wait*busy/100)+" s",second);
     line(gather?"Expected gross sales":"Combined net",net,true);
     const detail=gather?[x.mix?quantity(earnings)+" MU per successful find":"Single output · each success yields "+x.n.toLowerCase(),fmt(count)+(count===1?" attempt":" attempts")+" including travel","Tool wear excluded"]:[fmt(active)+" s active incl. travel",fmt(wait)+" s waiting"];
     if(x.split)detail.push(x.split[0]+" "+fmt(offer-1)+" MU + "+x.split[1]+" 1 MU per batch");
-    if(!x.trial&&!x.forest&&x.t>1)detail.push("Same offer for all Apparent Quality grades");
+    if(!x.trial&&!x.forest&&x.t>1&&!["Catching","Deep Mining","Deep-sea fishing"].includes(x.s))detail.push("Same offer for all Apparent Quality grades");
     if(x.gate)detail.push(x.gate);
     if(x.forest)detail.unshift("Special forest · Sale only · "+x.forest+" 80 + "+x.s+" "+x.u);
     if(x.s==="Farming")detail.unshift("Pricing reference only · excludes field timers and fees");
@@ -406,12 +406,12 @@
     if(!x.mix && (x.s==="Fishing" || x.s==="Deep-sea fishing")){
       const dry=records.find(r=>r.n==="Dried perch");
       const basic=money(offer+dry.O+dry.rate*(dry.A+dry.W));
-      detail.unshift("Raw · "+fmt(basic)+" min per fish · basic dried · "+fmt(4*basic)+" min");
+      detail.unshift("Raw · "+fmt(basic)+" min per fish · Normal dried · "+fmt(4*basic)+" min");
     }
     if(x.n==="Dried perch"){
-      detail.unshift("Raw · "+fmt(offer)+" min · basic dried · "+fmt(offer*4)+" min per fish");
+      detail.unshift("Raw · "+fmt(offer)+" min · Normal dried · "+fmt(offer*4)+" min per fish");
       if(records.find(r=>r.n===parts[0][0])?.s==="Deep-sea fishing")detail.push("Ocean fish · trade or catch via Waterworks and Port");
-    }else if(!x.forest&&(["Food preservation","Baking","Dairying","Cheesemaking","Cooking"].includes(x.s)||["Apples","Watercress","Lotus root","Corn"].includes(x.n)))detail.unshift(fmt(offer*4)+" min of nourishment per unit");
+    }else if(!x.forest&&(["Food preservation","Baking","Dairying","Cheesemaking","Cooking"].includes(x.s)||["Apples","Watercress","Lotus root","Corn"].includes(x.n)))detail.unshift(fmt(offer*4)+" min of nourishment per unit"+(x.t>1?" at Normal quality":""));
     if(x.n==="Mineral fertilizer")detail.unshift("Trial bag · 10 squares");
     put("note",detail.join(" · "));
   };

@@ -1,16 +1,44 @@
 ---
-title: "Apparent Quality"
+title: "Manufacturing & Apparent Quality"
 slug: /quality
-sidebar_label: "Apparent Quality"
+sidebar_label: "Manufacturing & quality"
 ---
 
 import Jump from '@site/src/components/Jump';
 
 import Simulator from '@site/src/components/Simulator';
 
-**Items without a quality attribute skip the roll.** They keep their usual name and properties and receive no grade or modifier. For tier 1–3 items with quality, materials set base durability. Roll once per item when crafting finishes. The maker’s current skill in the final craft determines the risk of Inferior work. The recipe’s unlock score also affects the chance of Superior work. Apply the durability modifier once. The item keeps its grade through storage, trade and later skill changes.
+Only **Artisan** work can produce a Superior item. [Compare all three methods](#interactive) or [check the ingredient rules](./ingredient-rules.mdx#ingredient-choices).
 
-**Same potter, different recipes.** At Pottery 90, a [Bowl](./tier-3.mdx#pottery) that unlocked at 0 has a 2.5% chance of being Superior. A Glazed Crock that just unlocked at 90 has a 1.34% chance. Mining and Stoneworking still govern access to the recipe. For a bowl with 100 base uses, the village pays 4.4 MU for every grade.
+**A batch keeps the character at work.** A smith can start a run of axes at the village forge or at a forge on their plot. The player can chat, review orders and check inventory while the character works. Leaving to mine or do another job pauses the run. Only a Mastery machine designed for automation can keep working after the operator walks away.
+
+| Method | How the player works | Skill practice | Possible grades |
+| --- | --- | --- | --- |
+| Standard | Stay at the station. Set a number of recipe attempts. No minigame. | Each completed execution | Inferior or Normal |
+| Artisan | Make one item at the station and perform the craft’s actions. | One craft | Inferior, Normal or Superior |
+| Fully automated | Load a qualified Mastery machine and start it. The operator can work elsewhere. | None | Inferior or Normal |
+
+## Running a batch · D39 {#running-a-batch}
+
+**Starting a run.** Check the recipe, ingredients, facility and required tools. The player can carry or equip the tools. Standard and Artisan work use the same recipe time, materials and [tool rules](./barter.mdx#wear). Each execution earns its usual [work-based practice](./skills.mdx#practice-and-progression-d43b) once, regardless of the number of outputs or minigame actions. Hunger affects productivity and practice as usual.
+
+**Choosing ingredients.** For each graded ingredient, players can choose a preferred grade or **Any available**. Show the grades and quantities the run will use. Any available can combine grades from separate stacks, subject to the [recipe’s requirements](./ingredient-rules.mdx#ingredient-choices). Calculate the effect for each execution from the units it consumes. A single Superior board benefits only the craft that uses it.
+
+<Jump id="interruptions" />
+
+**Interruptions.** Apply time, ingredients and tool use separately to each recipe execution. Pause if the character leaves the station, loses eligibility, runs out of materials, or has no room for the next output. Keep finished goods, unspent supplies and the remaining quantity. Resume at the station when ready. If a tool falls apart, the player keeps the finished output. Manufacturing automatically continues with the first usable, compatible spare in inventory order. If no usable spare is available, manufacturing stops before the next attempt.
+
+**Disconnects.** Warn the player after 18 minutes of inactivity. All workshop production pauses on logout or disconnection. Save the order so the player can resume without repeating completed work. No offline production or skill credit accrues. Prepared crop and animal care follow their own rules.
+
+## Material quality · D35 {#material-quality}
+
+**Apparent Quality (AQ).** All Tier 2 and Tier 3 manufactured products receive a grade, including Aquaculture stock, food, building materials and structural components. Tier 1 resources, gathered goods from Catching, Deep Mining and Deep-sea fishing, forest harvests and finished Mastery designs stay ungraded. The [recipe](./quality.mdx#properties-affected-by-ingredients) identifies the output model, which sets the item’s base properties, including the starting life of an [ordinary tool](./barter.mdx#wear). Apply the grade once when the item is made. Storage, resale and later skill changes preserve it. Items without durability remain free of wear.
+
+**Material quality in Tier 3.** Count each graded Tier 2 unit once. Give Inferior units a weight of **0.70**, Normal **1.00** and Superior **1.30**. The material factor **M** is the sum of these weights divided by the number of graded units. Leave ungraded ingredients out of both totals. Use **M = 1** when no graded Tier 2 units qualify, including when producing Tier 2 goods.
+
+**Mixed ingredients.** A canoe made with two Normal spruce boards and one Superior board has M = (1 + 1 + 1.30) / 3 = **1.10**. One board of each grade gives **1.00**. For a farmer’s hearty stew, only the beef counts. The ungraded corn leaves the beef’s effect unchanged.
+
+**Only Artisan work can produce Superior goods.** A potter can make [bowls](./tier-3.mdx#pottery) in a Standard run for the village or shape one by hand for a customer. The village pays 4.4 MU for an unused bowl of any grade. The buyer can negotiate a premium for longer life.
 
 | Name in inventory | Apparent Quality | Durability | Uses | Village offer |
 | --- | --- | --- | --- | --- |
@@ -18,56 +46,104 @@ import Simulator from '@site/src/components/Simulator';
 | Bowl | Normal | 100% of base | 100 | 4.4 MU |
 | Superior Bowl | Superior | 125% of base | 125 | 4.4 MU |
 
-**Naming.** Prefix the item name with “Inferior” or “Superior”. A normal item keeps its ordinary name. For a base life of 160 uses, the three outcomes are 120, 160 and 200 uses. Each modifier applies once to the material’s base durability.
+**Naming.** Prefix the item name with “Inferior” or “Superior”. A normal item keeps its ordinary name. For a durable item with a standard ±25% modifier and 160 base uses, the three outcomes are 120, 160 and 200 uses. For items that wear out, apply the modifier once to base durability and round the result to the nearest whole point.
 
-## Apparent Quality by recipe and skill {#apparent-quality-by-recipe-and-skill}
+<Jump id="apparent-quality-by-recipe-and-skill" />
 
-**Trial formula.** **S** is the current manufacturing skill and **U** is the recipe’s unlock score. Below U, the recipe stays locked. Check all other requirements before rolling. A training cap leaves the 100-point scale unchanged. For a recipe available at 0, every 10 points below 100 halves the Superior chance. Higher unlock scores make that decline steeper. Round only for display.
+## Standard production and batch limits {#standard}
+
+**Use the current manufacturing skill.** A newly unlocked skill at 0–9 allows one execution. At each ten-point milestone from 10 to 90 the limit rises to that milestone and stays there until the next. At 100 the cap jumps to **1,000 attempts**. Learning another recipe keeps the skill’s existing limit. At the cap, the player starts the next batch. There is no separate time limit on a run.
+
+| Manufacturing skill | Maximum attempts | Time at 15 seconds each |
+| --- | ---: | ---: |
+| 0–9 | 1 | 15 sec |
+| 10–19 | 10 | 2 min 30 sec |
+| 20–29 | 20 | 5 min |
+| 30–39 | 30 | 7 min 30 sec |
+| 40–49 | 40 | 10 min |
+| 50–59 | 50 | 12 min 30 sec |
+| 60–69 | 60 | 15 min |
+| 70–79 | 70 | 17 min 30 sec |
+| 80–89 | 80 | 20 min |
+| 90–99 | 90 | 22 min 30 sec |
+| 100 | 1,000 | 4 hr 10 min |
+
+The times illustrate a continuous run. Actual duration depends on the recipe, productivity and interruptions. At Blacksmithing 50, a smith can make up to 50 wide hoes per Standard run. At 42 seconds each, that takes 35 minutes of work. With 30 uses left on the required tool and no spare, the smith finishes 30 hoes and has 20 left to make.
+
+**Standard quality trial.** Check every recipe requirement first. Roll each graded output independently. The current manufacturing skill S sets the base chance of Inferior. Multiply by **2 − M** and cap the result at 100%. At skill 0, all Inferior inputs would turn 80% into 104%, so every result is Inferior. Normal gets the remaining probability. The examples below use M = 1.
 
 $$
 \begin{aligned}
-P_{\mathrm{Inferior}} &= \frac{0.80}{1+(S/15)^4}\\[4pt]
-P_{\mathrm{Superior}} &= 0.05\cdot 2^{-\frac{100-S}{10}\left(1+\frac{U}{100}\right)}\\[4pt]
-P_{\mathrm{Normal}} &= 1-P_{\mathrm{Inferior}}-P_{\mathrm{Superior}}
+P_{\mathrm{Inferior}} &= \min\left(1,\frac{0.80(2-M)}{1+(S/15)^4}\right)\\[4pt]
+P_{\mathrm{Normal}} &= 1-P_{\mathrm{Inferior}}\\[4pt]
+P_{\mathrm{Superior}} &= 0
 \end{aligned}
 $$
 
 | Recipe | Unlock | Skill | Inferior | Normal | Superior |
-| --- | --- | --- | --- | --- | --- |
-| Bowl | 0 | 0 | 80.000% | 19.995% | 0.005% |
-| Bowl | 0 | 10 | 66.804% | 33.186% | 0.010% |
-| Bowl | 0 | 25 | 9.178% | 90.794% | 0.028% |
-| Bowl | 0 | 50 | 0.643% | 99.201% | 0.156% |
-| Milk Jug | 50 | 50 | 0.643% | 99.330% | 0.028% |
-| Bowl | 0 | 75 | 0.128% | 98.988% | 0.884% |
-| Milk Jug | 50 | 75 | 0.128% | 99.501% | 0.372% |
-| Bowl | 0 | 90 | 0.062% | 97.438% | 2.500% |
-| Glazed Crock | 90 | 90 | 0.062% | 98.599% | 1.340% |
-| Glazed Crock | 90 | 95 | 0.050% | 97.362% | 2.588% |
-| Embroidered Cloak | 100 | 100 | 0.040% | 94.960% | 5.000% |
-
-<Jump id="interactive" />
-
-<Simulator name="quality" title="Apparent Quality by recipe and skill" />
-
-**Why barter matters.** A buyer choosing between two fresh bowls made from the same clay gets 50 more uses from a Superior Bowl than an Inferior Bowl. A potter can sell the Inferior Bowl to the village for cash and offer the Superior Bowl to a neighbor. Both players can see the item’s materials, grade and remaining uses.
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Bowl | 0 | 0 | 80.000% | 20.000% | 0% |
+| Bowl | 0 | 10 | 66.804% | 33.196% | 0% |
+| Bowl | 0 | 25 | 9.178% | 90.822% | 0% |
+| Bowl | 0 | 50 | 0.643% | 99.357% | 0% |
+| Milk Jug | 50 | 50 | 0.643% | 99.357% | 0% |
+| Bowl | 0 | 75 | 0.128% | 99.872% | 0% |
+| Milk Jug | 50 | 75 | 0.128% | 99.872% | 0% |
+| Bowl | 0 | 90 | 0.062% | 99.938% | 0% |
+| Glazed Crock | 90 | 90 | 0.062% | 99.938% | 0% |
+| Glazed Crock | 90 | 95 | 0.050% | 99.950% | 0% |
+| Embroidered Cloak | 100 | 100 | 0.040% | 99.960% | 0% |
 
 <Jump id="from-skill-25-through-75-over-90-of-graded-items-are-normal" />
 
-**From skill 25 through 75, over 90% of graded items are Normal** and fewer than 1% are Superior. At skill 100, every eligible recipe has a **5% chance of Superior**. That averages one Superior item per 20 graded items, with a fresh roll each time. The Embroidered Cloak unlocks at Tailoring 100 and uses the same formula as a Bowl at Pottery 100. Mastery has no score. [D35](./decisions.mdx#d35) covers how to grade eligible Mastery items.
+## Artisan craftsmanship · D36B {#artisan}
 
-## Properties affected by ingredients {#properties-affected-by-ingredients}
+A smith might work the bellows, control the pour and time hammer strikes. Use short actions suited to the profession. Superior inputs widen the target or give the player more time to hit it. Inferior inputs narrow the window. Higher skill gives a smaller benefit. Score each stage from 0% to 100% on the player’s performance. Neither bonus adds points, lowers a grade threshold or shortens the recipe.
 
-| Product | Properties set by ingredient levels |
+**First playtest.** Multiply the base target width or timing window by **M + S/1,000**, where S is the current manufacturing skill from 0 to 100. Skill adds up to 10% of the original window. Materials can shrink or expand it by 30%. At skill 100 a target that normally spans 20% of the bar spans 16% with all Inferior inputs, 22% with Normal inputs and 28% with all Superior inputs. A 400 ms timing window becomes 320, 440 or 560 ms respectively.
+
+| Graded inputs | Target at skill 0 | Target at skill 100 | Timing at skill 100 |
+| --- | ---: | ---: | ---: |
+| All Inferior | 14% | 16% | 320 ms |
+| All Normal | 20% | 22% | 440 ms |
+| All Superior | 26% | 28% | 560 ms |
+
+| Grade | Starting rule | Example stage scores |
+| --- | --- | --- |
+| Superior | Every stage reaches at least 95%. | 95%, 97%, 99% |
+| Normal | Average at least 75%, with at least one stage below 95%. | 94%, 99%, 100% |
+| Inferior | Average below 75%. | 70%, 75%, 77% |
+
+At skill 100 with all Superior materials, scores of 94%, 97% and 97% average 96% and still produce a Normal item. Raising the first stage to 95% earns Superior. The old 5% Superior rate at skill 100 is a playtest benchmark only.
+
+## Compare manufacturing methods {#compare-methods}
+
+Start with the canoe. Change the three spruce boards to Superior and raise Boatbuilding to 100. Watch the target widen, then raise the first stage from 94% to 95% to see the grade change. The sliders represent recorded scores. Switch to Standard for the odds per craft or compare the [three machine grades](./machinery.mdx#automated-output) for an eligible automated job. The simulator assumes all other recipe, station and operator requirements are met. The base durability slider lets designers test a model’s starting value. Players cannot change it by switching ingredients.
+
+<Jump id="interactive" />
+
+<Simulator name="quality" title="Apparent Quality by manufacturing method" />
+
+**Why barter matters.** A buyer choosing between two fresh bowls made from the same clay gets 50 more uses from a Superior Bowl than an Inferior Bowl. A potter can sell the Inferior Bowl to the village for cash and offer the Superior Bowl to a neighbor. Both players can see the item’s materials, grade and remaining uses.
+
+**Mastery and Apparent Quality.** All [99 current Mastery designs](./other-mastery.mdx#mastery-materials-24-proposed-recipes-beyond-machinery) are ungraded, including meals and voyage provisions. A design may [require Superior parts](./ingredient-rules.mdx#ingredient-choices) without passing that grade to the finished item. Mastery has no numerical skill score. A machine’s design sets its equipment grade and the [base odds for fully automated output](./machinery.mdx#automated-output). For example, a Grade 3 loom can produce an Inferior cloak. When the machine only assists a player, the player’s Standard or Artisan rules apply.
+
+## Fixed recipes and item properties · D34 {#properties-affected-by-ingredients}
+
+Each [recipe](./ingredient-rules.mdx#ingredient-choices) lists the required ingredients, quantities, allowed substitutions and outputs. Each output model has fixed base properties. If two recipes make the same model, both give it the same starting stats. The actual inputs still count toward [skill practice](./skills.mdx#training-time-and-material-levels) and [municipal prices](./prices.mdx#how-the-municipality-sets-a-price).
+
+| Product | Base properties or governing rule |
 | --- | --- |
 | Chest | Capacity and durability |
-| Hoe | Productivity and durability |
+| Hoe | The [tool model](./barter.mdx#equipment-levels) sets tilling width and base durability. |
 | Coat | Warmth and durability |
-| Boat | Speed and durability |
+| Ordinary boat | Speed and durability. Mastery vessels have no wear. |
 | Bread | Minutes of hunger removed at the loaf’s municipal value |
-| Machinery | Efficiency and maintenance interval |
-| Building | Durability and appearance |
+| Mastery machinery | Efficiency. No durability or scheduled service. |
+| Building | Appearance. Installed improvements do not wear out. |
 
-The ±25% modifier applies only to durability on items with quality. Consumables and intermediate components without quality keep their ingredient-based properties. A permitted ingredient change affects bread’s [nourishment](./hunger.mdx#food-relief-d44d) through its municipal value. Apparent Quality adds no food bonus or penalty. The rules for combining ingredient levels and grading eligible Mastery items remain open.
+**Apparent Quality.** For items that wear out, apply the durability modifier once to the model’s base and round to the nearest whole point. Inferior and Superior grades change [ordinary tool](./barter.mdx#equipment-levels) durability by −33% and +33%, respectively. Other goods with durability use −25% and +25%. Normal keeps the base value. Warmth, capacity and tilling width stay fixed. Ungraded goods skip this step. A permitted ingredient change can affect bread’s [nourishment](./hunger.mdx#food-relief-d44d) through its municipal value. The finished food’s grade changes that base by −25% or +25%. Building components retain their grades in inventory. [Engineering](./other-mastery.mdx#engineering-recipe-qualifying-route-personal-scores-parts-or) will determine how those grades affect completed structures.
 
-[All interactive tools](./intro.mdx#tools)
+**Axe example.** A smith makes an [iron axe](./ordinary-tools.mdx#ot07) from one iron ingot and one tool handle. It starts with 1,500 durability at Normal quality or 1,995 at Superior. A steel axe uses a separate recipe with one unit of structural steel and one fitted handle. Its Normal durability is 2,200. The smith must select that recipe to make the steel model.
+
+[All interactive tools](./intro.mdx#tools) · [Playtest T34](./tests.mdx#t34) · [Open decision D36B](./decisions.mdx#d36b)

@@ -31,3 +31,9 @@ button,select,input{font:inherit;color:inherit;accent-color:var(--viz-series-1);
 
 .rbt-head .viz-controls{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
 .rbt-head .viz-controls .btn{padding:.5em .65em}
+
+#rb-quality-odds .aq-info{gap:8px}
+#rb-quality-odds .aq-row span,#rb-quality-odds .aq-labels span{min-width:0}
+#rb-quality-odds .aq-dist,#rb-quality-odds .aq-lane{border-radius:5px}
+#rb-quality-odds .aq-lane{height:22px}
+@media(max-width:480px){#rb-quality-odds .table th:first-child{width:46%}}

@@ -4,12 +4,14 @@ import rehypeKatex from 'rehype-katex';
 // Compiled CSS contains the deployment prefix. Rebuild it when switching hosts.
 process.env.DOCUSAURUS_NO_PERSISTENT_CACHE = 'true';
 
-const base = (process.env.BASE_URL || '/').replace(/^\/+|\/+$/g, '');
+const base = (process.env.BASE_URL || '/gamedocs/').replace(/^\/+|\/+$/g, '');
 const baseUrl = base ? '/' + base + '/' : '/';
 const config = {
   title: 'Rimebridge',
   tagline: 'Game design guide',
-  url: process.env.SITE_URL || 'http://localhost:3000',
+  url: process.env.SITE_URL || 'https://alexscg.github.io',
+  organizationName: 'alexscg',
+  projectName: 'gamedocs',
   baseUrl,
   favicon: 'img/mark.svg',
   trailingSlash: true,
@@ -23,7 +25,7 @@ const config = {
       remarkPlugins:[remarkMath], rehypePlugins:[rehypeKatex],
       showLastUpdateAuthor:false, showLastUpdateTime:false,
     },
-    blog:false, pages:{}, sitemap:process.env.SITE_URL?{}:false,
+    blog:false, pages:{}, sitemap:{},
     theme:{customCss:'./src/css/custom.css'},
   }]],
   themeConfig: {

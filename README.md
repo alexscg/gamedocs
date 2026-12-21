@@ -1,96 +1,85 @@
 # Rimebridge
 
-This repository contains the editable Docusaurus site and a compiled copy in `build/`. The illustrated home page spans the full window. Select **Explore the guide** to open the chapter sidebar or **Interactive tools** to start with a simulator.
+[Game design guide](https://alexscg.github.io/gamedocs/) · [Documentation](https://alexscg.github.io/gamedocs/docs/) · [Interactive tools](https://alexscg.github.io/gamedocs/tools/)
+
+This Docusaurus export contains editable source, the compiled site in `build/`, and the GitHub Pages workflow for **alexscg/gamedocs**. It uses `https://alexscg.github.io` and `/gamedocs/` by default. The site opens in dark mode.
 
 ![Rimebridge home page](preview/desktop.png)
 
-## Preview the included site
+## Build a fresh copy
 
-Use Node.js 22 or newer. From the directory containing this README, run the following command.
+Use Node.js 24 with npm, Git, and Bash or Git Bash with `unzip`. Check `node -v` for a version beginning with `v24.`. With nvm, use `nvm install 24` and `nvm use 24`. The workflow also uses Node 24.
 
-```sh
-node preview.mjs
+Save the complete export in Downloads. Change the first line if your filename differs. Choose an unused folder under your home directory. The clone brings in the history of `main` and leaves the working directory empty. Your other checkout and any uncommitted work there stay separate.
+
+```bash
+ZIP="$HOME/Downloads/Rimebridge-Docs-Full.zip"
+unzip -tq "$ZIP" &&
+git clone --branch main --single-branch --no-checkout https://github.com/alexscg/gamedocs.git "$HOME/gamedocs-full" &&
+cd "$HOME/gamedocs-full" &&
+unzip -q "$ZIP" &&
+npm ci &&
+npm run verify &&
+npm audit
 ```
 
-Open [http://127.0.0.1:3000/](http://127.0.0.1:3000/) and press Ctrl+C in the terminal to stop the server. No package installation is needed to preview the prebuilt copy. Opening individual HTML files from disk bypasses the server and breaks site navigation.
+The ZIP opens directly into the project root, including the hidden files. Run the command chain once. If the clone directory already exists, choose another unused name in both commands. To retry after extraction, stay in the extracted folder and run `npm ci && npm run verify && npm audit`. You can also build in any empty directory without Git by extracting the ZIP there and running the same npm commands.
 
-You can also view the [phone layout](preview/mobile.png) or [documentation layout](preview/guide.png) as screenshots.
+`npm run verify` runs `npm run build` and then `npm run check`. The checks cover documents, formulas, local links and images, anchors, canonical URLs, the sitemap, the search index, the simulators, the two catalogs and design IDs. The build recreates `build/`. It uses the lockfile and package overrides supplied with this export. An audit reflects the registry at the time of the check. If the registry reports a new advisory, review the affected package before changing the lockfile.
 
-## What to try
+## Preview locally
 
-- Search with **Ctrl+K**, **⌘K**, or **/**. Search for `D42B` to jump to a decision or `steam harvester` to find a recipe.
-- Explore the skill tree. Switch to the project view, select skills and compare slot limits.
-- In the skill planner, open **Machinery**. Explore 25 professions, each with three machine grades. Test builder and operator requirements independently.
-- Compare extraction success, resource odds, earnings and Apparent Quality. In the land survey, change the number of completed projects.
-- On the machinery catalog page, download the reference PDF or open a profession in the sidebar.
-- Open **Design log** for decisions, playtests, future plans and history. The checkboxes record design status. Simulator changes are local to the current view.
+Run `node preview.mjs` from the project root. Open [http://127.0.0.1:3000/gamedocs/](http://127.0.0.1:3000/gamedocs/) and press Ctrl+C to stop. The included compiled website works with this command even before installing packages. Opening the HTML directly skips the base path.
 
-## Edit and rebuild
+See the [mobile](preview/mobile.png) and [documentation](preview/guide.png) layouts.
 
-Copy the extracted contents into your repository with `package.json` at the project root. The Node dependencies are pinned in the lockfile. For development, run the following commands.
+## Publish from the new clone
 
-```sh
-npm ci
-npm start
+After the build passes, run the following in the same clone. Because the checkout started empty, stage the complete export before judging the changes. The first report includes generated assets. The second lists source changes, including any removed files.
+
+```bash
+git add -A &&
+git diff --cached --shortstat &&
+git diff --cached --name-status -- . ':(exclude)build/**'
 ```
 
-Stop the dev server before building. Use the following commands to regenerate the static site and verify local references, simulator files, search targets and section anchors.
+Review the list. Old hashed files in `build/` are replaced when the site builds. Stop for any unexpected source deletions. In this fresh clone, you can recover an unrelated missing file with `git restore --source=HEAD --staged --worktree -- path/to/file`. If the staged diff is empty, there is nothing new to commit.
 
-```sh
-npm run build
-npm run check
+```bash
+git commit -m "Rebuild Rimebridge docs and refresh dependencies" &&
+git push origin main
 ```
 
-| Where to edit | What it controls |
+In [Settings → Pages](https://github.com/alexscg/gamedocs/settings/pages), the source should be **GitHub Actions**. A push to `main` starts [Publish Rimebridge to GitHub Pages](https://github.com/alexscg/gamedocs/actions/workflows/deploy-pages.yml). Its build job installs the locked dependencies, rebuilds, checks the result, and uploads `build/`. Its deploy job publishes the artifact. Check that both jobs succeed for your commit, then open [Rimebridge](https://alexscg.github.io/gamedocs/) and search for `D36B` or open **Interactive tools**. You can also run the workflow manually on `main`.
+
+## Inside the December 21, 2026 site
+
+- Compare Standard runs, Artisan stage scores and automated output in **Manufacturing & quality**. Try a canoe with three Superior spruce boards at skill 100. Increasing stage one from 94% to 95% changes the result from Normal to Superior when the other two stages score 97%.
+- In **Ordinary tools**, compare the five equipment levels for 31 activities across 25 professions. Select a tool for its recipe and payback, or save the 124 upgrades as CSV.
+- In **Inventory & trade**, rearrange the pouch, then reorder the list to change the next spare. Read the rules for nearby trades, the Village Marketplace and the Global Marketplace.
+- See the updated permanent machinery rules, automated grades and two printable catalogs. The machinery catalog covers 75 models.
+- Search with Ctrl+K, ⌘K or /. Try `D36B`, `T126`, `P20`, `iron axe` or `steam harvester`. The design log keeps previous decision codes, playtests, future plans and history.
+
+## Edit and verify
+
+Use `npm ci` and `npm start` to edit locally. Stop the development server before building. Run `npm run build && npm run check` after changing the source. The build regenerates the search index, navigation icons, fonts and local D3 copy. Restart the development server after editing if you want to refresh its search index.
+
+| Path | Contents |
 | --- | --- |
-| `docs/*.mdx` | 80 guide pages, including balance tables, decisions and machine recipes |
-| `sidebars.js` | Left menu order and expandable categories |
-| `src/pages/index.jsx`, `src/components/Guide.jsx` | Landing page, illustration placement, topic links and tools |
+| `docs/*.mdx` | 81 guide pages including the design log, recipes and balance tables |
+| `sidebars.js` | Sidebar order and expandable categories |
+| `src/pages/` and `src/components/Guide.jsx` | Landing page, topic links, tool directory and catalog downloads |
 | `static/img/rimebridge.png` | Full-width village panorama |
-| `src/css/custom.css`, `src/css/guide.css` | Dark and light palettes, typography, mobile and desktop layouts |
-| `static/tools/` | Seven standalone HTML simulators, shared styles, and their local D3 dependency |
-| `src/components/Simulator.jsx` | Expandable tool frame with theme and size synchronization |
+| `src/css/` | Typography, responsive layouts and dark and light themes |
+| `static/tools/` | Nine interactive HTML tools, shared styling and local D3 |
+| `src/components/Simulator.jsx` | Expandable tool frame and theme synchronization |
 | `src/theme/SearchBar/`, `scripts/prepare.mjs` | Local search and index generation |
-| `static/Rimebridge-Machine-Catalog.pdf` | Printable 31-page machinery catalog |
-| `docusaurus.config.mjs` | Site origin, mount path, navbar and default theme |
+| `static/Rimebridge-Machine-Catalog.pdf` | 31-page machinery catalog |
+| `static/Rimebridge-Tools.pdf` | 27-page guide to ordinary tools |
+| `scripts/check.mjs` | Internal paths, anchors, canonicals, sitemap, search targets, tools and design IDs |
+| `docusaurus.config.mjs`, `preview.mjs` | Site origin, base path, navigation and local preview |
+| `.github/workflows/deploy-pages.yml` | Build, validation and deployment |
 
-Keep new pages in the top level of `docs/`. Follow the existing front matter with a double-quoted title and a unique slash-prefixed slug. Register the filename without its extension in `sidebars.js`. Link to MDX files by relative path. Keep explicit anchor IDs stable so other pages can cite rules and decision codes.
+Keep pages in the top level of `docs/`. Use double-quoted titles, unique slash-prefixed slugs and stable heading IDs. Register new pages in `sidebars.js`. Link to other MDX files with relative paths. Update the tables, interactive data and printable references together when a rule changes. The ordinary tools guide supports printing from its standalone page at `/gamedocs/tools/ordinary-tools.html`.
 
-The search index, sidebar icons, font files and local D3 copy regenerate before start and build. Restart the dev server to refresh search after editing. The guide, simulator data and downloadable PDF are snapshots. When rules change, update the relevant tables and simulators together, and replace the PDF if the machinery catalog changes.
-
-## Publish on your own host
-
-Publish the **contents of `build/`** with a static host that supports directory indexes. Keep all subfolders, including `assets/`, `docs/` and `tools/`. The included build assumes the root path `/` and uses local preview metadata. Set your public origin before generating a deployment build to produce correct canonical links and a sitemap.
-
-| Setting | Example | Meaning |
-| --- | --- | --- |
-| `SITE_URL` | `https://owner.example` | Your public origin without a trailing slash or repository path |
-| `BASE_URL` | `/` or `/my-repo/` | Public path where the site is mounted |
-
-For a host that builds from Git, set these two environment variables in the host's project settings. Use `npm ci && npm run build && npm run check` as the build command and `build` as the publish directory. No account-specific remote, Git workflow, or credentials are included.
-
-For a repository subpath such as `https://owner.example/my-repo/`, set the variables in your shell before building. Substitute your own host and repository name.
-
-**macOS or Linux**
-
-```sh
-export SITE_URL=https://owner.example
-export BASE_URL=/my-repo/
-npm run build
-npm run check
-node preview.mjs
-```
-
-**Windows PowerShell**
-
-```powershell
-$env:SITE_URL = "https://owner.example"
-$env:BASE_URL = "/my-repo/"
-npm run build
-npm run check
-node preview.mjs
-```
-
-Open the address printed by the preview command. Keep the same base path for the build, check and preview steps. To change back to a root deployment, use `/` as the base path and rebuild.
-
-The website includes the full design log and balance assumptions. Anyone who can read the deployed site can access these sections. The site itself needs no external search service, ChatGPT session or game server. Links to the original reference games and other sources open external websites.
+For a different host, set `SITE_URL` to its origin and `BASE_URL` to its mount path, including both slashes. Keep the same settings when building, checking and previewing. The default deployment has no external search dependency. All published design notes are visible to site visitors.

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stoneworker’s pouch and spare tool order</title><link rel="stylesheet" href="./tools.css"><script defer src="./frame.js"></script></head>
+<body><main>
+<div id="rb-pouch-concept" class="viz-dotted-background" role="group" aria-label="Rimebridge stoneworker’s inventory. Drag objects around the pouch. Reorder the list to change which spare mallet is used next.">
+<style>
+#rb-pouch-concept{padding:10px 0;container-type:inline-size}
+#rb-pouch-concept *{box-sizing:border-box}
+#rb-pouch-concept .rp-window{
+ --paper:light-dark(#faf2df,#1a2728);--rim:light-dark(#aa8150,#937146);--dark:light-dark(#392616,#faf2de);
+ --ink:light-dark(#77593d,#c0c8c0);--line:light-dark(#ddc9aa,#374648);--sel:light-dark(#f1e2c6,#2e4040);
+ --teal:light-dark(#215b4b,#a2e8d0);--aurum:light-dark(#8b501c,#f9ce83);
+ width:min(100%,620px);margin:auto;border-radius:17px;overflow:hidden;
+ background:var(--paper);color:var(--dark);font:14px/1.35 system-ui,sans-serif;
+ border:1px solid var(--rim);box-shadow:0 6px 9px #291a101a;font-variant-numeric:tabular-nums
+}
+#rb-pouch-concept .rp-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 18px 13px;background:linear-gradient(120deg,#193435,#112728);color:#fbedce;border-bottom:1px solid #ac8957}
+#rb-pouch-concept .rp-kicker{display:block;letter-spacing:.2em;font:500 11px system-ui;color:#ecc992;margin-bottom:3px}
+#rb-pouch-concept .rp-title{font:normal clamp(19px,4.1cqw,24px)/1.15 Georgia,serif}
+#rb-pouch-concept .rp-count{color:#d7e3d9;font-size:13px;white-space:nowrap}
+#rb-pouch-concept .rp-leather{background:linear-gradient(98deg,#55341e,#8f5d34 40%,#674022 74%,#58351d);position:relative;padding:9px;box-shadow:inset 0 1px 1px #f7cf8960,inset 0 -2px 3px #17090180}
+#rb-pouch-concept .rp-leather:before{position:absolute;inset:4px;content:"";border:1px dashed #e6c386a8;border-radius:12px 12px 26px 26px;pointer-events:none}
+#rb-pouch-concept .rp-field{
+ position:relative;height:clamp(180px,34cqw,210px);border-radius:9px 9px 22px 22px;isolation:isolate;
+ background:repeating-linear-gradient(38deg,#2b14060a 0 1px,transparent 1px 4px),repeating-linear-gradient(125deg,#ffdc9007 0 1px,transparent 1px 3px),radial-gradient(ellipse at 30% 30%,#a87344 0%,#89582f 53%,#683e24 83%,#522c18 100%);
+ box-shadow:inset 0 6px 13px #31180780,inset 0 0 33px #37190980,0 1px #f3c67d80;user-select:none;-webkit-user-select:none
+}
+#rb-pouch-concept .rp-rail{position:absolute;inset:8px}
+#rb-pouch-concept button{font:inherit;color:inherit;border:none;appearance:none;background:none;margin:0;padding:0;cursor:pointer}
+#rb-pouch-concept button:focus-visible{outline:2px solid var(--aurum);outline-offset:-3px}
+#rb-pouch-concept .rp-token{position:absolute;display:grid;place-items:center;touch-action:none;width:clamp(60px,15cqw,88px);aspect-ratio:1;border-radius:50%;cursor:grab;transform:translate(-50%,-50%);-webkit-tap-highlight-color:transparent}
+#rb-pouch-concept .rp-token:focus-visible{outline-color:#ffebb9}
+#rb-pouch-concept .rp-token[aria-pressed="true"]{background:radial-gradient(circle,#ffe59466,transparent 70%)}
+#rb-pouch-concept .rp-token[aria-pressed="true"]:before{content:"";position:absolute;inset:0;border-radius:50%;border:1px dashed #ffeca4ca}
+#rb-pouch-concept .rp-token.rp-drag{cursor:grabbing}
+#rb-pouch-concept .rp-token.rp-drag .rp-piece{transform:translateY(-3px) scale(1.06)}
+#rb-pouch-concept .rp-index{position:absolute;bottom:1%;right:0;min-width:20px;height:20px;display:grid;place-items:center;padding:0 4px;border-radius:6px;font:500 12px system-ui;color:#f3ddb6;background:#402815;border:1px solid #dcb474;box-shadow:0 2px 3px #17090055;pointer-events:none}
+#rb-pouch-concept .rp-token[aria-pressed="true"] .rp-index{background:#ffe5a7;color:#3f2c16}
+#rb-pouch-concept .rp-piece{display:block;position:relative;width:1em;height:1em;pointer-events:none;font-size:clamp(55px,14cqw,84px);filter:drop-shadow(.018em .05em .022em #2b120895)}
+#rb-pouch-concept .rp-piece i,#rb-pouch-concept .rp-piece b{display:block;position:absolute}
+#rb-pouch-concept .rp-mallet{inset:0;transform:rotate(39deg)}
+#rb-pouch-concept .rp-strong .rp-mallet{transform:rotate(-33deg)}
+#rb-pouch-concept .rp-shaft{left:44%;top:6%;width:13%;height:91%;border-radius:15% 15% 34% 34%/3%;background:linear-gradient(90deg,#5f3319,#eeae64 26%,#ae632a 58%,#52250e 96%);box-shadow:0 0 0 .012em #35180f}
+#rb-pouch-concept .rp-grip{left:43%;width:15%;top:61%;height:32%;background:repeating-linear-gradient(20deg,#130e0a88 0 .018em,transparent .018em .067em),linear-gradient(90deg,#38261c,#955431 32%,#3d261d);border-radius:.02em}
+#rb-pouch-concept .rp-head{left:16%;top:9%;width:69%;height:31%;border-radius:.04em;background:linear-gradient(178deg,#e0eee6 0 11%,#8b9da2 12% 21%,#56646a 22% 65%,#384248 66% 84%,#242d34 85%);box-shadow:0 0 0 .013em #221815}
+#rb-pouch-concept .rp-head:before,#rb-pouch-concept .rp-head:after{content:"";position:absolute;top:-4%;bottom:-4%;width:19%;border-radius:.025em;background:linear-gradient(#fdffeb,#adc0c7 23%,#7f9099 24%,#53636f 77%,#313d46 78%);box-shadow:0 0 0 .01em #2c2e29}
+#rb-pouch-concept .rp-head:before{left:-2%}
+#rb-pouch-concept .rp-head:after{right:-2%}
+#rb-pouch-concept .rp-neck{left:41%;top:40%;width:19%;height:8%;background:linear-gradient(90deg,#5e3d25,#d59355,#533721);border-radius:.012em}
+#rb-pouch-concept .rp-strong .rp-grip{background:repeating-linear-gradient(-18deg,#082321aa 0 .019em,transparent .019em .067em),linear-gradient(90deg,#0c2726,#4c988a 30%,#163c38);border-block:.035em solid #edbf65}
+#rb-pouch-concept .rp-strong .rp-neck,#rb-pouch-concept .rp-strong .rp-head:after,#rb-pouch-concept .rp-strong .rp-head:before{background:linear-gradient(#fff5cd,#ffc66d 23%,#ac662d 24%,#d99646 74%,#74421c 76%)}
+#rb-pouch-concept .rp-fruit{left:16%;top:28%;width:68%;height:62%;background:radial-gradient(ellipse 13% 22% at 21% 24%,#ffedb1,#ffb07271 69%,transparent 75%),radial-gradient(circle at 35% 29%,#ff965b 0,#dc4328 33%,#a81d18 62%,#6c181a 83%,#8b3225);border-radius:44% 49% 48% 38%/45% 40% 60% 55%;transform:rotate(-10deg);box-shadow:inset .02em .016em .02em #ffcf795e,inset -.03em -.03em .05em #470c0b88}
+#rb-pouch-concept .rp-fruit:before{content:"";position:absolute;top:-32%;left:45%;height:42%;width:9%;background:linear-gradient(90deg,#3f1a0c,#865329);transform:rotate(24deg);border-radius:40%}
+#rb-pouch-concept .rp-fruit:after{content:"";position:absolute;top:-37%;left:49%;height:32%;width:54%;background:linear-gradient(150deg,#d3dd6a 10%,#8cb644 49%,#456f26 50%,#314c19);border-radius:100% 0 100% 0;transform:rotate(12deg)}
+#rb-pouch-concept .rp-rock{width:61%;height:54%;clip-path:polygon(3% 56%,24% 12%,60% 0,95% 31%,100% 75%,64% 100%,20% 93%);background:linear-gradient(150deg,#e9dcc0 22%,transparent 23%),conic-gradient(from 37deg at 47% 46%,#b7b3a2 0 14%,#73777b 14% 35%,#464e53 35% 52%,#898c86 52% 75%,#c5c3b3 75%);left:18%;top:10%}
+#rb-pouch-concept .rp-rock:nth-child(2){transform:rotate(-17deg) scale(.88);top:37%;left:1%;filter:brightness(.88)}
+#rb-pouch-concept .rp-rock:nth-child(3){transform:rotate(27deg) scale(.83);top:39%;left:40%}
+#rb-pouch-concept .rp-logs{inset:0;transform:rotate(-27deg)}
+#rb-pouch-concept .rp-log{top:26%;left:21%;width:70%;height:24%;background:repeating-linear-gradient(5deg,#3d180b36 0 .017em,transparent .017em .062em),linear-gradient(#f2b96f,#bd712e 24%,#87491d 57%,#5b2f17);border-radius:12%/47%;box-shadow:0 0 0 .012em #512d14}
+#rb-pouch-concept .rp-log:before{content:"";position:absolute;left:-9%;width:32%;height:100%;background:radial-gradient(ellipse,#8e4b24 9%,#efb366 10% 29%,#bc763d 30% 38%,#f6cc86 39% 58%,#653319 60%);border-radius:50%}
+#rb-pouch-concept .rp-log:nth-child(2){top:59%;left:11%}
+#rb-pouch-concept .rp-log:nth-child(3){top:44%;left:25%}
+#rb-pouch-concept .rp-caption{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px}
+#rb-pouch-concept .rp-caption strong{color:var(--teal);font-weight:500}
+#rb-pouch-concept .rp-order{margin:0;list-style:none;padding:0}
+#rb-pouch-concept .rp-tr{display:flex;align-items:center;gap:2px;border-bottom:1px solid var(--line);padding:0 7px 0 11px}
+#rb-pouch-concept .rp-tr:last-child{border:0}
+#rb-pouch-concept .rp-tr.rp-picked{background:var(--sel)}
+#rb-pouch-concept .rp-tr .rp-piece{font-size:29px;filter:drop-shadow(0 1px 1px #20140845)}
+#rb-pouch-concept .rp-item{display:grid;grid-template-columns:17px 30px minmax(0,1fr) auto;align-items:center;gap:9px;min-height:46px;text-align:left;flex:1;min-width:0}
+#rb-pouch-concept .rp-num,#rb-pouch-concept .rp-detail{font-size:12px;color:var(--ink)}
+#rb-pouch-concept .rp-label{font-size:14px}
+#rb-pouch-concept .rp-detail{min-width:56px;text-align:right;margin-right:12px;white-space:nowrap}
+#rb-pouch-concept .rp-gilt{color:var(--aurum)}
+#rb-pouch-concept button.rp-move{display:grid;place-items:center;font-size:19px;width:40px;min-height:42px;border-radius:8px;flex-shrink:0}
+#rb-pouch-concept .rp-move:hover:enabled{background:color-mix(in srgb,var(--rim) 15%,transparent)}
+#rb-pouch-concept .rp-move:disabled{opacity:.27;cursor:default}
+@media (pointer:coarse){#rb-pouch-concept button.rp-move{width:44px;min-height:44px}}
+@container (max-width:470px){
+ #rb-pouch-concept .rp-item{grid-template-columns:13px 26px minmax(0,1fr);gap:0 6px;padding-block:6px}
+ #rb-pouch-concept .rp-num,#rb-pouch-concept .rp-item .rp-piece{grid-row:span 2}
+ #rb-pouch-concept .rp-item .rp-piece{font-size:25px}
+ #rb-pouch-concept .rp-label{font-size:13px}
+ #rb-pouch-concept .rp-detail{grid-column:3;text-align:left}
+ #rb-pouch-concept .rp-tr{padding-inline:7px 3px}
+ #rb-pouch-concept .rp-caption{display:grid;gap:2px}
+ #rb-pouch-concept .rp-header{padding:12px}
+}
+</style>
+<section class="rp-window" aria-label="Stoneworker’s pouch">
+ <div class="rp-header"><div><span class="rp-kicker">RIMEBRIDGE</span><div class="rp-title">Stoneworker’s pouch</div></div><span class="rp-count">5 entries</span></div>
+ <div class="rp-leather"><div class="rp-field"><div class="rp-rail" role="group" aria-label="Pouch. Drag an item or move it with the arrow keys."></div></div></div>
+ <div class="rp-caption"><span>Inventory order</span><strong aria-live="polite" class="rp-next"></strong></div>
+ <ol class="rp-order" aria-label="Inventory in order of use"></ol>
+</section>
+<script>
+(()=>{
+const r=document.getElementById('rb-pouch-concept'),mat=r.querySelector('.rp-rail'),list=r.querySelector('.rp-order'),next=r.querySelector('.rp-next');
+const items=[
+ {key:'plain',kind:'mallet',name:'Iron-faced mallet',detail:'12 uses left',x:.03,y:.19},
+ {key:'stone',kind:'stone',name:'Stone',detail:'× 36',x:.51,y:.74},
+ {key:'fine',kind:'mallet',name:'Superior iron-faced mallet',detail:'89 uses left',x:.965,y:.64},
+ {key:'wood',kind:'logs',name:'Oak logs',detail:'× 8',x:.32,y:.025},
+ {key:'fruit',kind:'apple',name:'Apples',detail:'× 4',x:.71,y:.07}
+];
+const art={mallet:'<i class="rp-mallet"><b class="rp-shaft"></b><b class="rp-grip"></b><b class="rp-neck"></b><b class="rp-head"></b></i>',stone:'<i class="rp-rock"></i>'.repeat(3),apple:'<i class="rp-fruit"></i>',logs:'<i class="rp-logs">'+'<b class="rp-log"></b>'.repeat(3)+'</i>'};
+const make=(tag,cl,par,txt)=>{const e=document.createElement(tag);e.className='rp-'+cl;if(tag==='button')e.type='button';if(txt)e.textContent=txt;par.append(e);return e};
+const draw=(o,b)=>{const a=make('span','piece',b);if(o.key==='fine')a.classList.add('rp-strong');a.setAttribute('aria-hidden','true');a.innerHTML=art[o.kind]};
+let selected=items[0],layer=5;
+const select=o=>{selected=o;o.token.style.zIndex=++layer;for(const it of items){const on=it===o;it.row.classList.toggle('rp-picked',on);it.token.setAttribute('aria-pressed',String(on));it.pick.setAttribute('aria-pressed',String(on))}};
+function place(o){
+ const w=o.token.offsetWidth;
+ o.token.style.left=(w/2+o.x*(mat.clientWidth-w))+'px';
+ o.token.style.top=(w/2+o.y*(mat.clientHeight-w))+'px';
+}
+const clamp=v=>Math.max(0,Math.min(1,v));
+function refresh(){
+ items.forEach((o,i)=>{
+  list.append(o.row);o.n.textContent=o.badge.textContent=String(i+1);
+  o.up.disabled=i===0;o.down.disabled=i===items.length-1;
+  o.token.setAttribute('aria-label',(i+1)+'. '+o.name+', '+o.detail);
+ });
+ const m=items.find(o=>o.kind==='mallet');
+ next.textContent='Next spare · '+(items.indexOf(m)+1)+' · '+m.name;
+}
+function shift(o,d){
+ const i=items.indexOf(o),j=i+d;if(j<0||j>=items.length)return;
+ items.splice(i,1);items.splice(j,0,o);select(o);refresh();
+ const button=d<0?o.up:o.down;
+ (button.disabled?o.pick:button).focus({preventScroll:true});
+}
+for(const o of items){
+ const token=o.token=make('button','token',mat);
+ draw(o,token);o.badge=make('span','index',token);
+ o.row=make('li','tr',list);o.pick=make('button','item',o.row);o.n=make('span','num',o.pick);
+ draw(o,o.pick);const name=make('span','label',o.pick,o.name);if(o.key==='fine')name.classList.add('rp-gilt');
+ make('span','detail',o.pick,o.detail);
+ for(const d of [-1,1]){
+  const dir=d<0?'up':'down',btn=o[dir]=make('button','move',o.row,d<0?'↑':'↓');
+  btn.setAttribute('aria-label','Move '+o.name+' '+dir);btn.onclick=()=>shift(o,d);
+ }
+ o.pick.onclick=token.onclick=()=>select(o);
+ let held=null;
+ token.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  select(o);const rect=token.getBoundingClientRect();
+  held={id:e.pointerId,dx:e.clientX-rect.left,dy:e.clientY-rect.top};
+  token.setPointerCapture(e.pointerId);token.classList.add('rp-drag');
+ };
+ token.onpointermove=e=>{
+  if(!held||held.id!==e.pointerId)return;
+  const z=mat.getBoundingClientRect(),w=token.offsetWidth;
+  o.x=clamp((e.clientX-held.dx-z.left)/(z.width-w));
+  o.y=clamp((e.clientY-held.dy-z.top)/(z.height-w));place(o);
+ };
+ token.onlostpointercapture=()=>{held=null;token.classList.remove('rp-drag')};
+ token.onkeydown=e=>{
+  const vector={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];
+  if(!vector)return;e.preventDefault();select(o);o.x=clamp(o.x+vector[0]*.055);o.y=clamp(o.y+vector[1]*.1);place(o);
+ };
+}
+refresh();select(selected);items.forEach(place);new ResizeObserver(()=>items.forEach(place)).observe(mat);
+})();
+</script>
+</div>
+
+</main></body></html>
