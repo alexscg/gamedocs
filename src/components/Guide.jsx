@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
-import {Sprout,Castle,Coins,Factory,Map,GitFork,ArrowUpRight,ArrowRight,Backpack,Hammer,SlidersHorizontal,Pickaxe,ChartNoAxesCombined,Scale,Shapes,NotebookTabs,Download,LandPlot,Compass} from 'lucide-react';
+import {Sprout,Castle,Coins,Factory,Map,GitFork,ArrowUpRight,ArrowRight,Backpack,Hammer,SlidersHorizontal,Pickaxe,ChartNoAxesCombined,Scale,Shapes,NotebookTabs,Download,LandPlot} from 'lucide-react';
 
 const paths = [
   ['Skills & professions','Plan a trade, follow a production chain or retrain for a different craft.',GitFork,'skills'],
@@ -49,10 +49,6 @@ export function Tools({full=false}){
 }
 export function CatalogDownload(){
  return <a className="rb-download" href={useBaseUrl('/Rimebridge-Machine-Catalog.pdf')} download><NotebookTabs size={22}/> <span>Download the machinery catalog <small>PDF · 31 pages</small></span><Download size={18}/></a>;
-}
-export function PageFooter(){
- return <footer className="rb-footer"><div className="home-width"><span><Compass size={17}/> Rimebridge &nbsp; / &nbsp; Game design</span>
- <nav aria-label="More resources"><Link to="/docs/about/">About</Link><Link to="/docs/roadmap/">Design log</Link><Link to="/docs/history/">History</Link></nav></div></footer>
 }
 export function ToolDownloads(){
  return <a className="rb-download" href={useBaseUrl('/Rimebridge-Tools.pdf')} download><NotebookTabs size={22}/> <span>Download Tools of the trades <small>PDF · 27 pages</small></span><Download size={18}/></a>;

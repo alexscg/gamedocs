@@ -94,8 +94,19 @@ html[data-theme=dark] :is(.tile-prices,.tile-extraction){--tone:#eeb675}
 .rb-tile p{font-size:15px;line-height:1.6;margin:0;color:var(--rb-muted)}
 .home-more{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:38px;justify-content:space-between}
 .home-more a{color:var(--rb-copy);gap:12px}.home-more svg:first-child{color:var(--rb-accent)}
-.rb-footer{border-top:1px solid var(--rb-line);padding:26px 0}
-.rb-footer>div,.rb-footer nav,.rb-footer span{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap;font-size:13px;color:var(--rb-muted)}
-.rb-footer nav{gap:1.7em}.rb-footer nav a{color:inherit;font-size:13px}.rb-footer a:hover,.home-more a:hover{color:var(--rb-accent)}
+.rb-footer{border-top:1px solid var(--rb-line);padding:24px 0;color:var(--rb-muted);font-size:13px}
+.rb-footer>div,.rb-footer nav,.rb-footer-brand,.rb-build{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rb-footer>div{justify-content:space-between;gap:16px 24px}
+.rb-footer-brand svg{color:var(--rb-accent)}
+.rb-footer nav{gap:1.7em}
+.rb-footer a{color:inherit;font-size:inherit}
+.rb-footer a:hover,.rb-footer a:focus-visible,.home-more a:hover{color:var(--rb-accent)}
+.rb-build{font-size:12px;font-variant-numeric:tabular-nums;gap:6px 10px}
+.rb-build a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 42%,transparent)}
+.rb-build .rb-commit{font-family:var(--ifm-font-family-monospace);gap:5px}
+@media(max-width:880px){
+ .rb-footer>div{flex-direction:column;gap:10px}
+ .rb-build{order:1;justify-content:center}
+}
 .rb-tools-index h1{font-size:clamp(40px,4vw,62px);letter-spacing:-.052em;margin-bottom:12px}
 .rb-tools-index>p{max-width:660px;color:var(--rb-copy);margin:0 0 36px;font-size:18px}

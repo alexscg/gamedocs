@@ -1,6 +1,7 @@
 // Check the compiled files, including nested paths, search results, and simulator assets.
 // Usage from the project root: node scripts/check.mjs [build-directory]
-import {readFileSync, readdirSync, statSync} from 'node:fs';
+import {getBuildInfo} from './build-info.mjs';
+import {appendFileSync, readFileSync, readdirSync, statSync} from 'node:fs';
 import {join, resolve, sep} from 'node:path';
 
 const root = resolve(process.argv[2] || 'build');
@@ -63,7 +64,21 @@ for(const tool of paths.filter(f=>f.startsWith('tools/') && f.endsWith('.html') 
 }
 const siteUrl=(process.env.SITE_URL || 'https://alexscg.github.io').replace(/\/+$/,'');
 const sitemap=read('sitemap.xml');
+const build=getBuildInfo();
+let versionedPages=0;
 for(const [file,{text}] of html){
+  if (file.endsWith('index.html') || file === '404.html') {
+    const labels = [...text.matchAll(/<small class="rb-build"[^>]*>([\s\S]*?)<\/small>/g)];
+    const badge = labels[0]?.[1] || '';
+    const expected = [build.release, build.label];
+    if (build.runUrl) expected.push(build.runUrl, build.commitUrl, build.shortSha);
+    if (labels.length !== 1 || expected.some(value => !badge.includes(value)) ||
+        (build.runUrl && badge.includes('Local build'))) {
+      issues.add('Missing or incorrect build version on '+file);
+    } else {
+      versionedPages++;
+    }
+  }
   if(!file.endsWith('index.html'))continue;
   const url=siteUrl+base+file.slice(0,-'index.html'.length);
   if(!text.includes('rel="canonical" href="'+url+'"')&&!text.includes('href="'+url+'" rel="canonical"'))issues.add('Bad canonical URL in '+file);
@@ -110,6 +125,11 @@ if(issues.size){
   console.error(issues.size+' issues');
   process.exitCode=1;
 }else{
+  const version = [build.release, build.label, build.shortSha].filter(Boolean).join(' · ');
+  console.log('Verified '+version+' on '+versionedPages+' pages.');
+  if (build.runUrl && process.env.GITHUB_STEP_SUMMARY) {
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, '### Rimebridge '+build.release+' · ['+build.label+']('+build.runUrl+') · ['+build.shortSha+']('+build.commitUrl+')\n\nVerified the build footer on '+versionedPages+' pages.\n');
+  }
   console.log('Verified '+entries.size+' design log entries, 75 machines, 124 tool upgrades and 3 formula pages.');
   console.log('Checked '+sourceDocs.length+' documents, '+frames.size+' interactive tools, '+results.length+' search entries and '+links+' local references at '+base);
 }

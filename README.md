@@ -6,51 +6,48 @@ This Docusaurus export contains editable source, the compiled site in `build/`, 
 
 ![Rimebridge home page](preview/desktop.png)
 
-## Build a fresh copy
+## Check the deployed version
 
-Use Node.js 24 with npm, Git, and Bash or Git Bash with `unzip`. Check `node -v` for a version beginning with `v24.`. With nvm, use `nvm install 24` and `nvm use 24`. The workflow also uses Node 24.
+Scroll to the footer of any guide page, the home page or the interactive tools directory. The release comes from `package.json`. The **Build** link opens the GitHub Actions run that produced the page. The seven-character commit link opens the corresponding source revision. A suffix such as `#42.2` identifies the second attempt of run 42. Each deployment gets its details from GitHub at build time, even when the release number stays the same. Compare the footer with the build job summary in [Actions](https://github.com/alexscg/gamedocs/actions/workflows/deploy-pages.yml).
 
-Save the complete export in Downloads. Change the first line if your filename differs. Choose an unused folder under your home directory. The clone brings in the history of `main` and leaves the working directory empty. Your other checkout and any uncommitted work there stay separate.
+The compiled preview inside the ZIP says **Local build**. GitHub Actions regenerates the website with the correct identifiers when you push. The build checks every page before uploading.
+
+## Publish from your existing checkout
+
+Start with your usual `main` checkout. Keep your `.git` directory. Extract the full export into the repository root, including `.github/workflows/deploy-pages.yml`. Both Pages actions should say `v5.0.1`. The workflow builds and checks the website on GitHub, so you can publish without installing npm packages locally.
+
+Run these commands in Bash or Git Bash from the directory containing `package.json`.
 
 ```bash
-ZIP="$HOME/Downloads/Rimebridge-Docs-Full.zip"
-unzip -tq "$ZIP" &&
-git clone --branch main --single-branch --no-checkout https://github.com/alexscg/gamedocs.git "$HOME/gamedocs-full" &&
-cd "$HOME/gamedocs-full" &&
-unzip -q "$ZIP" &&
+git status --short --branch
+git add -A
+git diff --cached --stat -- . ':(exclude)build/**'
+```
+
+Check the branch, workflow and staged changes before you publish. Keep ZIP archives and personal files out of the commit.
+
+```bash
+git commit -m "Show the deployed build in the footer and upgrade Pages actions" &&
+git push origin main
+```
+
+In [Settings → Pages](https://github.com/alexscg/gamedocs/settings/pages), the source should be **GitHub Actions**. A push to `main` starts [Publish Rimebridge to GitHub Pages](https://github.com/alexscg/gamedocs/actions/workflows/deploy-pages.yml). Check that the build and deploy jobs both succeed, then open [Rimebridge](https://alexscg.github.io/gamedocs/) and compare the footer with your commit. You can also run the workflow manually on `main`.
+
+## Preview the included build
+
+Run `node preview.mjs` and open [http://127.0.0.1:3000/gamedocs/](http://127.0.0.1:3000/gamedocs/). The preview needs no npm packages. Press Ctrl+C to stop it.
+
+## Rebuild locally
+
+Use Node.js 24 and npm in an extracted copy. Run the following commands from the project root.
+
+```bash
 npm ci &&
 npm run verify &&
 npm audit
 ```
 
-The ZIP opens directly into the project root, including the hidden files. Run the command chain once. If the clone directory already exists, choose another unused name in both commands. To retry after extraction, stay in the extracted folder and run `npm ci && npm run verify && npm audit`. You can also build in any empty directory without Git by extracting the ZIP there and running the same npm commands.
-
-`npm run verify` runs `npm run build` and then `npm run check`. The checks cover documents, formulas, local links and images, anchors, canonical URLs, the sitemap, the search index, the simulators, the two catalogs and design IDs. The build recreates `build/`. It uses the lockfile and package overrides supplied with this export. An audit reflects the registry at the time of the check. If the registry reports a new advisory, review the affected package before changing the lockfile.
-
-## Preview locally
-
-Run `node preview.mjs` from the project root. Open [http://127.0.0.1:3000/gamedocs/](http://127.0.0.1:3000/gamedocs/) and press Ctrl+C to stop. The included compiled website works with this command even before installing packages. Opening the HTML directly skips the base path.
-
-See the [mobile](preview/mobile.png) and [documentation](preview/guide.png) layouts.
-
-## Publish from the new clone
-
-After the build passes, run the following in the same clone. Because the checkout started empty, stage the complete export before judging the changes. The first report includes generated assets. The second lists source changes, including any removed files.
-
-```bash
-git add -A &&
-git diff --cached --shortstat &&
-git diff --cached --name-status -- . ':(exclude)build/**'
-```
-
-Review the list. Old hashed files in `build/` are replaced when the site builds. Stop for any unexpected source deletions. In this fresh clone, you can recover an unrelated missing file with `git restore --source=HEAD --staged --worktree -- path/to/file`. If the staged diff is empty, there is nothing new to commit.
-
-```bash
-git commit -m "Rebuild Rimebridge docs and refresh dependencies" &&
-git push origin main
-```
-
-In [Settings → Pages](https://github.com/alexscg/gamedocs/settings/pages), the source should be **GitHub Actions**. A push to `main` starts [Publish Rimebridge to GitHub Pages](https://github.com/alexscg/gamedocs/actions/workflows/deploy-pages.yml). Its build job installs the locked dependencies, rebuilds, checks the result, and uploads `build/`. Its deploy job publishes the artifact. Check that both jobs succeed for your commit, then open [Rimebridge](https://alexscg.github.io/gamedocs/) and search for `D36B` or open **Interactive tools**. You can also run the workflow manually on `main`.
+The verify command runs `npm run build` followed by `npm run check`. The build replaces `build/` and keeps all editable content in the source directories. The audit checks the locked dependencies against the registry at the time of the check.
 
 ## Inside the December 21, 2026 site
 
@@ -76,6 +73,7 @@ Use `npm ci` and `npm start` to edit locally. Stop the development server before
 | `src/theme/SearchBar/`, `scripts/prepare.mjs` | Local search and index generation |
 | `static/Rimebridge-Machine-Catalog.pdf` | 31-page machinery catalog |
 | `static/Rimebridge-Tools.pdf` | 27-page guide to ordinary tools |
+| `src/theme/Footer/index.jsx`, `scripts/build-info.mjs` | Release number, GitHub Actions run and commit links |
 | `scripts/check.mjs` | Internal paths, anchors, canonicals, sitemap, search targets, tools and design IDs |
 | `docusaurus.config.mjs`, `preview.mjs` | Site origin, base path, navigation and local preview |
 | `.github/workflows/deploy-pages.yml` | Build, validation and deployment |

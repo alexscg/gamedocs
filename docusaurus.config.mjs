@@ -1,3 +1,4 @@
+import {getBuildInfo} from './scripts/build-info.mjs';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
@@ -8,6 +9,7 @@ const base = (process.env.BASE_URL || '/gamedocs/').replace(/^\/+|\/+$/g, '');
 const baseUrl = base ? '/' + base + '/' : '/';
 const config = {
   title: 'Rimebridge',
+  customFields: {buildInfo: getBuildInfo()},
   tagline: 'Game design guide',
   url: process.env.SITE_URL || 'https://alexscg.github.io',
   organizationName: 'alexscg',

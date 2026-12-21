@@ -2,10 +2,10 @@ import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import {ArrowRight, BookOpen, ListChecks} from 'lucide-react';
-import {Hero,Pathways,PageFooter} from '../components/Guide';
+import {Hero,Pathways} from '../components/Guide';
 
 export default function Home(){
- return <Layout title="Game design guide" description="Explore Rimebridge, a cooperative Roblox sandbox. Follow its village systems, skills, recipes and economy." noFooter>
+ return <Layout title="Game design guide" description="Explore Rimebridge, a cooperative Roblox sandbox. Follow its village systems, skills, recipes and economy.">
  <main className="rb-home">
   <Hero/>
   <section className="home-width home-section">
@@ -17,6 +17,5 @@ export default function Home(){
    </div>
   </section>
  </main>
- <PageFooter/>
  </Layout>
 }
