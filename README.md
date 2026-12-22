@@ -2,7 +2,7 @@
 
 [Game design guide](https://alexscg.github.io/gamedocs/) · [Documentation](https://alexscg.github.io/gamedocs/docs/) · [Interactive tools](https://alexscg.github.io/gamedocs/tools/)
 
-This Docusaurus export contains editable source, the compiled site in `build/`, and the GitHub Pages workflow for **alexscg/gamedocs**. It uses `https://alexscg.github.io` and `/gamedocs/` by default. The site opens in dark mode.
+The Rimebridge Docusaurus project contains editable source, the compiled site in `build/`, and the GitHub Pages workflow for **alexscg/gamedocs**. It uses `https://alexscg.github.io` and `/gamedocs/` by default. The site opens in dark mode.
 
 ![Rimebridge home page](preview/desktop.png)
 
@@ -10,11 +10,11 @@ This Docusaurus export contains editable source, the compiled site in `build/`, 
 
 Scroll to the footer of any guide page, the home page or the interactive tools directory. The release comes from `package.json`. The **Build** link opens the GitHub Actions run that produced the page. The seven-character commit link opens the corresponding source revision. A suffix such as `#42.2` identifies the second attempt of run 42. Each deployment gets its details from GitHub at build time, even when the release number stays the same. Compare the footer with the build job summary in [Actions](https://github.com/alexscg/gamedocs/actions/workflows/deploy-pages.yml).
 
-The compiled preview inside the ZIP says **Local build**. GitHub Actions regenerates the website with the correct identifiers when you push. The build checks every page before uploading.
+The compiled preview in `build/` says **Local build**. GitHub Actions regenerates the website with the correct identifiers when you push. The build checks every page before uploading.
 
 ## Publish from your existing checkout
 
-Start with your usual `main` checkout. Keep your `.git` directory. Extract the full export into the repository root, including `.github/workflows/deploy-pages.yml`. Both Pages actions should say `v5.0.1`. The workflow builds and checks the website on GitHub, so you can publish without installing npm packages locally.
+Start with a clean checkout of `main`. For the v1.1.0 to v1.2.0 update, merge the ZIP contents into the folder that contains `package.json`. Overwrite matching files and keep the rest of each folder, including the existing deployment workflow. Keep the ZIP outside your repository. Run the local rebuild below to clear obsolete generated assets before staging your changes.
 
 Run these commands in Bash or Git Bash from the directory containing `package.json`.
 
@@ -27,7 +27,7 @@ git diff --cached --stat -- . ':(exclude)build/**'
 Check the branch, workflow and staged changes before you publish. Keep ZIP archives and personal files out of the commit.
 
 ```bash
-git commit -m "Show the deployed build in the footer and upgrade Pages actions" &&
+git commit -m "Add the Rimebridge v1.2.0 recipe explorers and Mastery parts lists" &&
 git push origin main
 ```
 
@@ -39,7 +39,7 @@ Run `node preview.mjs` and open [http://127.0.0.1:3000/gamedocs/](http://127.0.0
 
 ## Rebuild locally
 
-Use Node.js 24 and npm in an extracted copy. Run the following commands from the project root.
+Use Node.js 24 and npm in the updated checkout. Run the following commands from the project root.
 
 ```bash
 npm ci &&
@@ -48,6 +48,12 @@ npm audit
 ```
 
 The verify command runs `npm run build` followed by `npm run check`. The build replaces `build/` and keeps all editable content in the source directories. The audit checks the locked dependencies against the registry at the time of the check.
+
+## Recipe explorers · v1.2.0
+
+- In **Gathering → Harvest explorer**, choose Copper ore and trace a route to Submarine. Switch between harvesting, manufacturing and construction without leaving the explorer.
+- In **Items & recipes → Manufacturing explorer**, compare making every part with buying the seals and gaskets. The submarine example needs 15 trained skills from scratch, 12 with those two purchases and nine when buying all inputs.
+- Look up `D49A` for the 23 approved Tier 3 components and 17 parts lists. The open `D49` entry covers the remaining decisions. Both explorers share the data in `static/tools/explorer-catalog.js` and the controls in `static/tools/explorer.js`.
 
 ## Inside the December 21, 2026 site
 
@@ -63,18 +69,18 @@ Use `npm ci` and `npm start` to edit locally. Stop the development server before
 
 | Path | Contents |
 | --- | --- |
-| `docs/*.mdx` | 81 guide pages including the design log, recipes and balance tables |
+| `docs/*.mdx` | 83 guide pages including the design log, recipes and balance tables |
 | `sidebars.js` | Sidebar order and expandable categories |
 | `src/pages/` and `src/components/Guide.jsx` | Landing page, topic links, tool directory and catalog downloads |
 | `static/img/rimebridge.png` | Full-width village panorama |
 | `src/css/` | Typography, responsive layouts and dark and light themes |
-| `static/tools/` | Nine interactive HTML tools, shared styling and local D3 |
+| `static/tools/` | Eleven interactive HTML tools, shared styling and local D3 |
 | `src/components/Simulator.jsx` | Expandable tool frame and theme synchronization |
 | `src/theme/SearchBar/`, `scripts/prepare.mjs` | Local search and index generation |
 | `static/Rimebridge-Machine-Catalog.pdf` | 31-page machinery catalog |
 | `static/Rimebridge-Tools.pdf` | 27-page guide to ordinary tools |
 | `src/theme/Footer/index.jsx`, `scripts/build-info.mjs` | Release number, GitHub Actions run and commit links |
-| `scripts/check.mjs` | Internal paths, anchors, canonicals, sitemap, search targets, tools and design IDs |
+| `scripts/check.mjs` | Internal paths, anchors, canonicals, sitemap, search targets, tools, recipe totals and design IDs |
 | `docusaurus.config.mjs`, `preview.mjs` | Site origin, base path, navigation and local preview |
 | `.github/workflows/deploy-pages.yml` | Build, validation and deployment |
 

@@ -35,6 +35,11 @@ for(const filename of readdirSync('docs').sort().filter(x=>/\.mdx?$/.test(x))){
   if(id)anchor='#'+id[1];
   const raw=clean(line.replace(/^- \[.\] /,''));
   if(raw.length<4)continue;
+  if(id && /^[se]\d{2}$/.test(id[1])){
+    label=clean(line.split('|')[1]);
+    index.push({title,label,path:path+anchor,body:raw});
+    continue;
+  }
   if(id?.[1]?.startsWith('ot')){
     const cols=line.split('|');
     label=clean(cols[1]).split(' · ')[0];

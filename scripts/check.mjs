@@ -84,8 +84,37 @@ for(const [file,{text}] of html){
   if(!text.includes('rel="canonical" href="'+url+'"')&&!text.includes('href="'+url+'" rel="canonical"'))issues.add('Bad canonical URL in '+file);
   if(!sitemap.includes('<loc>'+url+'</loc>'))issues.add('Missing sitemap URL '+url);
 }
-for(const name of ['skill-planner','skill-tree','land-survey','resource-odds','quality','inventory','extraction','earnings','ordinary-tools']){
+for(const name of ['skill-planner','skill-tree','harvest-explorer','manufacturing-explorer','land-survey','resource-odds','quality','inventory','extraction','earnings','ordinary-tools']){
   if(!frames.has(base+'tools/'+name+'.html'))issues.add('Missing simulator '+name);
+}
+// Cross-check the shared explorer data against the guide and municipal prices.
+const recipes=JSON.parse(read('tools/explorer-catalog.js').split('const explorerCatalog = ')[1].trim().slice(0,-1));
+const byName=new Map(recipes.map(item=>[item.n,item]));
+if(byName.size!==recipes.length)issues.add('Duplicate explorer entry');
+for(const [group,count] of Object.entries({h:123,m:444,p:22})){
+  if(recipes.filter(item=>item.g===group).length!==count)issues.add('Incomplete explorer group '+group);
+}
+const mastery=readFileSync('docs/other-mastery.mdx','utf8');
+const components=[...mastery.matchAll(/^\| ([^|\n]+) · (\d+) \| ([^|\n]+) \| [^|\n]+ \| ([\d.]+) \|/gm)];
+if(components.length!==23)issues.add('Expected 23 Tier 3 components');
+for(const [,trade,level,name,price] of components){
+  const item=byName.get(name);
+  if(item?.s!==trade||item.t!==3||item.u!==Number(level)||item.p!==Number(price))issues.add('Check component '+name);
+}
+for(const [prefix,count] of [['S',11],['E',6]]){
+  for(let i=1;i<=count;i++){
+    const id=prefix+String(i).padStart(2,'0');
+    const item=recipes.find(r=>r.id===id);
+    if(!item||!results.some(r=>r.path==='/docs/other-mastery/#'+id.toLowerCase()&&r.label.includes(item.n))){
+      issues.add('Missing recipe or search entry '+id);
+      continue;
+    }
+    // Accumulate tenths of a monetary unit so fractional prices stay exact.
+    for(const [variant,parts,price] of item.v||[['',item.a,item.value]]){
+      const cost=parts.reduce((sum,[part,qty])=>sum+Math.round(byName.get(part)?.p*10)*qty,0);
+      if(cost!==Math.round(price*10))issues.add('Check parts value for '+id+' '+variant);
+    }
+  }
 }
 for (const slug of ['extraction','resource-odds','quality']) {
   const page = read('docs/'+slug+'/index.html');
@@ -131,5 +160,6 @@ if(issues.size){
     appendFileSync(process.env.GITHUB_STEP_SUMMARY, '### Rimebridge '+build.release+' · ['+build.label+']('+build.runUrl+') · ['+build.shortSha+']('+build.commitUrl+')\n\nVerified the build footer on '+versionedPages+' pages.\n');
   }
   console.log('Verified '+entries.size+' design log entries, 75 machines, 124 tool upgrades and 3 formula pages.');
+  console.log('Verified '+byName.size+' explorer entries, '+components.length+' components and 17 Mastery parts lists.');
   console.log('Checked '+sourceDocs.length+' documents, '+frames.size+' interactive tools, '+results.length+' search entries and '+links+' local references at '+base);
 }

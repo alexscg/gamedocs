@@ -14,6 +14,8 @@ const paths = [
 const tools=[
   ['Skill & recipe planner','Allocate points and test individual blueprints, builder qualifications and operating skills.',SlidersHorizontal,'skill-planner'],
   ['Skill tree','Trace dependencies and compare production paths with a limited number of skill slots.',GitFork,'skill-tree'],
+  ['Harvest explorer','Follow 123 resources and harvests from their sources to the products that use them.',Sprout,'harvest-explorer'],
+  ['Manufacturing explorer','Trace ingredients for 444 entries and compare the skills needed to make or buy each part.',Factory,'manufacturing-explorer'],
   ['Extraction success','See how experience changes the chance of coming away empty-handed.',Pickaxe,'extraction'],
   ['Resource odds','Compare the mix of resources a successful attempt can yield.',Shapes,'resource-odds'],
   ['Earnings calculator','Compare municipal earnings, input costs and time spent working.',ChartNoAxesCombined,'earnings'],

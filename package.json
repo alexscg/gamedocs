@@ -1,7 +1,7 @@
 {
   "name": "rimebridge-docs",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "scripts": {
     "prestart": "node scripts/prepare.mjs",
     "start": "docusaurus start --host 127.0.0.1",
@@ -49,7 +49,8 @@
     "serialize-javascript": "7.1.5",
     "tinypool": "2.2.0",
     "uuid": "11.1.1",
-    "websocket-driver": "0.8.3"
+    "websocket-driver": "0.8.3",
+    "parse5": "8.1.1"
   },
   "allowScripts": {
     "core-js": false

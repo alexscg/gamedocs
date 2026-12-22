@@ -6,18 +6,20 @@ sidebar_label: "Other Mastery recipes"
 
 import Jump from '@site/src/components/Jump';
 
-[Shipbuilding routes](./shipbuilding.mdx) · [Machinery catalog](./catalog.mdx)
+[Shipbuilding routes](./shipbuilding.mdx) · [Machinery catalog](./catalog.mdx) · [Manufacturing explorer](./manufacturing-explorer.mdx#interactive)
+
+## Engineering and Culinary requirements {#requirements}
 
 <Jump id="engineering-recipe-qualifying-route-personal-scores-parts-or" />
 
-| Engineering recipe | Qualifying route | Personal scores | Parts or ingredients |
+| Engineering recipe | Qualifying route | Personal scores | Parts and value (MU) |
 | --- | --- | --- | --- |
-| Advanced machine | Masonry | Masonry 30, Carpentry 70, Alloying 70 | Stone foundation, timber frame and structural steel |
-| Workshop gantry | Carpentry | Carpentry 80, Alloying 70 | Timber frame and structural steel |
-| Bridge reinforcement | Masonry + Bridge | Masonry 90, Alloying 70 | Bridge pier and structural steel |
-| Canal sluice | Carpentry + Canals and Waterworks | Masonry 70, Carpentry 70 | Stone arch and timber frame |
-| Mine lift | Alloying + Mountain Mines | Carpentry 70, Alloying 90 | Timber frame and steel beam |
-| Harbor crane | Alloying + Port | Masonry 70, Carpentry 70, Alloying 100 | Stone foundation, timber frame and reinforced girder |
+| Advanced machine | Masonry | Masonry 30, Carpentry 70, Alloying 70 | [E01 · 24,992.2](#e01) |
+| Workshop gantry | Carpentry | Carpentry 80, Alloying 70 | [E02 · 12,518](#e02) |
+| Bridge reinforcement | Masonry + Bridge | Masonry 90, Alloying 70 | [E03 · 50,016](#e03) |
+| Canal sluice | Carpentry + Canals and Waterworks | Masonry 70, Carpentry 70 | [E04 · 37,525.6](#e04) |
+| Mine lift | Alloying + Mountain Mines | Carpentry 70, Alloying 90 | [E05 · 49,987.8](#e05) |
+| Harbor crane | Alloying + Port | Masonry 70, Carpentry 70, Alloying 100 | [E06 · 62,534.2](#e06) |
 
 <Jump id="culinary-recipe-qualifying-route-personal-scores-parts-or-in" />
 
@@ -30,35 +32,77 @@ import Jump from '@site/src/components/Jump';
 | Cheese fondue | Cheesemaking | Baking 30, Cheesemaking 90 | Barley rolls and aged wheel |
 | Creamy chowder | Cheesemaking | Cooking 50, Cheesemaking 70 | Chowder and cream cheese |
 
-## Mastery materials · 24 proposed recipes beyond Machinery {#mastery-materials-24-proposed-recipes-beyond-machinery}
+## Mastery materials · 24 recipes beyond Machinery {#mastery-materials-24-proposed-recipes-beyond-machinery}
 
-**Shipbuilding, Engineering and Culinary.** These 24 proposals bring the total to **99 Mastery designs** with the [75 approved machines](./catalog.mdx#profession-grade-1-grade-2-grade-3). I means Prosperity and II means Discovery. Open entries need a role or group rule. The tables value one sample set of inputs in MU. Sec gives the build time in seconds. Wear is the workshop cost allowance in MU. Finished Mastery equipment never degrades. All 99 designs skip [Apparent Quality](./quality.mdx#material-quality). The estimates exclude blueprint costs and fees. None of these estimates sets a sale price.
+**Shipbuilding, Engineering and Culinary.** These 24 recipes bring the total to **99 Mastery designs** with the [75 approved machines](./catalog.mdx#profession-grade-1-grade-2-grade-3). I means Prosperity and II means Discovery. Open entries need a role or group rule. The 11 Shipbuilding and six Engineering parts lists are approved for playtesting. They use each part’s municipal value. When two totals appear, they follow the order of the alternatives. Voyage provisions and the six Culinary recipes still use sample ingredients. Sec gives the provisional final assembly time in seconds and excludes making the parts. Wear is the workshop cost allowance in MU. Finished Mastery equipment never degrades. All 99 designs skip [Apparent Quality](./quality.mdx#material-quality). The estimates exclude blueprint costs and fees. Players negotiate any sale of a finished build.
+
+### Approved Tier 3 components {#components}
+
+**D49 · Approved components.** The score belongs to the maker of the component. A builder who buys it still needs the blueprint, earned route, personal scores and village projects for the final build. S identifies Shipbuilding recipes and E identifies Engineering recipes. The [Tier 3 price tables](./tier-3.mdx) show seconds, costs and net earnings.
+
+| Trade · score | Component | Inputs per unit | MU | Used in |
+| --- | --- | --- | ---: | --- |
+| Blacksmithing · 20 | Rivets | Iron ingot | 15.4 | [S03](#s03), [S09](#s09), [S10](#s10), [E02](#e02), [E03](#e03), [E05](#e05), [E06](#e06) |
+| Blacksmithing · 40 | Chain | 3 × Iron ingot | 63.8 | [S02](#s02), [S05](#s05), [S11](#s11), [E02](#e02), [E05](#e05), [E06](#e06) |
+| Blacksmithing · 70 | Anchor | 8 × Iron ingot | 253.2 | [S02](#s02), [S03](#s03), [S05](#s05), [S11](#s11) |
+| Blacksmithing · 90 | Propeller | 8 × Copper ingot + 4 × Nickel ingot | 542.8 | [S04](#s04), [S10](#s10), [S11](#s11) |
+| Alloying · 60 | Reinforced tubing | 2 × Copper ingot + Nickel ingot | 104.8 | [S04](#s04), [S06](#s06), [E01](#e01), [E04](#e04), [E06](#e06) |
+| Alloying · 80 | Pressure plate | 4 × Iron ingot + 2 × Titanium ingot | 254.8 | [S04](#s04), [S09](#s09), [S10](#s10), [E01](#e01), [E03](#e03), [E04](#e04), [E05](#e05), [E06](#e06) |
+| Alloying · 90 | Marine alloy | 3 × Nickel ingot + 2 × Copper ingot + Titanium ingot | 291.6 | [S02](#s02), [S04](#s04), [S09](#s09), [S10](#s10), [S11](#s11) |
+| Carpentry · 50 | Deck section | 6 × Maple boards | 142 | [S01](#s01), [S02](#s02), [S03](#s03), [S05](#s05), [S06](#s06), [S11](#s11) |
+| Carpentry · 70 | Mast | 8 × Spruce boards + 2 × Oak beams | 275.6 | [S01](#s01), [S02](#s02) |
+| Carpentry · 80 | Reinforced panel | 4 × Oak beams + 4 × Maple boards | 263.4 | [S01](#s01), [S02](#s02), [S03](#s03), [S05](#s05), [S06](#s06), [S07](#s07), [S08](#s08), [S11](#s11), [E03](#e03), [E04](#e04), [E05](#e05) |
+| Leatherworking · 20 | Straps | Hide | 6.8 | [S05](#s05), [S07](#s07) |
+| Leatherworking · 60 | Waterproof seals | 2 × Hide | 31.8 | [S04](#s04), [S07](#s07), [S08](#s08), [S10](#s10), [E04](#e04) |
+| Leatherworking · 80 | Gaskets | 3 × Hide | 61.6 | [S04](#s04), [S08](#s08), [E04](#e04) |
+| Tailoring · 50 | Fishing net | 12 × Linen thread or 12 × Wool yarn | 219.4 | [S11](#s11) |
+| Tailoring · 60 | Heavy canvas | 4 × Plain linen or 4 × Wool cloth | 139.4 | [S07](#s07) |
+| Tailoring · 80 | Reinforced sail | 8 × Sailcloth or 8 × Heavy wool | 604.2 | [S02](#s02) |
+| Pottery · 50 | Glass panel | 2 × Building stone | 59.8 | [S03](#s03), [S06](#s06) |
+| Pottery · 80 | Reinforced glass | 6 × Building stone | 220.6 | [S04](#s04), [S10](#s10) |
+| Boatbuilding · 50 | Rudder | 2 × Maple boards + 2 × Oak beams | 129.4 | [S01](#s01), [S02](#s02), [S03](#s03), [S05](#s05), [S10](#s10), [S11](#s11) |
+| Boatbuilding · 70 | Keel section | 8 × Oak beams | 330.2 | [S01](#s01), [S02](#s02), [S03](#s03), [S05](#s05), [S06](#s06), [S09](#s09), [S10](#s10), [S11](#s11) |
+| Boatbuilding · 80 | Bulkhead | 8 × Oak beams + 4 × Spruce boards | 511.8 | [S01](#s01), [S02](#s02), [S03](#s03), [S04](#s04), [S05](#s05), [S06](#s06), [S08](#s08), [S10](#s10), [S11](#s11) |
+| Masonry · 60 | Support column | 6 × Building stone | 191.8 | [E01](#e01), [E02](#e02), [E03](#e03), [E04](#e04), [E05](#e05), [E06](#e06) |
+| Masonry · 90 | Reinforced foundation | 8 × Dressed blocks + 4 × Building stone | 591.4 | [E01](#e01), [E06](#e06) |
+
+**Glass for ships.** Potters make glass panels for ferries and floating workshops, and reinforced glass for submarines and icebreakers. For this trial, building stone contains enough quartz to fire both types in a kiln. This keeps glass on the Stoneworking route without adding another gathering resource.
+
+### Shipbuilding parts {#shipbuilding-parts}
+
+**How to read the build lists.** Quantities cover one build. The first table covers [Shipbuilding](#shipbuilding-parts) and the second covers [Engineering](#engineering-parts). The sealed cargo hold and reinforced keel fit an existing vessel. The vessel stays with its owner. The advanced machine uses one reinforced foundation, which also satisfies installation.
 
 <Jump id="shipbuilding-sample-inputs-class-sec-parts-wear" />
 
-| Shipbuilding | Sample inputs | Class | Sec | Parts | Wear |
+| Shipbuilding | Parts per build | Class | Sec | Parts (MU) | Wear |
 | --- | --- | --- | ---: | ---: | ---: |
-| Sailing vessel | Boat hull + Sail + Timber frame + Leather fittings + Cast bracket | Open | 175 | 687 | 8 |
-| Ocean cutter | Boat hull + Sail + Timber frame | Open | 105 | 599.4 | 8 |
-| Passenger ferry | Boat hull + Maple boards + Door hinges | I | 105 | 278.9 | 8 |
-| Submarine | Reinforced hull + Leather fittings + Lightweight casing | II | 105 | 722.2 | 8 |
-| Timber barge | Oak beams + Rowboat | I | 70 | 136.7 | 8 |
-| Floating workshop | Boat hull + Worktable + Column base | I | 105 | 378.9 | 8 |
-| Folding tender | Leather belt + Birch boards + Linen cord | Open | 105 | 40.7 | 8 |
-| Sealed cargo hold | Leather fittings + Boat hull | Open | 70 | 294.6 | 8 |
-| Reinforced keel | Boat hull + Structural steel | Open | 70 | 321.8 | 8 |
-| Icebreaker | Reinforced hull + Reinforced girder | II | 70 | 694 | 8 |
-| Offshore trawler | Fishing boat + Linen cord + Storage jar | I | 105 | 434.2 | 8 |
-| Voyage provisions | Mackerel | Open | 35 | 6.6 | 8 |
+| <Jump id="s01" /> **S01 · Sailing vessel** | 1 × boat hull, 2 × mast, 3 × sail, 1 × rudder, 12 × leather fittings, 1 × cast bracket or 1 × weatherproof plate, 9 × timber frame, 30 × deck section, 18 × keel section, 24 × reinforced panel, 10 × bulkhead | Open | 175 | 25,007<br />/ 25,048.6 | 8 |
+| <Jump id="s02" /> **S02 · Ocean cutter** | 1 × boat hull, 2 × mast, 4 × reinforced sail, 1 × rudder, 1 × anchor, 20 × chain, 24 × timber frame, 60 × deck section, 24 × keel section, 36 × reinforced panel, 18 × bulkhead, 24 × marine alloy | Open | 105 | 50,157 | 8 |
+| <Jump id="s03" /> **S03 · Passenger ferry** | 1 × boat hull, 1 × rudder, 1 × anchor, 16 × door hinges, 24 × glass panel, 36 × rivets, 10 × keel section, 52 × deck section, 16 × bulkhead, 12 × reinforced panel | I | 105 | 24,960.2 | 8 |
+| <Jump id="s04" /> **S04 · Submarine** | 1 × reinforced hull, 1 × steel beam or 1 × lightweight casing, 2 × propeller, 10 × reinforced glass, 80 × waterproof seals, 80 × gaskets, 136 × reinforced tubing, 40 × bulkhead, 300 × marine alloy, 260 × pressure plate | II | 105 | 199,900<br />/ 199,892.4 | 8 |
+| <Jump id="s05" /> **S05 · Timber barge** | 1 × rowboat, 1 × rudder, 1 × anchor, 24 × chain, 40 × straps, 20 × oak beams, 12 × keel section, 68 × deck section, 22 × reinforced panel, 6 × bulkhead | I | 70 | 25,104.8 | 8 |
+| <Jump id="s06" /> **S06 · Floating workshop** | 1 × boat hull, 6 × worktable, 24 × column base, 16 × glass panel, 24 × reinforced tubing, 16 × keel section, 60 × deck section, 24 × bulkhead, 40 × reinforced panel, 34 × reinforced frame | I | 105 | 50,041.8 | 8 |
+| <Jump id="s07" /> **S07 · Folding tender** | 12 × straps, 12 × birch boards, 12 × linen cord, 12 × waterproof seals, 8 × door hinges, 24 × heavy canvas, 12 × reinforced panel | Open | 105 | 7,557.2 | 8 |
+| <Jump id="s08" /> **S08 · Sealed cargo hold** | 12 × leather fittings, 24 × waterproof seals, 16 × gaskets, 6 × door hinges, 8 × bulkhead, 23 × reinforced panel | Open | 70 | 12,569.8 | 8 |
+| <Jump id="s09" /> **S09 · Reinforced keel** | 10 × keel section, 22 × structural steel, 40 × rivets, 10 × marine alloy, 16 × pressure plate | Open | 70 | 12,525.6 | 8 |
+| <Jump id="s10" /> **S10 · Icebreaker** | 1 × reinforced hull, 2 × propeller, 1 × rudder, 12 × reinforced glass, 60 × waterproof seals, 60 × rivets, 100 × reinforced girder, 40 × keel section, 40 × bulkhead, 100 × marine alloy, 270 × pressure plate | II | 70 | 150,013.2 | 8 |
+| <Jump id="s11" /> **S11 · Offshore trawler** | 1 × fishing boat, 2 × propeller, 1 × anchor, 1 × rudder, 32 × storage jar, 40 × linen cord, 40 × chain, 20 × fishing net, 32 × keel section, 75 × deck section, 32 × bulkhead, 36 × reinforced panel, 60 × marine alloy | I | 105 | 75,085.2 | 8 |
+| Voyage provisions | 1 × mackerel (example) | Open | 35 | 6.6 | 8 |
 
-| Engineering | Sample inputs | Class | Sec | Parts | Wear |
+### Engineering parts {#engineering-parts}
+
+| Engineering | Parts per build | Class | Sec | Parts (MU) | Wear |
 | --- | --- | --- | ---: | ---: | ---: |
-| Advanced machine | Stone foundation + Timber frame + Structural steel | I | 84 | 303.8 | 5 |
-| Workshop gantry | Timber frame + Structural steel | I | 56 | 204.4 | 5 |
-| Bridge reinforcement | Bridge pier + Structural steel | Open | 56 | 400.2 | 5 |
-| Canal sluice | Stone arch + Timber frame | I | 56 | 268.8 | 5 |
-| Mine lift | Timber frame + Steel beam | I | 56 | 231.6 | 5 |
-| Harbor crane | Stone foundation + Timber frame + Reinforced girder | I | 84 | 341.4 | 5 |
+| <Jump id="e01" /> **E01 · Advanced machine** | 1 × reinforced foundation, 12 × support column, 24 × timber frame, 48 × structural steel, 50 × reinforced tubing, 40 × pressure plate | I | 84 | 24,992.2 | 5 |
+| <Jump id="e02" /> **E02 · Workshop gantry** | 8 × timber frame, 24 × structural steel, 22 × chain, 40 × rivets, 16 × support column, 20 × reinforced frame | I | 56 | 12,518 | 5 |
+| <Jump id="e03" /> **E03 · Bridge reinforcement** | 8 × bridge pier, 32 × support column, 84 × structural steel, 100 × reinforced girder, 80 × rivets, 40 × reinforced panel, 48 × pressure plate | Open | 56 | 50,016 | 5 |
+| <Jump id="e04" /> **E04 · Canal sluice** | 4 × stone arch, 16 × timber frame, 20 × support column, 40 × waterproof seals, 24 × gaskets, 43 × reinforced tubing, 40 × reinforced panel, 52 × pressure plate | I | 56 | 37,525.6 | 5 |
+| <Jump id="e05" /> **E05 · Mine lift** | 21 × timber frame, 80 × steel beam, 80 × chain, 48 × support column, 40 × reinforced frame, 16 × reinforced panel, 80 × rivets, 40 × pressure plate | I | 56 | 49,987.8 | 5 |
+| <Jump id="e06" /> **E06 · Harbor crane** | 1 × reinforced foundation, 24 × timber frame, 120 × reinforced girder, 100 × chain, 40 × support column, 30 × reinforced frame, 100 × rivets, 44 × reinforced tubing, 72 × pressure plate | I | 84 | 62,534.2 | 5 |
+
+### Culinary samples {#culinary-samples}
+
+The six ingredient lists below are examples. [D49](./decisions.mdx#d49) tracks the remaining decisions.
 
 <Jump id="culinary-sample-inputs-class-sec-parts-wear" />
 

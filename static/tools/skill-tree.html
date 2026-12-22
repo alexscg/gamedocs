@@ -95,12 +95,12 @@
   const defs=[
     ["Mining",1,1,2,"Stone & ore","Tin ore unlocks at Mining 20. Mining 80 opens Stoneworking and Smelting, plus Deep Mining when Mountain Mines is complete."],
     ["Stoneworking",2,1,1,"Stone tools & materials","Branches into Masonry and Pottery."],
-    ["Masonry",3,2,1,"Foundations & arches","Use shaped stone for buildings, infrastructure, and Engineering foundations."],
+    ["Masonry",3,2,1,"Foundations & arches","Shape support columns and reinforced foundations for Engineering projects."],
     ["Smelting",2,2,1,"Ingots & alloys","Smelting 80 opens Blacksmithing and the ingot route to Alloying. Legendary Alloy requires Mining 100, Smelting 100 and one of each of the nine surface ores."],
-    ["Blacksmithing",3,4,1,"Tools & weapons","Produces tools and weapons, and supplies metal fittings for Machinery."],
+    ["Blacksmithing",3,4,1,"Tools & weapons","Make tools, weapons and fittings. Supply rivets, chain, anchors and propellers to builders."],
     ["Logging",1,3,2,"Logs","Poplar logs unlock at Logging 20. Logging 80 opens Sawmilling and Fletchery. Both can supply Carpentry."],
     ["Sawmilling",2,4,1,"Planks, boards & beams","Spruce boards supply chests and canoes. Sawmilling 80 opens local Boatbuilding without a project."],
-    ["Carpentry",3,5,1,"Furniture & frames","Turn boards or carved parts into different goods. Timber frames supply Machinery, Engineering and Shipbuilding."],
+    ["Carpentry",3,5,1,"Furniture & frames","Supply furniture and frames. The Sawmilling route also produces deck sections, masts and reinforced panels."],
     ["Farming",1,5,2,"Crops","Grow apples from the start and wheat at Farming 20. Apples can supply a cider press. Waterworks improve yields and add watercress and lotus root."],
     ["Milling",2,5,1,"Flour","Turns grain into flour."],
     ["Baking",3,6,1,"Bread","Bake bread to sell on its own or supply a feast."],
@@ -108,16 +108,16 @@
     ["Dairying",2,7,1,"Milk","Drink fresh milk, sell it, or turn it into cheese."],
     ["Cheesemaking",3,8,1,"Cheese · Longer fullness","Cheese keeps players full longer than milk and can go into a feast."],
     ["Textile production",2,6,1,"Wool cloth & linen","Weave wool from sheep or turn flax into linen. Both use one Textile production slot."],
-    ["Tailoring",3,7,1,"Clothing & sails","Make clothing or sails. Either Carpentry route works for a sailing vessel with a purchased timber frame."],
+    ["Tailoring",3,7,1,"Clothing & sails","Make clothing, nets, heavy canvas and sails. Either Carpentry route works for a sailing vessel with a purchased timber frame."],
     ["Butchery",2,8,1,"Meat & hides","Process local livestock and game for meat and hides. The Lodge adds wild goat cuts and wild pheasant portions."],
-    ["Leatherworking",3,9,1,"Leather goods","Any hide works. Only belts and work gloves accept pelts. Builders can buy leather fittings."],
+    ["Leatherworking",3,9,1,"Leather goods","Any hide works. Only belts and work gloves accept pelts. Supply straps, waterproof seals, gaskets and leather fittings."],
     ["Fishing",1,10,1,"Fresh fish","Catch bluegill at Fishing 20. Eat fish raw for 25% of basic dried nourishment, preserve them or raise them in ponds. Fishing 80 opens Aquaculture with Canals and Waterworks."],
     ["Cooking",3,10,1,"Meat & fish dishes","Choose a dish and follow one recipe. The four hearty stews share Cooking 50 and Butchery 80."],
     ["Food preservation",2,10,1,"Preserved food","Dry any one fish at Food preservation 0 after Fishing 80. Lodge items include dried wild goat and smoked pheasant."],
-    ["Alloying",3,3,1,"Steel & alloy parts","Each route opens at 80 in its source skill. One Alloying slot supplies Engineering, Machinery and Shipbuilding."],
+    ["Alloying",3,3,1,"Steel & alloy parts","Each route opens at 80 in its source skill. The Smelting route also produces tubing, pressure plates and marine alloy."],
     ["Deep Mining",2,2,1,"Mountain Mines","Mining 80 and Mountain Mines open ten minerals. The cave route into Alloying opens at Deep Mining 80."],
-    ["Boatbuilding",3,6,1,"Local boats & hulls","Sawmilling 80 opens the route to eight local boats and hulls, including a poplar punt at Boatbuilding 20. No Port needed. Shipbuilding and ocean travel require a Port."],
-    ["Pottery",3,1,1,"Ceramics","Supplies bowls for cooks and storage jars for preserved food."],
+    ["Boatbuilding",3,6,1,"Local boats & hulls","Sawmilling 80 opens the route to eight local boats and hulls plus rudders, keel sections and bulkheads. No Port needed. Shipbuilding and ocean travel require a Port."],
+    ["Pottery",3,1,1,"Ceramics & glass","Make bowls and storage jars. Fire building stone into glass panels and reinforced glass for builders."],
     ["Fletchery",2,3,1,"Wooden goods & sets","Each set requires a specific wood. Fletchery 80 opens Carpentry. A shipbuilder with Carpentry 70 can fit a purchased timber frame."],
     ["Machinery",4,4,1,"Windmills · University","The University opens Machinery. A grade 2 windmill takes seven builder skills with traded parts. Choose learned blueprints in the preview."],
     ["Hunting",1,9,1,"Game & fowl","Wild quail unlock at Hunting 20. The Lodge adds wild goat and wild pheasant encounters to the existing trades."],
@@ -146,9 +146,9 @@
   const provisions=[...oceanPath,29];
   const suppliers=new Map([
     [31,[[19,'Meat or fish dish'],[10,'Bread'],[13,'Cheese'],[33,'Seafood feast · Ocean catch']]],
-    [30,[[2,'Stone foundation'],[7,'Timber frame'],[21,'Structural steel']]],
+    [30,[[2,'Reinforced foundation'],[7,'Timber frame'],[21,'Structural steel']]],
     [26,[[21,'Structural steel'],[4,'Metal fittings'],[7,'Timber frame']]],
-    [29,[[21,'Metalwork · Submarine 90'],[7,'Sailing vessel · 70'],[23,'Submarine · Required route 100'],[15,'Sailing vessel · Required route 80'],[17,'Fittings · Tradable'],[33,'Submarine · Personal skill 80']]],
+    [29,[[21,'Metalwork · Submarine 90'],[7,'Sailing vessel · 70'],[23,'Submarine · Required route 100'],[15,'Sailing vessel · Required route 80'],[17,'Seals and fittings · Tradable'],[33,'Submarine · Personal skill 80']]],
     [19,[[20,'Preserved game, fowl & fish'],[16,'Fresh meat']]],
     [28,[[27,'Game & fowl']]]
   ]);
@@ -156,7 +156,8 @@
   const shipsVia=via=>products[9].flatMap(cloth=>products[10].map(leather=>[...new Set([...boatPath,7,...cloth,...leather,0,via,21,29])]));
   const ordinaryShips=shipsVia(3),caveShips=shipsVia(22),ships=[...ordinaryShips,...caveShips];
   const submarineCore=[3,22].map(via=>[...boatPath,0,via,21,...oceanPath,29]);
-  const submarines=submarineCore.flatMap(path=>products[10].map(leather=>[...path,...leather]));
+  const subMetalGlass=[...submarineCore[0],4,1,24];
+  const submarines=products[10].map(leather=>[...subMetalGlass,...leather]);
   const sailCore=products[9].flatMap(cloth=>products[6].map(wood=>[...wood,...cloth,29]));
   const tiers=['Gather & Grow','Process & Craft','Make & Finish','Mastery'];
   const masteryEdges=[30,26,29,31].flatMap(id=>suppliers.get(id).map(([from])=>[from,id]));
@@ -324,7 +325,7 @@
       sorted.forEach(id=>drawSkill(id,defs[id][1],...pos(id)));
       for(const edge of treeEdges)if(nodes.has(edge[0])&&nodes.has(edge[1]))edges.push(edge);
     }
-    get('#rbt-key').textContent=base?'27 skills before construction. Boatbuilding is local. The University opens Engineering, Machinery and Culinary. The Port opens Shipbuilding.':'30 skills · 4 Masteries with no slots. I · Prosperity and II · Discovery classify recipes. Either can come first.';
+    get('#rbt-key').textContent=base?'27 skills before construction. Boatbuilding is local. The University opens Engineering, Machinery and Culinary. The Port opens Shipbuilding.':'30 skills · 4 Masteries with no slots. Select a branch for additional component suppliers. I · Prosperity and II · Discovery classify recipes. Either can come first.';
   }
   function drawMastery(){
     if(small){
@@ -335,7 +336,7 @@
       for(const [id,[row,span]] of masteryRows)drawSkill(id,defs[id][1],row,span);
       for(const [a,b] of treeEdges)if(nodes.has(a)&&nodes.has(b))edges.push([a,b]);
     }
-    get('#rbt-key').textContent='Trained slots · Windmill 7 with traded parts or 12 from scratch · Advanced machine 8 · Sailing vessel 12–13 · Submarine 12, or 9 with traded fittings · Feast 8–9 · Seafood feast 9 · Voyage provisions 3';
+    get('#rbt-key').textContent='Trained slots · Windmill 7 with traded parts or 12 from scratch · Advanced machine 8 · Sailing vessel 12–13 · Submarine 9 with traded parts, 12 with traded seals and gaskets, 15 from scratch · Feast 8–9 · Seafood feast 9 · Voyage provisions 3';
   }
   function drawBranch(id){
     const before=precursor(id).map(a=>[a,material(a,id)]);
@@ -344,6 +345,10 @@
     
 
     const isMaster=defs[id][1]===4;
+    for(const [a,b,label] of [[4,29,'Propellers and anchors'],[24,29,'Glass panels and reinforced glass'],[4,30,'Rivets and chain'],[17,30,'Gaskets and waterproof seals']]){
+      if(id===b)before.push([a,label+' · Tradable']);
+      if(id===a)after.push([b,label+' · Tradable']);
+    }
     function paired(list,incoming,start,alias){
       const col=incoming?2:1;
       const key=alias||id;
@@ -367,7 +372,7 @@
       paired(after,false,2);
     }
     const gate=projectOf(id);
-    const qualifier=({8:'Waterworks add crops and improve yields.',27:'The Lodge adds wild goat and wild pheasant recipes.',28:'The Lodge adds two live captures.',21:'One score covers both routes. The cave route requires Mountain Mines.',25:'All 12 outputs share one score.',22:'Mountain caves contain ten minerals.',26:'M10-2 converts a grain mill. Build with Blacksmithing 90, Alloying 70 and Carpentry 70. Operate with Milling 90.',29:'Sailing vessel · Tailoring 80 and Carpentry 70 via Tailoring. Submarine · Boatbuilding 100, Deep-sea fishing 80 and Alloying 90 via Boatbuilding.',31:'Use a cooked dish or an ocean catch alongside bread and cheese.',33:'Training Aquaculture requires Canals and Waterworks. Submarine builders must know Deep-sea fishing.'})[id]||'';
+    const qualifier=({8:'Waterworks add crops and improve yields.',27:'The Lodge adds wild goat and wild pheasant recipes.',28:'The Lodge adds two live captures.',21:'One score covers both routes. The cave route requires Mountain Mines.',25:'All 12 outputs share one score.',22:'Mountain caves contain ten minerals.',26:'M10-2 converts a grain mill. Build with Blacksmithing 90, Alloying 70 and Carpentry 70. Operate with Milling 90.',29:'Supplier trades do not grant a route. Sailing vessel · Tailoring 80 and Carpentry 70 via Tailoring. Submarine · Boatbuilding 100, Deep-sea fishing 80 and Alloying 90 via Boatbuilding.',31:'Use a cooked dish or an ocean catch alongside bread and cheese.',33:'Training Aquaculture requires Canals and Waterworks. Submarine builders must know Deep-sea fishing.'})[id]||'';
     const trade=gate?'Village project · '+gate+'. ':'';
     const type=isMaster?'Mastery uses no slots. Each recipe requires its own unlock and current scores.':defs[id][1]===1?'Available from the start.':'Each training route opens at 80 in its previous skill.';
     get('#rbt-key').textContent=trade+type+(qualifier?' '+qualifier:'');
@@ -513,7 +518,7 @@
     const sea=ordinaryShips.some(complete)?' · Sailing vessel with Port':caveShips.some(complete)?' · Sailing vessel with Port and Mountain Mines':sailCore.some(complete)?' · Sailing vessel with Port and traded parts':complete(boatPath)?' · Local boats':'';
     const machines=(complete(engineering)?' · Advanced machine with University':'')+(complete(windmill)?' · Windmill builder with University':'');
     const feast=feasts.some(complete)?' · Standard feast with University':'';
-    const extra=(complete(seafoodFeast)?' · Seafood feast with University, Port and Waterworks':'')+(complete(provisions)?' · Voyage provisions with Port and Waterworks':'')+(submarines.some(complete)?' · Submarine II with Port and Waterworks':submarineCore.some(complete)?' · Submarine II with Port, Waterworks and traded fittings':'');
+    const extra=(complete(seafoodFeast)?' · Seafood feast with University, Port and Waterworks':'')+(complete(provisions)?' · Voyage provisions with Port and Waterworks':'')+(submarines.some(complete)?' · Submarine II from scratch with Port and Waterworks':complete(subMetalGlass)?' · Submarine II with Port, Waterworks and traded seals and gaskets':submarineCore.some(complete)?' · Submarine II with Port, Waterworks and traded parts':'');
     get('#rbt-finished').textContent=done+' of '+products.length+' starter chains covered · '+projectCount+' project '+(projectCount===1?'skill':'skills')+feast+sea+machines+extra;
     const meter=get('.progress');
     meter.setAttribute('aria-valuenow',Math.min(cap,trained));
