@@ -49,10 +49,10 @@ for(let z of list){
  if(z.id)byCode.set(z.id,z);
  uses.set(z.n,[]);
  if(z.pond){addRel(z.n,z.pond[0]);addRel(z.pond[0],z.n);addRel('Wheat',z.n)}
- if(z.bed){addRel(z.n,'Carp and watercress');addRel('Carp and watercress',z.n)}
+ if(z.bed){addRel(z.n,'Carp and water spinach');addRel('Carp and water spinach',z.n)}
  if(z.keeper){addRel(z.n,z.keeper);addRel(z.keeper,z.n)}
 }
-map.get('Basic dried fish').v.forEach(([n],i)=>dry.set(n,i));
+map.get('Basic dried fish')?.v.forEach(([n],i)=>dry.set(n,i));
 const norm=n=>dry.has(n)?'Basic dried fish':alias.get(n)||n;
 function variantsFor(z){return z.v?z.v.map(x=>x[1]):z.pick?z.pick.map(a=>a.map(k=>[k,1])):[z.a||[]]}
 function idx(z){return variants[z.n]||0}
@@ -128,7 +128,7 @@ function pager(parent,i,c,change){
  let row=div(undefined,'edge');row.append(prev,muted((i+1)+' / '+c),next);parent.append(row)
 }
 function price(z){
- if(z.by)return '1 MU · byproduct';
+ if(z.by)return mu(z.p)+' · shared output';
  if(z.t===4)return z.value?mu(z.v?z.v[idx(z)][2]:z.value)+' in parts':'Player trade';
  if(z.fee)return mu(z.fee)+' contribution';
  let p=z.v?.[idx(z)]?.[2]??z.p;
@@ -181,7 +181,7 @@ function skillPaths(z){
   return ['Earned route · '+(z.via==='Any'?'Any Shipbuilding route':z.via),...Object.entries(z.req).map(([s,v])=>s+' '+v)]
  }
  if(!z.r)return [requirement(z)];
- const prev={'Smelting':'Mining','Stoneworking':'Mining','Sawmilling':'Logging','Fletchery':'Logging','Food preservation':'Fishing or Hunting','Butchery':'Animal husbandry or Hunting','Milling':'Farming','Dairying':'Animal husbandry','Textile production':'Farming or Animal husbandry','Aquaculture':'Fishing','Deep Mining':'Mining'};
+ const prev={'Smelting':'Mining','Stoneworking':'Mining','Sawmilling':'Logging','Fletchery':'Logging','Food preservation':'Fishing or Hunting','Butchery':'Animal husbandry or Hunting','Milling':'Farming','Dairying':'Animal husbandry','Textile production':'Farming or Animal husbandry','Aquaculture':'Fishing','Cartography':'Fishing or Hunting','Deep Mining':'Mining'};
  let chain=[z.r+' '+z.w,z.s+' '+z.u];if(z.t===3&&prev[z.r])chain.unshift(prev[z.r]+' 80');return chain
 }
 function details(z){
@@ -224,7 +224,7 @@ function details(z){
  if(z.pond)related.append(btn('Wheat feed',()=>go('Wheat')));
  if(z.s==='Farming'&&!z.f&&z.n!=='Apples')r.append(sub('Collect the replacement seed with the crop. The village also sells seeds for unlocked crops.'));
  if(z.g==='h'&&z.s==='Aquaculture')r.append(sub('Stock the pond, feed once and collect by hand.'));
- if(z.n==='Carp and watercress')r.append(sub('Bed harvest · Carp and watercress use their ordinary sale prices.'));
+ if(z.n==='Carp and water spinach')r.append(sub('Bed harvest · Carp and water spinach use their ordinary sale prices.'));
  if(z.g==='p'&&z.s==='Town Hall'){
   let k={'Port':'Harbor crane','University':'Advanced machine','Canals and Waterworks':'Canal sluice','Mountain Mines':'Mine lift','Bridge':'Bridge reinforcement'}[z.n];if(k)related.append(muted('After opening'),btn(k,()=>go(k)))
  }
@@ -311,7 +311,7 @@ function plan(){
  let box=get('supplies');box.replaceChildren();const z=current;
  const traded=new Set(),items=new Map(),steps=new Map(),village=new Set(),toTrain=new Map(),possible=new Set();
  let names=new Set();
- const prior={'Smelting':'Mining','Stoneworking':'Mining','Sawmilling':'Logging','Fletchery':'Logging','Food preservation':'Fishing','Butchery':'Animal husbandry','Milling':'Farming','Dairying':'Animal husbandry','Textile production':'Farming','Aquaculture':'Fishing','Deep Mining':'Mining'};
+ const prior={'Smelting':'Mining','Stoneworking':'Mining','Sawmilling':'Logging','Fletchery':'Logging','Food preservation':'Fishing','Butchery':'Animal husbandry','Milling':'Farming','Dairying':'Animal husbandry','Textile production':'Farming','Aquaculture':'Fishing','Cartography':'Fishing','Deep Mining':'Mining'};
  let choices={'Alloying':'Smelting','Carpentry':'Sawmilling','Boatbuilding':'Sawmilling','Blacksmithing':'Smelting','Masonry':'Stoneworking','Pottery':'Stoneworking','Leatherworking':'Butchery','Tailoring':'Textile production','Deep-sea fishing':'Aquaculture','Baking':'Milling','Cooking':'Butchery','Cheesemaking':'Dairying'};
  const train=(a,b)=>toTrain.set(a,Math.max(toTrain.get(a)||0,b));
  function walk(n,mult,route){
