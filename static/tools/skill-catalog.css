@@ -1,0 +1,37 @@
+/* Independent catalog controls; the full-width skill button remains the wire face. */
+#rb-village-crafts{position:relative}
+#rb-village-crafts .rbt-port{position:relative}
+#rb-village-crafts .rbt-port>.viz-tile{padding-inline-start:3px;padding-inline-end:24px}
+#rb-village-crafts .rbt-catalog-icon{position:absolute;top:50%;right:3px;transform:translateY(-50%);display:grid;place-items:center;width:20px;height:25px;border:1px solid transparent;border-radius:5px;padding:3px;background:transparent;color:var(--muted-foreground);line-height:1}
+#rb-village-crafts .rbt-port>.viz-tile[aria-pressed=true]+.rbt-catalog-icon{color:var(--on)}
+#rb-village-crafts .rbt-catalog-icon:hover,#rb-village-crafts .rbt-catalog-icon:focus-visible,#rb-village-crafts .rbt-catalog-icon[aria-expanded=true]{background:var(--popover);color:var(--viz-series-1);border-color:var(--viz-series-1)}
+#rb-village-crafts .rbt-catalog-icon svg{width:16px;height:16px;pointer-events:none}
+#rb-village-crafts .rbt-catalog{background:var(--popover);border:1px solid var(--border);border-radius:9px;min-width:0;overflow:hidden;display:flex;flex-direction:column;gap:0}
+#rb-village-crafts .rbt-catalog-pop{position:absolute;z-index:20;width:min(315px,100%);box-shadow:0 8px 24px #0005}
+#rb-village-crafts .rbt-catalog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.5em;padding:.8em 1em;border-bottom:1px solid var(--border)}
+#rb-village-crafts .rbt-catalog-head h3{margin:0;font-size:1.1em}
+#rb-village-crafts .rbt-catalog-close{padding:.15em .5em;background:transparent;border:1px solid transparent;color:var(--muted-foreground);border-radius:5px;line-height:1.25;font-size:1.2em}
+#rb-village-crafts .rbt-catalog-close:hover,#rb-village-crafts .rbt-catalog-close:focus-visible{border-color:var(--viz-series-1);color:var(--foreground)}
+#rb-village-crafts .rbt-catalog-list{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 .9em}
+#rb-village-crafts .rbt-catalog-pop .rbt-catalog-list{max-height:240px}
+#rb-village-crafts .rbt-catalog-row{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:.65em;align-items:start;padding:.57em 0;border-bottom:1px solid var(--border)}
+#rb-village-crafts .rbt-catalog-row:last-child{border-bottom:0}
+#rb-village-crafts .rbt-catalog-level{background:var(--muted);color:var(--viz-series-1);border:1px solid var(--border);border-radius:5px;font-weight:600;font-size:.85em;text-align:center;padding:.2em .15em}
+#rb-village-crafts .rbt-catalog-name{font-weight:500}
+#rb-village-crafts .rbt-catalog-footer{border-top:1px solid var(--border);padding:.7em .9em;display:flex;gap:.6em;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#rb-village-crafts .rbt-catalog-open{white-space:normal;flex:1;color:var(--viz-series-1)}
+#rb-village-crafts .rbt-catalog-full{scroll-margin:1em}
+#rb-village-crafts .rbt-catalog-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,11em);gap:.7em;padding:.8em 1em;border-bottom:1px solid var(--border)}
+#rb-village-crafts .rbt-catalog-full .rbt-catalog-list{max-height:500px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));column-gap:1.35em}
+#rb-village-crafts .rbt-catalog-full .rbt-catalog-row{border-bottom:1px solid var(--border)}
+#rb-village-crafts .rbt-catalog-meta{display:grid;gap:.2em;margin:.25em 0}
+#rb-village-crafts .rbt-catalog-detail{margin:.35em 0}
+#rb-village-crafts .rbt-catalog-detail summary{font-size:.9em;cursor:pointer}
+#rb-village-crafts .rbt-catalog-variant{padding:.35em 0;border-bottom:1px solid var(--border)}
+#rb-village-crafts .rbt-catalog-link{color:var(--viz-series-1);text-decoration:underline;font-size:.87em;display:inline-block;margin:.25em 0}
+#rb-village-crafts .rbt-catalog-note{padding:.8em 1em}
+#rb-village-crafts .rbt-catalog-empty{padding:.9em 0;color:var(--muted-foreground);grid-column:1/-1}
+#rb-village-crafts .rbt-catalog [hidden]{display:none!important}
+@media(max-width:420px){#rb-village-crafts .rbt-catalog-filters{grid-template-columns:1fr}#rb-village-crafts .rbt-catalog-icon{width:20px;right:2px}}
+
+@media(max-width:370px){#rb-village-crafts .rbt-port>.viz-tile[data-long-label]{font-size:11px}}

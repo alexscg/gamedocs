@@ -94,6 +94,19 @@ const recipes=JSON.parse(read('tools/explorer-catalog.js').split('const explorer
 const byName=new Map(recipes.map(item=>[item.n,item]));
 if(working.length!==614||audit.audit.items.length!==618||audit.entries.length-working.length!==25||audit.audit.downstream.length!==132)issues.add('Incomplete audit');
 if(byName.size!==recipes.length)issues.add('Duplicate explorer entry');
+const skillTree=read('tools/skill-tree.html');
+const skillDefs=JSON.parse(skillTree.split('const defs=')[1].split(/;\s*const paths=/)[0]);
+const skillPreviewNames=new Set(skillDefs.map(d=>d[0]));
+for(const [name] of skillDefs){
+  if(name!=='Navigation'&&!recipes.some(r=>r.s===name))issues.add('Missing skill preview catalog '+name);
+}
+for(const item of working)if(!skillPreviewNames.has(item.skill))issues.add('Working entry has no skill preview '+item.name);
+if(!skillTree.includes('src="./explorer-catalog.js"')||!skillTree.includes('src="./skill-catalog.js"')||
+   !skillTree.includes('href="./skill-catalog.css"')||!skillTree.includes('skillCatalog.add(holder,index)')){
+  issues.add('Skill preview integration is missing');
+}
+read('tools/skill-catalog.js');read('tools/skill-catalog.css');
+
 for(const e of working){
   const r=byName.get(e.name);
   if(!r||r.p!==e.mu||r.u!==e.level)issues.add('Missing or inconsistent working entry '+e.name);
