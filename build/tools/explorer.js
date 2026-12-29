@@ -72,9 +72,7 @@ function match(z,n,choose){
  }
  return pair;
 }
-const requestedItem=new URLSearchParams(location.search).get('item');
-const initial=map.get(requestedItem)||map.get(start);
-let origin='',current=initial,collection='all',page=0,leftPage=0,rightPage=0,goal='',tierView='';const saved={h:'Copper ore',m:'Pressure plate',p:'Bridge'};saved[current.g]=current.n;
+let origin='',current=map.get(start),collection='all',page=0,leftPage=0,rightPage=0,goal='',tierView='';const saved={h:'Copper ore',m:'Pressure plate',p:'Bridge'};saved[current.g]=start;
 function setChoice(z,n){if(dry.has(n))variants[z.n]=dry.get(n)}
 function go(n,from,returning=false){
  let z=map.get(norm(n));if(!z)return;
@@ -145,41 +143,34 @@ function requirement(z){
  return z.s+(z.u!=null?' '+z.u:'')
 }
 function wire(){
- const svg=get('line'),area=get('chart');svg.replaceChildren();
- if(!area.clientWidth)return;
- const vertical=root.clientWidth<=540;
- // Wrapped mobile grids retain their existing single connector.
- for(const col of ['left','right']){
-  const side=get(col),columns=getComputedStyle(side).gridTemplateColumns.trim().split(/\s+/).length;
-  side.classList.toggle('wire-group',vertical&&side.children.length>columns);
- }
- const box=area.getBoundingClientRect(),mid=get('focus').getBoundingClientRect();
+ const svg=get('line'),area=get('chart'),box=area.getBoundingClientRect(),mid=get('focus').getBoundingClientRect();svg.replaceChildren();if(!box.width)return;
  const ns='http://www.w3.org/2000/svg',create=(t,a)=>{let e=document.createElementNS(ns,t);for(let [k,v] of Object.entries(a))e.setAttribute(k,v);return e};
  svg.setAttribute('viewBox','0 0 '+box.width+' '+box.height);
- for(const col of ['left','right']){
-  const side=get(col),nodes=[...side.children],isL=col==='left',group=side.classList.contains('wire-group');
-  for(const [i,e] of nodes.entries()){
-   if(group&&i>0)continue;
-   // Use the visible card boundary; on mobile the boundary includes its caption.
-   const node=(group?side:vertical?e:e.querySelector('button')||e).getBoundingClientRect();
-   const diff=group?0:(i-(nodes.length-1)/2)*Math.min(9,(vertical?mid.width:mid.height)/(nodes.length+1));
-   let x1,y1,x2,y2,dx,dy;
-   if(vertical){
-    const source=isL?node:mid,target=isL?mid:node;
-    x1=source.left+source.width/2-box.left+(isL?0:diff);
-    x2=target.left+target.width/2-box.left+(isL?diff:0);
-    y1=source.bottom-box.top;y2=target.top-box.top-.5;
-    dx=0;dy=(y2-y1)*.52;
-   }else{
-    x1=(isL?node.right:mid.right)-box.left;x2=(isL?mid.left:node.left)-box.left-.5;
-    y1=(isL?node.top+node.height/2:mid.top+mid.height/2+diff)-box.top;
-    y2=(isL?mid.top+mid.height/2+diff:node.top+node.height/2)-box.top;
-    dx=(x2-x1)*.58;dy=0;
-   }
-   const style={stroke:'var(--blue)',fill:'none','stroke-width':1.25,'stroke-linecap':'round',opacity:.77};
-   svg.append(create('path',{...style,'data-side':col,'data-index':i,d:'M '+x1+' '+y1+' C '+(x1+dx)+' '+(y1+dy)+' '+(x2-dx)+' '+(y2-dy)+' '+x2+' '+y2}));
-   svg.append(create('path',{...style,d:vertical?'M '+(x2-3)+' '+(y2-4)+' l 3 4 3 -4':'M '+(x2-4)+' '+(y2-3)+' l 4 3 -4 3'}));
+ let vertical=box.width<=540;
+ for(let col of ['left','right']){
+ let nodes=[...get(col).children],isL=col==='left';
+ for(let [i,e] of nodes.entries()){
+  const node=(e.querySelector('button')||e).getBoundingClientRect();
+  let x1,y1,x2,y2,dx,dy;
+  let diff=(i-(nodes.length-1)/2)*Math.min(9,mid.height/(nodes.length+1));
+  if(vertical){
+   const multi=nodes.length>1&&nodes.some(q=>Math.abs(q.getBoundingClientRect().top-e.getBoundingClientRect().top)>20);
+   if(multi&&i>0)continue;
+   x1=(isL&&!multi?node:mid).left+(isL&&!multi?node:mid).width/2-box.left;
+   x2=(!isL&&!multi?node:mid).left+(!isL&&!multi?node:mid).width/2-box.left;
+   y1=(isL?get(col).getBoundingClientRect().bottom:mid.bottom)-box.top+2;
+   y2=(isL?mid.top:get(col).getBoundingClientRect().top)-box.top-3;
+   dx=0;dy=(y2-y1)*.52
+  }else{
+   x1=(isL?node.right:mid.right)-box.left+2;x2=(isL?mid.left:node.left)-box.left-3;
+   y1=(isL?node.top+node.height/2:mid.top+mid.height/2+diff)-box.top;
+   y2=(isL?mid.top+mid.height/2+diff:node.top+node.height/2)-box.top;
+   dx=(x2-x1)*.58;dy=0
   }
+  let style={stroke:'var(--blue)',fill:'none','stroke-width':1.25,'stroke-linecap':'round',opacity:.77};
+  svg.append(create('path',{...style,d:'M '+x1+' '+y1+' C '+(x1+dx)+' '+(y1+dy)+' '+(x2-dx)+' '+(y2-dy)+' '+x2+' '+y2}));
+  svg.append(create('path',{...style,d:vertical?'M '+(x2-3)+' '+(y2-4)+' l 3 4 3 -4':'M '+(x2-4)+' '+(y2-3)+' l 4 3 -4 3'}))
+ }
  }
 }
 
@@ -275,7 +266,7 @@ function flow(){
   if(!count){
    const text=l?(z.f?'Special forest':z.s==='Animal husbandry'?'Pen and feed':z.s==='Farming'?z.n==='Apples'?'Apple sapling':'Seed and field':z.s==='Foraging'?'Wild patch':z.s==='Deep Mining'?'Mountain caves':z.s==='Deep-sea fishing'?'Open ocean':z.m?.split(' · ')[0]||z.s):
    z.f?'Municipal sale only':z.act==='encounter'?'Keeper or wildlife order':z.g==='p'?'Complete the build':z.t===4?'Use or trade':z.n==='Wild berries'?'Eat for relief':z.n==='Radium'?'Collect or sell':z.n==='Sweet cider'?'Drink or trade':z.g==='h'?'No further recipe · sale or trade':'Use, sell or trade';
-   side.append(div(text,'node endpoint text-small text-muted'))
+   side.append(div(text,'node text-small text-muted'))
   }
   if(c>1)pager(more,offset,c,i=>{if(l)leftPage=i;else rightPage=i;flow()});
   more.hidden=c<=1

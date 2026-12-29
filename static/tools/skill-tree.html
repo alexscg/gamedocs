@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rimebridge skill tree</title><link rel="stylesheet" href="./tools.css"><link rel="stylesheet" href="./skill-catalog.css"><script src="./explorer-catalog.js"></script><script src="./skill-catalog.js"></script><script defer src="./frame.js"></script></head>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rimebridge skill tree</title><link rel="stylesheet" href="./tools.css"><script defer src="./frame.js"></script></head>
 <body><main>
 <div id="rb-village-crafts" role="group" aria-label="Rimebridge skill tree and slot planner">
   <style>
@@ -21,7 +21,6 @@
     #rb-village-crafts .rbt-node{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:calc(var(--font-size-base)*.25);min-width:0;overflow-wrap:anywhere}
     #rb-village-crafts .rbt-caption{text-align:center}
     #rb-village-crafts .rbt-project{font-weight:500}
-    #rb-village-crafts .rbt-source-node{border:1px solid var(--border);border-radius:7px;background:var(--muted);padding:.49em .75em;box-sizing:border-box}
     #rb-village-crafts .rbt-axis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--rbt-lane);text-align:center;font-weight:500}
     #rb-village-crafts .rbt-axis.rbt-duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rbt-twin)}
     #rb-village-crafts .rbt-axis.rbt-pair{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:10%;text-align:left}
@@ -169,7 +168,6 @@
     if(value!==undefined)e.textContent=value;
     return e;
   };
-  const skillCatalog=createRimebridgeSkillCatalog(root,defs,explorerCatalog);
   function put(id,col,row,span=1,wide=1) {
     const n=make('div','rbt-node');
     n.style.gridColumn=col+' / span '+wide;
@@ -182,7 +180,6 @@
     const holder=make('div','rbt-port');
     const control=make('button','btn viz-tile',name);
     control.type='button';
-    if(name.length>15)control.dataset.longLabel='true';
     const index=defs.findIndex(d=>d[0]===name);
     const trace=()=>{
       if(focusSkill!==index){focusSkill=index;queueDraw()}
@@ -205,7 +202,6 @@
       update();
     });
     holder.append(control);
-    skillCatalog.add(holder,index);
     const project=projectOf(defs.findIndex(d=>d[0]===name));
     if(project)control.setAttribute('aria-label',name+(defs[index][1]===4?' · Mastery · zero slots':'')+' · Requires '+project);
     node.append(holder);
@@ -238,7 +234,6 @@
   }
   function sourceLabel(key,col,row,title,sub){
     const n=put(key,col,row);
-    n.classList.add('rbt-source-node');
     n.append(make('span','rbt-mark rbt-aux',title));
     if(sub)n.append(make('span','text-small text-muted rbt-aux',sub));
     return n;
@@ -352,7 +347,6 @@
     let row=1;
     gates.forEach(([project,minimum,skills,benefit,detail],i)=>{
       const key='p'+i,n=put(key,1,row,skills.length+(benefit?1:0));
-      n.classList.add('rbt-source-node');
       n.append(make('span','rbt-project',project),make('span','text-small text-muted',minimum===1?'Eligible first':minimum===2?'Second or later':'Third or later'));
       if(benefit){
         const benefitKey='benefit-'+i;
@@ -371,7 +365,6 @@
     get('#rbt-key').textContent='At midnight EST, projects open and count toward prerequisites. Mines need one open project and the University needs two.';
   }
   function build(){
-    skillCatalog.close();
     area.replaceChildren(svg);
     if(watch)watch.disconnect();
     focusSkill=null;
@@ -410,18 +403,11 @@
   function draw(){
     const w=area.clientWidth,h=area.clientHeight;
     if(!w||!h)return;
-    const coords=new Map(),bounds=area.getBoundingClientRect();
-    // Anchor each wire to the visible node face, not its surrounding grid cell.
-    const scaleX=w/bounds.width,scaleY=h/bounds.height;
+    const coords=new Map();
     for(const [key,n] of nodes){
-      const face=n.port?n.port.querySelector('button'):n;
-      const box=face.getBoundingClientRect();
-      coords.set(key,{
-        y:(box.top+box.height/2-bounds.top)*scaleY,
-        left:(box.left-bounds.left)*scaleX,
-        right:(box.right-bounds.left)*scaleX,
-        height:box.height*scaleY
-      });
+      const face=n.port||n;
+      const y=n.offsetTop+(n.port?face.offsetTop:0)+face.offsetHeight/2;
+      coords.set(key,{y,left:n.offsetLeft,right:n.offsetLeft+n.offsetWidth,height:face.offsetHeight});
     }
     const incoming=new Map(),outgoing=new Map();
     for(const [a,b] of edges){
@@ -438,7 +424,7 @@
     const groups=[];
     for(const [from,to] of edges){
       const a=coords.get(from),b=coords.get(to);
-      const startX=a.right, endX=b.left-.5;
+      const startX=a.right+1, endX=b.left-2;
       const startY=endAt(a,outgoing.get(from),to);
       const endY=endAt(b,incoming.get(to),from);
       const distance=endX-startX;
@@ -522,7 +508,7 @@
     const size=parseFloat(getComputedStyle(root).fontSize)||16;
     const split=w<Math.max(600,38*size);
     if(!inputs.length||split!==small){small=split;build()}
-    else {queueDraw();skillCatalog.reposition()}
+    else queueDraw();
   }
   if(typeof ResizeObserver!=='undefined'){
     watch=new ResizeObserver(queueDraw);
