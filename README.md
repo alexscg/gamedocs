@@ -95,3 +95,17 @@ The audit JSON in static/data supplies the 614 working entries, 618 inventory it
 Before each build, scripts/sync.py updates the item catalog and the embedded simulator data. Keep operator benefits, model lifetimes and interface copy in their respective tool templates. The build uses the Python standard library. Set PYTHON to the interpreter path if necessary. Superseded tables remain in collapsed history sections and are omitted from default search. Design IDs retain their links.
 
 After editing the production data or print sources, install Playwright for Python and its Chromium browser. Run npm run catalogs before npm run verify. Set CHROMIUM if using a system Chromium. The committed PDFs and their manifest let the normal site build verify both print catalogs without installing a browser. The release checks cover approved roles, recipe inputs, gathering probabilities, project gates, planner paths, the checklist and the built search index.
+
+## v1.5.1 · Skill tree connector fix
+
+Keep the original tree and its curved arrows. Project origins use the existing tile styling, and connectors are measured from each visible node face when the layout changes. No skills, requirements or recipes changed.
+
+## v1.5.2 · Explorer connector fix
+
+- Harvest, Manufacturing and Construction explorer arrows now attach to their existing source and destination cards.
+- Responsive diagrams attach to the card or wrapped lane boundary without crossing captions. No changes to recipes, skills, or game rules.
+
+## v1.5.3 · Skill catalog previews
+
+- Separate catalog icons on all 32 skills and four Masteries open a compact preview and an expanded searchable catalog below the tree.
+- Uses the shared generated explorer catalog, preserves skill selections and wires, and opens individual items in the existing explorer. Navigation explicitly has no recipe output.

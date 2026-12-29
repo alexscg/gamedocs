@@ -10,6 +10,7 @@
 #rb-explorer .lane{display:flex;flex-direction:column;align-items:stretch;gap:var(--g);min-width:0}
 #rb-explorer .lane .nodes{display:flex;flex-direction:column;justify-content:center;gap:calc(.75 * var(--u));flex:1;min-width:0}
 #rb-explorer .node{display:grid;grid-template-columns:minmax(0,1fr);gap:calc(.18 * var(--u));text-align:center;position:relative}
+#rb-explorer .endpoint{background:var(--muted);border:1px solid var(--border);border-radius:7px;padding:.6em .75em}
 #rb-explorer .middle{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:var(--g);text-align:center;min-width:0}
 #rb-explorer .focus{background:color-mix(in srgb,var(--blue) 10%,transparent);border:1px solid color-mix(in srgb,var(--blue) 55%,var(--border));padding:var(--u) var(--g);border-radius:var(--u);width:100%;box-sizing:border-box;position:relative}
 #rb-explorer .cap{text-align:center;font-weight:500}
@@ -38,6 +39,10 @@
  #rb-explorer .chart{grid-template-columns:minmax(0,1fr);gap:calc(2.55 * var(--u))}
  #rb-explorer .lane .nodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.25rem),1fr));align-items:center}
  #rb-explorer .lane{gap:calc(.4 * var(--u))}
+ #rb-explorer .lane .wire-group{outline:1px solid var(--border);border-radius:7px}
+ #rb-explorer .nodes:not(.wire-group) .node:not(.endpoint){background:var(--muted);outline:1px solid var(--border);border-radius:7px}
+ #rb-explorer .nodes:not(.wire-group) .node:not(.endpoint)>.btn{border-color:transparent;border-radius:7px 7px 0 0}
+ #rb-explorer .nodes:not(.wire-group) .node:not(.endpoint)>.text-small{padding:0 .25em .25em}
  #rb-explorer .focus{width:min(100%,18rem)}
  #rb-explorer .lane.end .cap{order:2}
  #rb-explorer .lane.end .more{order:3}
