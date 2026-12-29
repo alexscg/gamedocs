@@ -1,13 +1,17 @@
 # Rimebridge · D05 recipe rules and exception register
 
+**D48 · Shipbuilding.** Operator requirements are approved for [S04](#submarine-operator), [S10](#icebreaker-qualifications) and [S11](#offshore-trawler-qualifications). [S01 Sailing vessel](#sailing-vessel-role) is next for review.
+
 **General rule adopted December 22, 2026** · Tiers 1–3  
 **Substitution review complete · 6 of 6 decisions recorded.** EX01–EX03 approved. EX04 and EX06 rejected. EX05 approved under the municipal economy rules. The revised R06 crop and Cooking recipe are approved for playtesting.
 
-## Production audit · December 27, 2026
+## Production audit · Updated December 28, 2026
 
-The working design covers **597 entries and 601 distinct items**. Thirty-one skills have usable entries. Navigation is the 32nd skill and remains a proposal. The 597 include gathering, care, equipment, the combined carp bed and its separately indexed plant. They exclude 25 deferred papers and one Navigation concept. The eleven ordinary pond cycles are linked to stock rather than counted as eleven additional species.
+The working design covers **614 entries and 618 distinct items**. Of the 32 skills, 31 have production entries. The seventh Tier 1 skill, Navigation, trains through active exploration. The catalog includes gathering, care, equipment, the combined carp bed and its separately indexed plant. It excludes 25 deferred papers and the 13 eliminated route recipes. The eleven ordinary pond cycles link to existing adult species.
 
-The audit applies the existing rules and marks new design choices as trials. Historical comparisons below retain their original inputs and prices. The interactive review and its JSON include every named source and destination, each conditional construction slot, all 132 downstream bill variants and the two remaining review topics. This is a design check. Live demand and progression speeds need playtesting.
+**Review policy · December 28, 2026.** Apply established rules to resources, recipes, progression and balance in both directions across Tiers 1–3. Bring forward only an exception, a conflict between rules or a question the rules leave unanswered.
+
+Trace the effects upstream and downstream whenever a resource or recipe changes. Record routine corrections in the register. Preserve explicit design decisions and distinguish playtest values from open rules. The interactive catalog includes the sources, consumers, conditional construction slots and all 132 downstream bills. Actual demand and progression speed still need playtesting.
 
 | Tier | Skill | Working entries | Distinct items | Held or concept | Finding |
 | --- | --- | --- | --- | --- | --- |
@@ -15,38 +19,44 @@ The audit applies the existing rules and marks new design choices as trials. His
 | 1 | Farming | 14 | 14 | 0 | One orchard and 13 fields. Distinguish seed return, watering and zero, one or two fertilizer visits. Keep Watercress and Water spinach separate. |
 | 1 | Fishing | 11 | 11 | 0 | 11 local catches. Wild and pond adults match within a species under EX02. |
 | 1 | Hunting | 13 | 13 | 0 | Partridge fills Hunting 10. All eleven unlocks have an animal. G01 adds no live capture. G02 keeps two species each at 50 and 80. Goose and Moose remain available before the Expedition Lodge. The Lodge adds Wild goat and Wild pheasant. |
-| 1 | Logging | 10 | 10 | 0 | Keep all ten named logs. Poplar gains two tool bills and Cedar supplies a second use for Carved trim. |
-| 1 | Mining | 10 | 10 | 0 | A rock type changes the odds. Each ore remains its own material. |
+| 1 | Logging | 11 | 11 | 0 | Eleven named logs. Poplar now opens at 10 and Aspen at 20. Cedar still supplies a second use for Carved trim. |
+| 1 | Mining | 11 | 11 | 0 | Eleven resources. Lead ore opens on Rocky deposits at 10. Keep Tin at 20 and the later ore levels unchanged. |
+| 1 | Navigation | 0 | 0 | 0 | Exploration skill. Start with NPC tasks or deliberate wayfinding at 0. Maps improve training. No manufactured output or Cartography prerequisite. |
 | 2 | Aquaculture | 13 | 12 | 0 | 11 stock recipes and pond harvests. The carp and Water spinach bed is separate. |
 | 2 | Butchery | 24 | 28 | 0 | 21 animal batches and three vellums. Ten batches supply EX01 hides. Only rabbit yields Rabbit Pelt. No extra payment for joint products. |
-| 2 | Cartography | 13 | 13 | 0 | 13 fixed trial bills. The 13 sheets all have different consumers. No ink or setup. Broader parent routes require review. |
+| 2 | Cartography | 22 | 22 | 0 | Local at 0. Four families at 20, 40, 60, 80 and 100. Expedition remains at 100 with its effect open. Train one shared score through any qualifying path. |
 | 2 | Catching | 17 | 17 | 0 | Nine live captures have wildlife orders. Only live wild quail, goats and pheasants start pens. Eight special finds remain sale-only. |
 | 2 | Dairying | 6 | 6 | 0 | Use the specified herd and care count. Keep milk types distinct. |
 | 2 | Deep Mining | 10 | 10 | 0 | Ten distinct minerals. Radium remains a sale or collection item. |
-| 2 | Fletchery | 37 | 37 | 6 | Poplar supplies two level 20 tools. Four bark papers supply exact maps. Six sheet proposals remain on hold. |
+| 2 | Fletchery | 38 | 38 | 6 | Two Poplar tools at 10. The Aspen sculling oar at 20 supplies the Aspen skiff. Four map sheets and six held drafts. |
 | 2 | Food preservation | 46 | 46 | 19 | 22 fish foods, 13 game foods, eight forest sales and three approved fishskin parchments. The remaining 19 sheet drafts are on hold. |
 | 2 | Milling | 8 | 8 | 0 | Keep all eight crop-specific milling recipes. |
-| 2 | Sawmilling | 8 | 8 | 0 | Each board or beam keeps its named log. |
-| 2 | Smelting | 10 | 10 | 0 | Nine named ingots, three precious metal commissions and one exact nine-ore Legendary Alloy. Keep both Mining checks at 90 and 100 for Titanium and Tungsten. |
+| 2 | Sawmilling | 9 | 9 | 0 | Poplar boards at 10, Aspen boards at 20. Each uses a single matching log. |
+| 2 | Smelting | 11 | 11 | 0 | Lead ingot at 10. Each of the ten surface ores has a distinct ingot recipe and contributes one unit to Legendary Alloy at 100. |
 | 2 | Stoneworking | 23 | 24 | 0 | Pestle and clay split one batch. The pestle now supplies a kitchen set. Fertilizer counts by field cycle. |
 | 2 | Textile production | 26 | 26 | 0 | Six plant and six animal textiles. Flax, Hemp and Cotton supply exact sheets. Eight forest plants are sale-only. |
 | 3 | Alloying | 17 | 17 | 0 | Both cave starter products now supply commissions. Keep separate S01 and S04 metal bills. |
 | 3 | Baking | 8 | 8 | 0 | Keep all eight grain-specific baked products. |
-| 3 | Blacksmithing | 51 | 51 | 0 | Two tool connectors need the exact belt. Three new decorative commissions use precious ingots and two cave alloys. |
-| 3 | Boatbuilding | 11 | 11 | 0 | Retain fixed hull and timber inputs. Textile choices enter later during assembly. |
-| 3 | Carpentry | 45 | 45 | 0 | Cedar-trimmed chest uses a Spruce chest and Carved trim. No new storage bonus. |
+| 3 | Blacksmithing | 52 | 52 | 0 | Lead plumb bob at 10. Keep both belt connectors and all three precious metal commissions. |
+| 3 | Boatbuilding | 12 | 12 | 0 | Punt at 10 with two Poplar boards. Aspen skiff at 20 with two Aspen boards and one Aspen sculling oar. |
+| 3 | Carpentry | 46 | 46 | 0 | Poplar crate at 10, Aspen bench at 20. Two matching boards each. Keep the Cedar-trimmed chest separate. |
 | 3 | Cheesemaking | 6 | 6 | 0 | Keep the listed milk or cream and quantities for each cheese. |
 | 3 | Cooking | 73 | 73 | 0 | 30 fish dishes, 30 fresh-meat dishes and 13 preserved-game dishes. N12 adds five fixed recipes. Both routes now cover Cooking 0 through 100 in ten-level steps. |
 | 3 | Deep-sea fishing | 11 | 11 | 0 | 11 ocean catches. No pond routes for these species. |
 | 3 | Leatherworking | 22 | 22 | 0 | Use each assigned type. Only the Medium Hide belt is a connector. Rabbit Pelt has three distinct recipes. |
 | 3 | Masonry | 8 | 8 | 0 | Retain each structural bill and quantity. |
-| 3 | Navigation | 0 | 0 | 1 | D53 is inactive. The review contains 13 fixed candidate bills. No route benefit is enabled. |
 | 3 | Pottery | 14 | 14 | 0 | Add a household Mortar and pestle from one Bowl and one Stone pestle. Charge each finished input once. |
 | 3 | Tailoring | 21 | 21 | 0 | All seven affected Tailoring recipes are approved. The pond seine uses Hemp cord. Two garments use cotton. Four sail recipes use one fixed fabric each. EX03 applies to finished parts only. |
 
+### Required review when a resource unlock changes
+
+**Adopted under D53D-3.** Trace the resource through every direct and indirect recipe, tool, construction requirement, map and equipment bill. Check the new skill progression for gaps and duplicates. Review each affected score on its own merits. Record the reason for any intentional difference. A downstream recipe can have its own skill requirement.
+
+Recalculate P01 from the source outward using each recipe’s own unlock. Keep quantities and fractional prices exact. Check prerequisites, D35 grade weights, D43B practice, uses and operator access, map odds and yields, and D42B parts and cash after credit. Validate the register, catalog and interactive comparisons together. The Audit tab lists linked recipes, checks the current scores against the last reviewed snapshot and flags changed levels for a consistency check.
+
 ### Tier 1 · Sources and care
 
-All 69 resources have at least one destination. An adult care allocation, a live encounter and a consumed ingredient have different meanings. Keep ordinary level 0 to 20 jumps where established. G01 assigns Partridge to Salted partridge only.
+All 71 resources have at least one destination. An adult care allocation, a live encounter and a consumed ingredient have different meanings. All four gathering skills now have resources at 0, 10 and 20. G01 assigns Partridge to Salted partridge only.
 
 The 13 fields specify a matching seed, one returned seed and the exact waits, watering and fertilizer counts. Each tree starts with a sapling and returns one replacement after its fifth pick. The eleven pen schedules account for the ration once. Each occupied place produces a young animal or a single allocation for a named dairy or wool recipe. Only Live wild quail, Live wild goat and Live wild pheasant start the corresponding pens. All nine live catches have wildlife orders.
 
@@ -54,9 +64,9 @@ The 13 fields specify a matching seed, one returned seed and the exact waits, wa
 
 R07 adds one Wheat to one stock per pond harvest. Keep Fishing 80 to raise purchased stock, even at Aquaculture 90 and 100. Making the advanced stock yourself still needs Fishing 90 or 100. Preserve exact fractional yields. Count the carp bed and its plant once.
 
-Keep 32 D40B finds sale-only and Radium available for collection or sale. The 35 preserved foods each supply at least one Cooking dish. D52C and D52E below use thirteen distinct sheets with thirteen exact map bills. A sheet has no food value.
+Keep 32 D40B finds sale-only and Radium available for collection or sale. The 35 preserved foods each supply at least one Cooking dish. D52C and D52E below use thirteen distinct sheets in 22 exact map recipes. A sheet has no food value.
 
-Use the EX01 table below for all twenty direct hide assignments outside vellum. Sixteen became fixed trial bills in this pass. The three pelt recipes specify Rabbit Pelt. The five tool connectors and ten machinery connectors all require the finished Hide leather belt. For a first D43B test, pooled hides use the earliest Butchery score for their type, 30, 50 or 80. The qualifying cut itself retains its own practice. This avoids paying different practice on indistinguishable traded stacks.
+Use the EX01 table for the 20 direct hide assignments outside vellum. All three pelt recipes specify Rabbit Pelt. The five tool connectors and ten machinery connectors require the finished Hide leather belt. Apply the approved [practice level of each hide type](#practice-from-pooled-hides).
 
 ### Tier 3 · New destinations and revised tools
 
@@ -70,33 +80,33 @@ These five new fixed recipes supply kitchen goods, storage and decorative commis
 | Blacksmithing 70 | Smelting 80 | Platinum seal | 1 × Platinum ingot + 1 × Alloy blank | 42 | 50.4 | 122.2 |
 | Carpentry 80 | Sawmilling 80 | Cedar-trimmed chest | 1 × Spruce chest + 1 × Carved trim | 28 | 38.4 | 94.1 |
 
-The two level 20 Fletchery tools now require Poplar, which unlocks at Logging 20. They previously required Birch from Logging 30. The pottery loop uses pliable copper. Each tool has one current bill. Operator scores, base uses and work pay stay fixed.
+The two Poplar tools now require Fletchery 10. Poplar logs require Logging 10. They previously required Birch from Logging 30. The pottery loop uses pliable copper. Each tool has one current bill. Operator scores and base uses stay fixed. Each level 10 tool earns 1.65 MU for the work.
 
-| Tool | Former input | New bill | Prior MU | Trial MU | Normal uses |
+| Tool | Former input | New bill | Prior MU | Current MU | Normal uses |
 | --- | --- | --- | --- | --- | --- |
-| Wooden caulking mallet | Birch logs | 1 × Poplar logs | 5.2 | 4.2 | 70 |
-| Mason’s wooden float | Birch logs | 1 × Poplar logs | 5.2 | 4.2 | 120 |
+| Wooden caulking mallet | Birch logs | 1 × Poplar logs | 5.2 | 3.15 | 70 |
+| Mason’s wooden float | Birch logs | 1 × Poplar logs | 5.2 | 3.15 | 120 |
 | Wire trimming loop | Iron ingot | 1 × Copper ingot + 1 × Handle blank | 55.7 | 61.1 | 500 |
 
 ### Coverage and concentrations
 
-326 items have a linked consumer or cycle. The other 275 have an explicit end use. A finished garment, local boat, meal or specimen does not need an invented crafting step. Counts below compare distinct direct entries with all named consumers including other designs and care cycles. Two variants of a single design count once. Counts do not predict player demand.
+331 items have a linked consumer or cycle. The other 287 have an explicit end use. A finished garment, local boat, meal or specimen does not need an invented crafting step. Counts below compare distinct direct entries with all named consumers including other designs and care cycles. Two variants of a single design count once. Counts do not predict player demand.
 
 | Input | Tier 1–3 entries | All destinations | Action or reason |
 | --- | --- | --- | --- |
 | Iron ingot | 37 | 37 | Core fasteners, cutting edges and beams. Moved the pottery loop to Copper. |
 | Pine logs | 16 | 16 | Only level 0 wood. Preserve access to early equipment. |
-| Poplar logs | 3 | 3 | Two level 20 wooden tools now use Poplar. |
+| Poplar logs | 3 | 3 | Two Fletchery tools and Poplar boards open at 10. |
 | Birch logs | 8 | 8 | Reserve for level 30 designs. |
 | Stone | 15 | 31 | Includes clay production and project contributions. Count each shared batch once. |
 | Carved trim | 2 | 2 | The Cedar branch now serves two Carpentry bills. |
-| Hemp cord | 4 | 29 | 22 machine designs account for 4,270 units at original quantities. Port takes 280 more. |
+| Hemp cord | 4 | 29 | 22 machines require 3,966 units after Option A, down from 4,270. The Port still takes 280. |
 | Light Hide | 6 | 6 | Sheep, goats and wild goats. Traded Light Hide works without the Lodge. |
 | Medium Hide | 11 | 11 | Ten machines take 835 belts. Five tools take one apiece. Count only a direct raw hide where explicitly required. |
 | Heavy Hide | 6 | 6 | Four registered sources. No conversion to lighter hides. |
 | Wheat | 2 | 13 | Ordinary pond cycles and the separate carp bed take one each. These are alternative harvests. |
 
-All 623 input lines resolve. All 494 standard timed rows reconcile at the relevant tier premium. The 69 Tier 1 values, 32 forest offers, combined bed and plant use their own checks. Each of the 31 equipment families has a Level 2 through Level 5 tool. All 73 Cooking bills differ and both routes cover each ten-point unlock. The 11 ordinary harvest cycles reconcile separately. Recheck player time, sourcing and grade behavior in the prototype.
+All 640 input lines resolve. All 509 standard timed rows reconcile at the relevant tier premium. The 71 Tier 1 values, 32 forest offers, combined bed and plant use their own checks. Each of the 31 equipment families has a Level 2 through Level 5 tool. All 73 Cooking bills differ and both routes cover each ten-point unlock. The 11 ordinary harvest cycles reconcile separately. Recheck player time, sourcing and grade behavior in the prototype.
 
 ### Downstream changes
 
@@ -111,11 +121,15 @@ Where a retired textile was named, use the specific successor. No automatic subs
 | S11 | Fixed | 75085.2 | 75405.2 | 320 |
 | Port | Fixed | 35000 | 37240 | 2240 |
 
-### Review 1 · Machinery quantities
+### Review 1 · Machinery quantities · Option A approved December 28, 2026
 
-Apply the 27 proposed quantity corrections as a group. Keep all named parts, fixed belt and sail counts, Legendary Alloy quantities, predecessor credits, fees and grade totals. The alternative of retaining every quantity raises investment or breaks the 50/50 split. The largest adjustment to a single quantity is 14.9%. Machine demand for Hemp cord falls from 4,270 to 3,966 for one of each design. These are calculated proposals, separate from the approved quantities. First credit the entire named predecessor. The proposed parts column then equals the cash fee. No predecessor is included as new parts. The other 48 designs already reconcile.
+The table records the 27 original Option A approvals, with 48 bills unchanged at that time. The 134 adjustments retained the named parts and the original belt, sail and alloy counts. Hemp cord fell from 4,270 to 3,966 units. For the current Grade 3 quantities apply D53D-4 below. The approved D53D-5 bills include the combined effect of Poplar and Legendary Alloy on M03-3.
 
-| ID | Machine | Parts at original counts MU | Proposed parts MU | Fee MU | Proposed count changes |
+Credit the named predecessor at its full value once. The remaining investment splits equally between new parts and the cash fee. All 75 designs meet this rule. Grade targets remain 50,000, 100,000 and 200,000 MU. The previous parts column uses prices at the time of that approval.
+
+For example, M10-2 credits the Mechanical grain mill at 50,000 MU. Its approved parts cost 25,000 MU, down from 25,360 MU. The 25,000 MU fee brings the total to 100,000 MU. Both windmills still take ten ordinary sails each under EX03.
+
+| ID | Machine | Previous parts MU | Approved parts MU | Fee MU | Previous → approved counts |
 | --- | --- | --- | --- | --- | --- |
 | M02-1 | Cider press | 26960 | 25000 | 25000 | Door hinges 190 → 177, Clamping frame 170 → 158, Oak beams 200 → 186, Iron plate 210 → 194, Storage jar 205 → 189, Hemp cord 245 → 227 |
 | M02-2 | Mechanical fruit picker | 51320 | 50000 | 50000 | Timber frame 140 → 135, Door hinges 150 → 153, Structural steel 155 → 152, Hemp cord 165 → 160, Metal fittings 140 → 136 |
@@ -145,25 +159,366 @@ Apply the 27 proposed quantity corrections as a group. Keep all named parts, fix
 | M25-2 | Mechanical stitching machine | 51440 | 50000 | 50000 | Stitching clamp 60 → 58, Structural steel 230 → 223, Metal fittings 235 → 228, Titanium ingot 190 → 186, Hemp cord 180 → 174 |
 | M25-3 | Precision leatherwork station | 50680 | 50000 | 50000 | Reinforced frame 52 → 49, Masterwork tool set 40 → 39, Metal fittings 88 → 92, Hemp cord 85 → 82 |
 
-### Review 2 · Map use and Navigation
+### Review 2 · Cartography and personal Navigation
 
-Keep Fishing or Hunting as the trial entry paths so both start at 0. Test one exact map per route. Using the finished route reveals one matching destination without increasing yields or bypassing access checks. Decide whether this should be a separate skill or a direct use of the map. The working maps can be traded independently. For comparison only, each Navigation example below takes 14 seconds and 1 MU setup, in line with two-step Tier 3 work. These examples are disabled. No output or income from Navigation is counted.
+**D53 · Approved December 28, 2026.** Navigation becomes the seventh Tier 1 skill. Explorers use finished maps themselves, including maps they buy. Reading a map requires no Cartography or mapmaking prerequisite. The 13 manufactured routes remain eliminated, with no second product, payment or practice award.
 
-| Skill and score | Parent and score | Output | Exact ingredients | Seconds | Work MU | Offer MU |
+| Rule | Application |
+| --- | --- |
+| Character creation | Share 100 points across seven Tier 1 skills, up to 30 each. Score 0 costs no slot. Starting points or later training use one ordinary slot. Players can cap practice at 0. |
+| First activity | Take a village NPC clue and identify a local landmark on foot. No map, land, infrastructure or equipment is required. |
+| Practice | Apply D43B to deliberate wayfinding, first discoveries and NPC tasks. Mapless practice stays at 1× and can continue to 100. No automatic credit for walking, fast travel, reopening a map or repeating a solved trip. |
+| Ship operators | D48 requires Navigation 80 and Deep-sea fishing 80 at the helm of S04 and S10. An Icebreaker passenger can ride with a qualified captain without either score. Navigation is optional for S11. |
+| Map use | Apply the map factor to eligible exploration. Movement hides the map. A higher Navigation score increases the distance at which its holder reveals the resource. |
+| Limits | Keep ordinary travel, resource requirements and destination restrictions intact. Navigation alone never multiplies yield. See the D53D-1 trial for mapped sites. |
+
+**Cartography** stays in Tier 2. Fishing, Hunting, Logging, Mining or Navigation at 80 opens the same shared Cartography score. Each family accepts its own gathering skill or Navigation. A second qualifying skill opens another family at the player's existing Cartography score. Prerequisites apply to making the map. A miner can buy a Detailed geological map for a reference price of 30 MU and use it at Cartography 0.
+
+### D53A · Discovering resources with maps
+
+**Approved December 28, 2026.** Each resource map leads to one site. **The resource becomes discoverable immediately on the first successful examination.** Check the holder’s distance immediately. If the holder is already within the trigger radius, the resource appears for everyone during that first examination. Otherwise it remains hidden and discoverable until the holder comes within range or the map is destroyed. The 21 resource maps include Local and five levels in each of four families. Expedition remains reserved at 100.
+
+| Stage | Map holder | World and other players |
+| --- | --- | --- |
+| Before use | Carries an unused map. | No resource or location has been assigned. |
+| First examination | Spend one durability point. The resource is immediately discoverable. | Assign the target once and check the holder’s range immediately, even while the map is open. |
+| Searching outside the radius | Any movement hides the map. Stop to look again if views remain. Each look refers to the same site. | Even a skilled bystander at the exact location sees nothing and cannot trigger, collide with or harvest the resource. |
+| Discovery | The holder is within the trigger radius, on first use or later. The map can be open or closed. | Create the resource once. Everyone can see it. Leaving the area does not hide it again. |
+| Harvest | The discoverer can gather only if qualified. | Check each player's normal gathering skill and access separately. The map grants no exclusive claim or priority. For the D53D-1 playtest, everyone at a mapped site uses the approved quantity schedule. Natural sites yield one unit per success. |
+
+| Map family | Resource | Skill checked at harvest |
+| --- | --- | --- |
+| Local | One nearby starter site selected by terrain under D53D | Depends on the resource |
+| Fishing | Fishing ground | Fishing |
+| Hunting | Game | Hunting |
+| Forestry | Stand of trees | Logging |
+| Geological | Mineral deposit | Mining |
+
+**Map level** sets the richness or value of the resource and the base number of views. Higher levels improve both. Durability counts views, so a player can study a map while stationary. A new look at the same map never creates another resource. Preserve D35 grading at manufacture.
+
+**Navigation** increases the radius of the holder’s discovery sphere. The finished map’s AQ also contributes a small adjustment under D53C. A beginner can still discover a site by approaching closely enough. Higher Navigation leaves the target, view allowance and harvesting checks unchanged. Keep D43B on qualifying exploration and first discoveries. Opening or closing a map earns no practice.
+
+**Example.** A player with Mining 0 examines a Detailed geological map. An experienced miner already at the site sees nothing. Once the holder approaches within range, both see the deposit. The miner may start immediately if qualified, even if the holder cannot mine it.
+
+### D53B · Map deterioration and destruction
+
+**Approved December 28, 2026.** Maps use the standard D35 durability rules for graded goods. The seven names describe remaining durability. They have no independent effects on discovery, quality, resource richness, radius or wear. First examination makes the resource immediately discoverable, regardless of the displayed condition.
+
+**Apparent Quality.** Roll the finished map's grade once at manufacture using the usual Tier 2 Cartography rules. Use M = 1 even with a graded sheet. Only Artisan work can produce Superior maps. Multiply the Normal base by 0.75 for Inferior, 1 for Normal or 1.25 for Superior and round once to the nearest whole point. Preserve grade, maximum and remaining points through storage, trade and later skill changes. The sheet grade never applies a second multiplier.
+
+**Approved durability schedule · December 28, 2026.** Normal views = 10 × (1 + map level / 100). Apply D35 once and round half points up. A Normal Basic map gives 12 views. Expedition uses the level 100 values, with its purpose still reserved.
+
+| Level | Map | Inferior | Normal | Superior |
+| --- | --- | --- | --- | --- |
+| 0 | Local | 8 | 10 | 13 |
+| 20 | Basic | 9 | 12 | 15 |
+| 40 | Practical | 11 | 14 | 18 |
+| 60 | Detailed | 12 | 16 | 20 |
+| 80 | Meticulous | 14 | 18 | 23 |
+| 100 | Master | 15 | 20 | 25 |
+| 100 | Expedition | 15 | 20 | 25 |
+
+**Wear.** Spend one point per successful examination, including the first. Keeping a map open costs nothing. Movement hides the map without a second charge. A cancelled or failed look costs nothing. Resolve the final examination before applying destruction at zero. A player who declines the last look can still approach the resource with one point left.
+
+### D53E · Map condition thresholds
+
+**Approved December 28, 2026.** Use the seven condition labels and the five 20% bands between New and Destroyed. Compare remaining views with the map’s own maximum after Apparent Quality is applied. Use the exact ratio. A map at exactly 80%, 60%, 40% or 20% enters the more worn condition. These labels describe wear only.
+
+| Condition | Remaining durability | Basic Inferior · 9 | Basic Normal · 12 | Basic Superior · 15 |
+| --- | --- | --- | --- | --- |
+| New | 100% | 9 | 12 | 15 |
+| Used | Over 80% and below 100% | 8 | 10–11 | 13–14 |
+| Worn | Over 60% through 80% | 6–7 | 8–9 | 10–12 |
+| Tattered | Over 40% through 60% | 4–5 | 5–7 | 7–9 |
+| Frayed | Over 20% through 40% | 2–3 | 3–4 | 4–6 |
+| Falling Apart | Over 0% through 20% | 1 | 1–2 | 1–3 |
+| Destroyed | 0% | 0 | 0 | 0 |
+
+The last three columns show remaining views. For example, a Normal Basic map with two views left is Falling Apart. The holder can examine it once more before the last-view warning. Changing condition leaves the target, trigger radius, resource probabilities and harvest quantities unchanged.
+
+**Final examination warning.** Warn when the holder tries to spend the last point. The label alone never triggers a warning. The holder can decline and continue searching from memory. Dismissing the warning spends no view and leaves the site discoverable.
+
+**Destroying a map removes its undiscovered resource immediately.** Delete the pending world record, including the reserved location. A delayed proximity check, reconnection or former holder cannot restore it. If the resource has already appeared, destroying the map leaves it public and subject to ordinary gathering and depletion. Destroying a New map has no resource to remove.
+
+Store remaining durability and discovery separately for each physical map. Derive the label from durability. If discovery and destruction coincide, apply the first committed event once. If destruction wins, the site never appears. If discovery wins, it stays public. Another copy of the same map recipe is independent.
+
+### D53F · Map transfers and reconnection
+
+**Approved December 28, 2026.** The map carries its remaining views and its discovery history. The player supplies the Navigation score. A trade, gift or reconnect never creates a new target or restores a view.
+
+| Site status | Allowed transfer options | What the recipient gets |
+| --- | --- | --- |
+| New | Both marketplaces, in person or gift | No site assigned. The first successful examination assigns one. |
+| Hidden | In person or gift | Same site and remaining views. Check the recipient’s radius immediately. |
+| Public | In person or gift | Already revealed. Anyone eligible can harvest. No second discovery. |
+| Depleted | In person or gift | Site exhausted. No new site or refill. |
+| Destroyed | None | No transferable map. A public site persists. |
+
+**Trade inspection.** Show map type, level, AQ, condition, views remaining out of the original maximum and site status. Inspection is free and reveals no clue or coordinates. It never assigns a target. Once a map has been examined, even a change of ownership cannot restore unused status. Under D36, restrict municipal buyback to otherwise eligible unused maps. Both sides of local and global marketplace offers must use New maps. A map held in escrow cannot be examined.
+
+**In-person exchange.** Use D38 for sales and gifts. Until the second confirmation commits the trade, only the seller carries the map. If the seller spends a view or reveals the site before completion, invalidate the offer and require the normal three-second review and both confirmations again. Cancel if the map is destroyed. If either player disconnects before completion, both keep their items. After completion, ownership and payment stand even if a player disconnects before receiving the confirmation message.
+
+**Finding the site.** Close any open view and revoke the old holder’s trigger as part of the exchange. The original world, site, location, resource pool, richness and existing capacity or depletion state stay fixed. Check the new holder’s position immediately while carrying a hidden map in the original world. Use D53C with the new holder’s Navigation and the same map AQ. No movement or additional examination is required. A stored or offline map cannot trigger a site.
+
+**Reconnect.** Restore the last committed record with the view closed. Resume the range check when the holder is carrying the map in the original world. If they reopen it, charge one view under D53B. A different world cannot copy or relocate the site. Public harvesting can continue during an absence. Keep actual depletion and never refill a site because a holder returns.
+
+**One outcome.** Resolve simultaneous events in the order they commit and ignore repeat requests or events from an earlier holder or session. No practice is earned for inspection, exchange or reconnection. An actual qualifying first discovery follows D43B once. D53B controls destruction, including the last-view warning.
+
+**Example.** A Normal Basic geological map is Tattered with seven of twelve views. At 28 studs, a player with Navigation 0 is outside the 20-stud radius. A nearby recipient with Navigation 50 has a 30-stud radius. If the trade completes at that distance, the same deposit becomes public immediately. Seven views remain on the map and no further discovery is possible.
+
+**Map production.** D52C and D52E follow the standing recipe rules. Expedition’s effect, a separate personal skill category and optional instruments remain deferred.
+
+### D53C · Spherical discovery radius
+
+**Approved December 28, 2026.** The current map holder is the center of a sphere. Check the full three-dimensional distance to the hidden resource. The same rule applies above ground, on slopes, in mountains and in caves. A bystander at the resource cannot trigger it.
+
+**Base radius in studs = 20 + Navigation / 5**
+
+**Effective radius = base radius × finished map AQ radius factor**
+
+Use the holder’s current Navigation score including tenths. Compare the squared distance ΔX² + ΔY² + ΔZ² with the squared effective radius. Include the boundary. Keep full precision until after the comparison. A change in height counts just like movement in either horizontal direction. Terrain layers, intervening walls and the route a player must travel do not enter the calculation.
+
+Check immediately on first examination and while the holder carries the active map, even when closed. When the site enters the sphere, reveal it once for everyone. Discovery through rock does not create a path through it. Normal access and harvesting requirements still apply.
+
+**AQ adjustment approved December 28, 2026.** The radius factors are 0.95 for Inferior, 1.00 for Normal and 1.05 for Superior. Apply the finished grade once to the base radius. Use the existing D35 multipliers of 0.75, 1.00 and 1.25 only for durability. Map level, sheet grade, views remaining, Cartography and gathering skill have no separate effect on range.
+
+| Navigation | Inferior radius in studs | Normal radius in studs | Superior radius in studs |
+| --- | --- | --- | --- |
+| 0 | 19 | 20 | 21 |
+| 10 | 20.9 | 22 | 23.1 |
+| 20 | 22.8 | 24 | 25.2 |
+| 30 | 24.7 | 26 | 27.3 |
+| 40 | 26.6 | 28 | 29.4 |
+| 50 | 28.5 | 30 | 31.5 |
+| 60 | 30.4 | 32 | 33.6 |
+| 70 | 32.3 | 34 | 35.7 |
+| 80 | 34.2 | 36 | 37.8 |
+| 90 | 36.1 | 38 | 39.9 |
+| 100 | 38 | 40 | 42 |
+
+**Hillside example.** A site 18 studs across and 24 studs above the holder is 30 studs away. At Navigation 50 a Normal map reaches it exactly. With the approved adjustment, an Inferior map falls short at 28.5 studs and a Superior map reaches 31.5 studs. A site directly below the holder at a depth of 31 studs is outside the Normal sphere.
+
+**Playtest.** Compare grades on identical routes at Navigation 0, 50 and 100. Track discovery time, views spent and maps lost. The approved 5% change in radius changes the volume searched at a single position by roughly −14.3% or +15.8%. Keep the same rule for the 21 active resource maps. Expedition use stays reserved at 100.
+
+### D53D · Resource sites and richness
+
+**Approved December 28, 2026.** One map leads to one public site. Use the existing D02 site types, sizes and richness classes. Each gatherer uses their own skill and unlocks for the D47 resource roll. A map promises a type of site. The actual find can vary from one successful attempt to the next.
+
+| Map level | Detail | Fishing | Hunting | Forestry | Geological | Richness | Size | Shared attempts |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | Local | Ordinary | Ordinary | Common | Rocky | Normal 1× | Small | 5–8 |
+| 20 | Basic | Ordinary | Ordinary | Common | Rocky | Enriched 1.3× | Medium | 9–13 |
+| 40 | Practical | Elusive | Elusive | Scarce | Metallic | Normal 1× | Small | 5–8 |
+| 60 | Detailed | Elusive | Elusive | Scarce | Metallic | Enriched 1.3× | Medium | 9–13 |
+| 80 | Meticulous | Exotic | Exotic | Exotic | Radiant | Normal 1× | Medium | 9–13 |
+| 100 | Master | Exotic | Exotic | Exotic | Radiant | Enriched 1.3× | Large | 14–21 |
+| 100 | Expedition | Reserved | — | — | — | — | — | — |
+
+**Local.** On the first successful examination, assign one nearby starter site that fits the terrain. The four columns show possible outcomes for the one Local map. Store only one site and keep it fixed. From Basic through Master the family is printed on the map.
+
+**Progression.** Basic improves on the Local site with more attempts and Enriched odds. Practical moves to resources starting at gathering 40. Its smaller capacity keeps Detailed valuable. Meticulous opens the top resource pool at gathering 70. Master keeps that pool and adds both higher odds and more attempts. A Normal site in a higher pool can yield more valuable goods than an Enriched site in a lower pool. Gathering checks remain separate from mapmaking and discovery.
+
+#### Eligible resources
+
+| Map family | Site type | Gathering skill | Possible resources and required scores |
+| --- | --- | --- | --- |
+| Fishing | Ordinary | Fishing | Perch 0 / Bluegill 10, Flounder 20, Trout 30, Whitefish 40 |
+| Fishing | Elusive | Fishing | Whitefish 40, Carp 50, Pike 60, Bass 70, Salmon 80 |
+| Fishing | Exotic | Fishing | Bass 70, Salmon 80, Chinook 90, Sturgeon 100 |
+| Hunting | Ordinary | Hunting | Rabbit 0 / Partridge 10, Wild quail 20, Duck 30, Turkey 40 |
+| Hunting | Elusive | Hunting | Turkey 40, Goose 50 / Wild goat 50†, Deer 60, Wild boar 70, Moose 80 / Wild pheasant 80† |
+| Hunting | Exotic | Hunting | Wild boar 70, Moose 80 / Wild pheasant 80†, Elk 90, Bison 100 |
+| Forestry | Common | Logging | Pine logs 0 / Poplar logs 10, Aspen logs 20, Birch logs 30, Spruce logs 40 |
+| Forestry | Scarce | Logging | Spruce logs 40, Maple logs 50, Ash logs 60, Oak logs 70, Cedar logs 80 |
+| Forestry | Exotic | Logging | Oak logs 70, Cedar logs 80, Walnut logs 90, Ironwood logs 100 |
+| Geological | Rocky | Mining | Stone 0 / Lead ore 10, Tin ore 20, Iron ore 30, Copper ore 40 |
+| Geological | Metallic | Mining | Copper ore 40, Nickel ore 50, Silver ore 60, Gold ore 70, Platinum ore 80 |
+| Geological | Radiant | Mining | Gold ore 70, Platinum ore 80, Titanium ore 90, Tungsten ore 100 |
+
+Numbers after item names are gathering requirements. A dagger indicates the Expedition Lodge. Wild goat and Wild pheasant remain unavailable without the Lodge. Their shares go to Goose and Moose respectively until both items at a given level qualify. Deep Mining, Deep-sea fishing, special forest finds and pond production keep their existing access rules. Ordinary hunting encounters keep their usual Catching option where eligible.
+
+**Starter resources.** See D53D-2 for the approved split between the score 0 and 10 items. Individual unlocks still apply.
+
+#### Size and richness
+
+- The first eligible attempt sets one shared capacity within the size range. A completed attempt consumes one opportunity, even on a miss. Blocked attempts cost nothing. Changing players never resets the site.
+- After a successful gather, apply the D47 base shares of 25%, 10%, 4% and 1.6% to positions 2 through 5 where present. For each unlocked position, multiply its share by (1 + points above unlock / 100) and by richness. Locked positions receive zero. The primary level gets the remainder. Split each level equally among eligible items.
+- Normal uses 1× and Enriched uses 1.3×. Poor remains available in the world at 0.7×. No extra multiplier comes from map grade, condition, Navigation, geography or Cartography. A map cannot guarantee an individual drop or reserve the site for its owner.
+
+**Master geological example.** A Large Enriched Radiant deposit has 14–21 shared attempts. At Mining 70 only Gold ore qualifies. At Mining 100 successful finds comprise 41.5% Gold ore, 39% Platinum ore, 14.3% Titanium ore and 5.2% Tungsten ore. The same miner gets 4% Tungsten on a Normal Radiant rock.
+
+**Pricing check after adding Lead.** At Mining 20, a Basic geological map gives a 65% success chance. Under D53D-2, successful finds are 33.75% Stone, 33.75% Lead ore and 32.5% Tin ore. For 11 attempts and the one-unit baseline, the whole site averages 10.68 MU against a 12.80 MU map offer. At Mining 40 it averages 18.10 MU. The approved D53D-1 playtest quantities are separate.
+
+### D53D-1 · Earnings from mapped resources
+
+**Approved objective · December 28, 2026.** The explorer should expect to earn more by finding and harvesting a mapped site than by gathering normally for the same amount of time. Count the entire investment, including maps lost in the search. Assess the finder’s personal harvest separately from the public site total. Skilled players can still do better through efficient exploration. A single trip can lose money.
+
+**Quantity rule approved for initial playtesting · December 28, 2026.** Keep the D02 success check and one D47 resource roll. A successful harvest on a mapped site awards a larger stack of that find. Everyone who qualifies gets the same quantity schedule. The first eligible attempt sets the approved shared capacity. Every completed attempt spends one chance and gets the ordinary wear and practice checks. A miss gives nothing. Never multiply skill credit, live captures, special products or secondary outputs. A capture still replaces a kill. Ordinary sites retain one unit per success. D53A discovery and D53C radius are unchanged.
+
+**Approved playtest schedule · amended by D53D-6.** Each number in the four family columns is the expected value in MU of the extra material per success. No money is issued. Use these values to set quantities once, using catalog offers. The map price paid by a player, personal earnings, AQ, skill and travel time cannot change those quantities. Local uses one schedule whichever terrain is selected.
+
+| Level | Map | Extra seconds | Fishing | Hunting | Forestry | Geological |
 | --- | --- | --- | --- | --- | --- | --- |
-| Navigation 0 | Cartography 80 | Fishing route | 1 × Fishing map | 14 | 2.4 | 8.7 |
-| Navigation 0 | Cartography 80 | Hunting route | 1 × Hunting map | 14 | 2.4 | 8.8 |
-| Navigation 20 | Cartography 80 | Forestry route | 1 × Forestry map | 14 | 4.8 | 10.1 |
-| Navigation 30 | Cartography 80 | Geological route | 1 × Geological map | 14 | 7.2 | 22.1 |
-| Navigation 50 | Cartography 80 | Detailed fishing route | 1 × Detailed fishing map | 14 | 12 | 35.5 |
-| Navigation 50 | Cartography 80 | Detailed hunting route | 1 × Detailed hunting map | 14 | 12 | 25 |
-| Navigation 60 | Cartography 80 | Detailed forestry route | 1 × Detailed forestry map | 14 | 14.4 | 34.6 |
-| Navigation 70 | Cartography 80 | Detailed geological route | 1 × Detailed geological map | 14 | 16.8 | 48.9 |
-| Navigation 80 | Cartography 80 | Master fishing route | 1 × Master fishing map | 14 | 19.2 | 55.6 |
-| Navigation 80 | Cartography 80 | Master hunting route | 1 × Master hunting map | 14 | 19.2 | 38.8 |
-| Navigation 90 | Cartography 90 | Master forestry route | 1 × Master forestry map | 14 | 21.6 | 51.4 |
-| Navigation 90 | Cartography 90 | Master geological route | 1 × Master geological map | 14 | 21.6 | 62.3 |
-| Navigation 100 | Cartography 100 | Expedition route | 1 × Expedition map | 14 | 24 | 57 |
+| 0 | Local | 14 | 1.95 | 1.95 | 1.95 | 1.95 |
+| 20 | Basic | 21 | 2.10 | 2.15 | 1.70 | 3.35 |
+| 40 | Practical | 28 | 6.70 | 6.70 | 6.15 | 8.30 |
+| 60 | Detailed | 35 | 7.25 | 5.80 | 6.65 | 8.10 |
+| 80 | Meticulous | 42 | 10.70 | 9.35 | 10.15 | 11.55 |
+| 100 | Master | 49 | 9.15 | 7.85 | 8.55 | 9.40 |
+
+**Whole items.** Give one normal unit. Divide the table value by the unit offer of the rolled material, add the whole part as extra units, then use the fractional remainder as the probability of one more. A Basic geological map has a 3.35 MU allowance. A Stone result awards four Stone with a 35% chance of a fifth. A Tin result awards two Tin ore with a 67.5% chance of a third. This keeps the expected additional value per success constant. A rare find remains more valuable than a common one. The probability of finding Tungsten on a successful Master roll at Mining 100 stays at 5.2%, but a Tungsten result now gives one ore with a 94% chance of a second. Track total supply as well as the chance of a find.
+
+#### Comparing equal time
+
+**Trial assumptions.** Use the map level as the example gathering score. Keep actual harvesting requirements independent. Allow seven seconds per ordinary attempt including standard movement. Add the extra search and travel time in the table for each map tried, including failures. Assume 90% discovery, an 80% personal share of attempts after discovery and the midpoint capacity. These are design inputs awaiting playtests. Compare with a naturally occurring site of the same type and richness at the same skill. Also compare with the best accessible natural alternative. Assume no incremental tool or other cash costs in the reference case and vary both in the calculator.
+
+- Expected personal attempts per map equal discovery probability × personal share × site capacity. When a trip fails the map and search time are still spent.
+- Let A be those expected attempts, R the ordinary expected value per attempt including misses, S the success probability, W the wear cost per attempt, B the extra material value per success and T the added seconds. M is the cost of a map and C covers other trip expenses.
+- Mapped earnings equal A × (R + S × B − W) − M − C. Ordinary earnings over the same time equal (A + T / 7) × (R − W). Calculate returns over many trips using full precision. Where the alternative differs, use its own expected return.
+- The approved initial targets are 10% more on Local and 15% more on the 20 family maps. These guide balancing across trips and do not guarantee an individual result. At the reference settings, solve for B to reach that target and round to the nearest 0.05 MU. An item’s sale price never changes. Do not count the sheet, Cartography work or durability views again when expensing a whole map. A self-made map carries its unused sale opportunity. For an end-to-end production test use actual inputs and time instead of charging the finished offer too.
+
+**Basic geological map at Mining 20 under D53D-6.** With 7.92 expected personal attempts and 21 extra seconds, the trip lasts 76.44 seconds on average. Ordinary harvesting earns 10.60 MU in that time. Mapped finds at one unit per success average 7.69 MU. The 5.148 expected successes add 17.2458 MU worth of materials. Deduct the 12.80 MU map cost once. Using full precision gives 12.14 MU, about 14.5% more than ordinary harvesting. At a 50% personal share, the mapped return falls to 2.78 MU versus 7.72 MU from natural harvesting.
+
+**Review after playtesting.** Compare returns per hour for finders and bystanders, market supply, rare items, carry limits and travel. A bystander can benefit without buying a map. Monitor crowding, team coordination, losses, item inflation and standing demand. If search time, competition or actual prices differ materially, retune the fixed quantities. No refunds, private claims or changes to the 21 recipes are included. Expedition remains reserved. D53D-2 is separate.
+
+### D53D-2 · Starter resource probabilities
+
+**Catalog changes confirmed December 28, 2026.** Add Lead ore at Mining 10. Move Poplar logs from Logging 20 to 10 and add Aspen logs at Logging 20. All four skills now have an unlock every ten points through 100. The first five unlocks are shown below.
+
+| Gathering skill level | Mining · Rocky | Logging · Common | Fishing · Ordinary | Hunting · Ordinary | Unit MU |
+| --- | --- | --- | --- | --- | --- |
+| 0 | Stone | Pine logs | Perch | Rabbit | 1 |
+| 10 | Lead ore | Poplar logs | Bluegill | Partridge | 1.5 |
+| 20 | Tin ore | Aspen logs | Flounder | Wild quail | 2 |
+| 30 | Iron ore | Birch logs | Trout | Duck | 3 |
+| 40 | Copper ore | Spruce logs | Whitefish | Turkey | 4 |
+
+**Probability rule approved December 28, 2026 for Mining, Logging, Fishing and Hunting.** Each skill uses its own score. Below 10 the starting resource gets all successful finds. At 10, split the primary remainder equally between the two unlocked starters. Use D47 to calculate higher resource levels first. Unlocks at 20, 30 and 40 keep positions 2, 3 and 4 with base shares of 25%, 10% and 4%. The D53D-1 playtest determines mapped quantities after one resource roll.
+
+| Score | Extraction success | Share for unlock 0 | Unlock 10 | Unlock 20 | Unlock 30 | Unlock 40 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 50% | 100% | — | — | — | — |
+| 10 | 60% | 50% | 50% | — | — | — |
+| 20 | 65% | 37.5% | 37.5% | 25% | — | — |
+| 30 | 70% | 31.25% | 31.25% | 27.5% | 10% | — |
+| 40 | 85% | 27.5% | 27.5% | 30% | 11% | 4% |
+
+The table uses Normal richness. Each share is conditional on successful extraction. At skill 10, any starter site yields about 30 finds of each resource and 40 misses per 100 attempts. On natural sites, all four skills now average 0.75 MU per attempt before expenses. Check the availability of Stone, Pine, Perch and Rabbit at 9.9 and 10. On Enriched sites at 20 the successful shares become 33.75%, 33.75% and 32.5%. The chances per attempt are 21.9375%, 21.9375% and 21.125%, with 35% misses.
+
+**Map coverage.** All 46 resources occur in the 12 pools across 21 maps and 118 combinations. Apply the D53D-1 formula with the D53D-6 quantities. Basic forestry Poplar gives two logs with a 2 in 15 chance of a third. Aspen gives one log with an 85% chance of a second. Basic geological Lead gives three ore with a 7 in 30 chance of a fourth.
+
+### D53D-3 · Lead, Poplar and Aspen manufacturing
+
+**Approved December 28, 2026.** Adopt all four Lead and Aspen recipes. Poplar boards and the Poplar crate move to 10 within this decision. All six recipes yield one item per operation. The prerequisite for each step is its own parent at 80. A player buying the intermediate does not have to craft it first.
+
+| Recipe | Skill | Parent | Exact inputs | Seconds | Input MU | Work MU | Setup MU | Offer MU |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Lead ingot | Smelting 10 | Mining 80 | 1 Lead ore | 14 | 1.50 | 3.30 | 1 | 5.80 |
+| Lead plumb bob | Blacksmithing 10 | Smelting 80 | 1 Lead ingot | 21 | 5.80 | 5.40 | 2 | 13.20 |
+| Poplar boards | Sawmilling 10 | Logging 80 | 1 Poplar log | 7 | 1.50 | 1.65 | 1 | 4.15 |
+| Poplar crate | Carpentry 10 | Sawmilling 80 | 2 Poplar boards | 28 | 8.30 | 7.20 | 1 | 16.50 |
+| Aspen boards | Sawmilling 20 | Logging 80 | 1 Aspen log | 7 | 2.00 | 2.20 | 1 | 5.20 |
+| Aspen bench | Carpentry 20 | Sawmilling 80 | 2 Aspen boards | 28 | 10.40 | 9.60 | 1 | 21.00 |
+
+**Other affected recipes.** The two Poplar tools and Punt move to 10 under the same review rule. Moving them opens gaps at 20, filled in the working design by the Aspen sculling oar and Aspen skiff. No new profession, equipment slot, speed benefit or Port requirement is introduced. The Poplar paper comparison at 2.60 MU remains on hold.
+
+| Recipe | Skill | Parent | Exact inputs | Seconds | Input MU | Work MU | Setup MU | Offer MU |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Wooden caulking mallet | Fletchery 10 | Logging 80 | 1 Poplar log | 7 | 1.50 | 1.65 | 0 | 3.15 |
+| Mason’s wooden float | Fletchery 10 | Logging 80 | 1 Poplar log | 7 | 1.50 | 1.65 | 0 | 3.15 |
+| Punt | Boatbuilding 10 | Sawmilling 80 | 2 Poplar boards | 42 | 8.30 | 10.80 | 3 | 22.10 |
+| Aspen sculling oar | Fletchery 20 | Logging 80 | 1 Aspen log | 7 | 2.00 | 2.20 | 0 | 4.20 |
+| Aspen skiff | Boatbuilding 20 | Sawmilling 80 | 2 Aspen boards + 1 Aspen sculling oar | 42 | 14.60 | 14.40 | 3 | 32.00 |
+
+**Access and quality.** The mallet is still usable at Boatbuilding 0 with 70 Normal uses. The float retains Masonry 0 and 120 uses. Each board recipe yields one board. D35 counts one graded input for the plumb bob, two for the crate, bench and Punt, and three for the skiff. Apply D43B to each actual action. The skiff requires exactly the named oar and boards. Buying the finished oar does not require Fletchery.
+
+#### Full production from raw stock
+
+| Output | Inputs | Seconds | Raw MU | Setup MU | Work MU | Offer MU |
+| --- | --- | --- | --- | --- | --- | --- |
+| Lead plumb bob | 1 Lead ore | 35 | 1.50 | 3 | 8.70 | 13.20 |
+| Poplar crate | 2 Poplar logs | 42 | 3.00 | 3 | 10.50 | 16.50 |
+| Aspen bench | 2 Aspen logs | 42 | 4.00 | 3 | 14.00 | 21.00 |
+| Punt | 2 Poplar logs | 56 | 3.00 | 5 | 14.10 | 22.10 |
+| Aspen skiff | 3 Aspen logs | 63 | 6.00 | 5 | 21.00 | 32.00 |
+
+These totals include processing and finishing. Raw stock is on hand. Count each input and each setup allocation once. Gathering and travel take additional time.
+
+### D53D-4 · Legendary Alloy and Lead
+
+**Approved December 28, 2026 · D41 amended.** Mining 100 and Smelting 100 remain required. Each batch produces one Legendary Alloy from one unit each of Lead, Tin, Iron, Copper, Nickel, Silver, Gold, Platinum, Titanium and Tungsten ore. Only the ten named raw ores qualify. Stone, ingots and Deep Mining materials cannot fill an ore slot. The Lead ingot still supplies the Lead plumb bob.
+
+| Batch | Surface ores | Active + waiting steps | Seconds | Input MU | Setup MU | Work MU | Offer MU |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Previous D41 · superseded | 9 | 9 + 9 | 126 | 54.00 | 1 | 198.00 | 253.00 |
+| **Current D41 · D53D-4** | **10** | **10 + 10** | **140** | **55.50** | **1** | **220.00** | **276.50** |
+
+Each ore adds one active step and one waiting step at seven seconds each. The extra 23.50 MU pays for one Lead ore at 1.50 MU and two steps of work at 11 MU each. Use all ten units for the standard D43B material calculation. Apply the existing D35 rules. The machine bill counts each finished alloy unit once.
+
+#### Grade 3 machinery
+
+One of each final upgrade requires **1,634 alloy batches**, including 1,634 raw Lead ore. The alloy portion rises from 413,402 to 451,801 MU. The other parts fall from 1,111,598 to 1,073,199 MU. The two changes cancel exactly. New parts and cash each total **1,525,000 MU** after full credit for the named predecessors. Individual targets, fees, access rules and assembly times are unchanged. Smelting that much alloy takes 22,876 additional seconds at the standard pace.
+
+At 276.50 MU, an odd alloy count leaves a half MU that nine designs cannot offset with whole units of their other parts. M03-3 could absorb it by changing the crate count. Keeping its 58 crates allows five counts to rise and five to fall by one batch each. The other fifteen alloy counts stay fixed. The remaining component counts distribute the cost across the existing ingredients, while retaining each foundation, sail, belt and Hemp cord requirement. These adjustments apply to this set of machines.
+
+Read arrows from the working quantities immediately before D53D-4 to the new quantities. A single alloy count means it stayed fixed. The final three columns are in MU. Each row adds to 200,000 MU. All 50 earlier machine grades and all 57 other downstream bills are unchanged by the alloy amendment.
+
+| ID | Machine | Alloy batches | Other changes | Credit | Parts | Cash |
+| --- | --- | --- | --- | --- | --- | --- |
+| M01-3 | Steam harvester | 75 → 76 | Metal fittings 208 → 199, Masterwork tool set 40 → 39, Structural steel 200 → 194, Reinforced frame 110 → 107 | 0 | 100,000 | 100,000 |
+| M02-3 | Industrial cider mill | 80 | Reinforced frame 90 → 87, Steel beam 120 → 115, Titanium ingot 98 → 100, Glazed crock 115 → 111, Metal fittings 174 → 167 | 50,000 | 75,000 | 75,000 |
+| M03-3 | Feeding and care station | 55 → 54 | Reinforced frame 64 → 60, Steel beam 70 → 71, Metal fittings 123 → 119, Cast bracket 86 → 89 | 100,000 | 50,000 | 50,000 |
+| M04-3 | Automated creamery | 50 | Reinforced frame 55 → 52, Precision gear blank 70 → 68, Glazed crock 70 → 68, Metal fittings 78 → 76 | 100,000 | 50,000 | 50,000 |
+| M05-3 | Advanced hatchery | 55 → 54 | Reinforced frame 45 → 46, Steel beam 60 → 57, Precision gear blank 75 → 71, Weatherproof plate 56 → 54, Metal fittings 80 → 76 | 100,000 | 50,000 | 50,000 |
+| M06-3 | Portable steam drilling rig | 68 | Steel beam 60 → 56, Precision gear blank 70 → 66, Masterwork tool set 40 → 38, Tungsten ingot 60 → 59, Metal fittings 115 → 111 | 100,000 | 50,000 | 50,000 |
+| M07-3 | Steam tree harvester | 70 | Steel beam 90 → 86, Precision gear blank 85 → 78, Ironwood beams 70 → 65, Leather fittings 90 → 83 | 100,000 | 50,000 | 50,000 |
+| M08-3 | Hunting blind and trap line | 55 → 56 | Reinforced frame 62 → 58, Precision gear blank 69 → 65, Hemp sailcloth 69 → 67, Leather fittings 69 → 68 | 100,000 | 50,000 | 50,000 |
+| M09-3 | Powered net winch | 70 | Steel beam 81 → 80, Precision gear blank 74 → 66, Weatherproof plate 70 → 65, Hemp sailcloth 75 → 72 | 100,000 | 50,000 | 50,000 |
+| M10-3 | Tower windmill | 70 | Reinforced frame 65 → 60, Tungsten ingot 90 → 85, Polished slabs 80 → 73 | 100,000 | 50,000 | 50,000 |
+| M11-3 | Rotary bakery oven | 70 | Reinforced girder 100 → 95, Workshop hearth 25 → 24, Polished slabs 95 → 89, Metal fittings 140 → 131 | 100,000 | 50,000 | 50,000 |
+| M12-3 | Automated butcher station | 50 | Precision gear blank 76 → 72, Steel beam 80 → 71, Masterwork tool set 40 → 41 | 100,000 | 50,000 | 50,000 |
+| M13-3 | Automated curing house | 65 → 66 | Reinforced frame 70 → 66, Iron plate 105 → 104, Titanium ingot 90 → 87, Glazed crock 90 → 85, Metal fittings 120 → 113 | 100,000 | 50,000 | 50,000 |
+| M14-3 | Industrial kitchen | 75 → 76 | Reinforced frame 140 → 134, Workshop hearth 20 → 21, Steel beam 201 → 195, Glazed crock 175 → 172 | 0 | 100,000 | 100,000 |
+| M15-3 | Steam sawmill | 70 | Steel beam 75 → 70, Timber frame 61 → 57, Door hinges 50 → 54, Precision gear blank 70 → 69, Masterwork tool set 40 → 37 | 100,000 | 50,000 | 50,000 |
+| M16-3 | Automated joinery workshop | 80 | Reinforced frame 98 → 91, Precision gear blank 105 → 102, Steel beam 121 → 118, Masterwork tool set 40 → 42 | 50,000 | 75,000 | 75,000 |
+| M17-3 | Pattern-copying lathe | 60 | Reinforced frame 50 → 47, Precision gear blank 70 → 68, Masterwork tool set 35 → 33, Ironwood inlay 62 → 61, Metal fittings 90 → 89 | 100,000 | 50,000 | 50,000 |
+| M18-3 | Adjustable dry dock | 55 → 54 | Reinforced frame 60 → 57, Reinforced girder 75 → 73, Titanium ingot 90 → 89, Structural steel 80 → 79 | 100,000 | 50,000 | 50,000 |
+| M19-3 | Monumental stone gantry | 60 | Reinforced girder 80 → 79, Polished slabs 50 → 47, Reinforced frame 46 → 41 | 100,000 | 50,000 | 50,000 |
+| M20-3 | Multi-chamber ceramic kiln | 80 | Dressed blocks 270 → 268, Reinforced girder 250 → 243, Metal fittings 248 → 240, Decorated tile panel 210 → 206 | 0 | 100,000 | 100,000 |
+| M21-3 | Industrial blast furnace | 80 | Reinforced girder 225 → 215, Metal fittings 235 → 228, Tungsten ingot 225 → 218 | 50,000 | 75,000 | 75,000 |
+| M22-3 | Precision metalworking lathe | 75 → 76 | Metal fittings 285 → 277, Steel beam 220 → 213, Precision gear blank 196 → 191, Tungsten ingot 190 → 186 | 0 | 100,000 | 100,000 |
+| M23-3 | Powered textile mill | 51 → 50 | Reinforced frame 60 → 57, Precision gear blank 81 → 83, Steel beam 70 → 67, Metal fittings 85 → 83 | 100,000 | 50,000 | 50,000 |
+| M24-3 | Automated pattern loom | 65 → 64 | Metal fittings 105 → 99, Reinforced frame 65 → 62, Titanium ingot 70 → 67 | 100,000 | 50,000 | 50,000 |
+| M25-3 | Precision leatherwork station | 50 | Reinforced frame 49 → 48, Precision gear blank 70 → 68, Metal fittings 92 → 83 | 100,000 | 50,000 | 50,000 |
+
+### D53D-5 · Machinery after Poplar repricing
+
+**Approved December 28, 2026.** All three bills retain the D42B split and full predecessor credit. These changes are cumulative from the original Option A counts at 21 MU per crate. The current Poplar crate is 16.50 MU. M03-3 also includes the D53D-4 alloy amendment. Use the current quantities below directly, without applying either adjustment twice. M03-1 and M05-1 use no alloy.
+
+| Machine | Original count → current count | Parts MU | Cash MU |
+| --- | --- | --- | --- |
+| M03-1 · Mechanical feeder | Door hinges 240 → 243, Cast bracket 270 → 278, Iron plate 280 → 282, Oak beams 230 → 231 | 25,000 | 25,000 |
+| M03-3 · Feeding and care station | Reinforced frame 63 → 60, Steel beam 70 → 71, Metal fittings 120 → 119, Poplar crate 60 → 58, Cast bracket 90 → 89, Legendary Alloy 55 → 54 | 50,000 | 50,000 |
+| M05-1 · Mechanical pond feeder | Iron plate 173 → 177, Oak beams 158 → 157, Cast bracket 205 → 215 | 25,000 | 25,000 |
+
+For M03-3, the earlier Poplar-only comparison used 64 Reinforced frames, 70 Steel beams, 123 Metal fittings, 58 Poplar crates, 86 Cast brackets and 55 batches of the former alloy. The current bill uses 60, 71, 119, 58, 89 and 54 respectively. The predecessor still contributes 100,000 MU and the player adds 50,000 MU in parts and 50,000 MU in cash.
+
+### D53D-6 · Basic map profitability
+
+**Approved December 28, 2026.** Apply the D53D-1 target of a 15% premium over equal-time ordinary gathering. Round the extra value per success to the nearest 0.05 MU. The two updated quantities account for the D53D-2 starter split. The other 19 schedules remain unchanged.
+
+At gathering skill 20, each Basic map uses an Enriched pool with a 65% success chance. The first three resources account for 33.75%, 33.75% and 32.5% of successful finds. At 90% discovery, 80% personal share and 11 attempts per site, the finder averages 7.92 attempts and 5.148 successes. With 21 seconds of extra travel, the comparison lasts 76.44 seconds. Ordinary gathering earns 10.60 MU over that time. The map offer is deducted once, including on failed trips.
+
+| Basic map | Price MU | Prior extra MU | Approved extra MU | Prior net MU | Approved net MU | Prior gain | Approved gain | Break-even share |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Fishing | 6.40 | 2.10 | 2.10 | 12.10 | 12.10 | +14.1% | +14.1% | 68.9% |
+| Hunting | 6.50 | 2.15 | 2.15 | 12.26 | 12.26 | +15.6% | +15.6% | 68.0% |
+| Forestry | 4.30 | 1.60 | 1.70 | 11.63 | 12.14 | +9.7% | +14.5% | 65.9% |
+| Geological | 12.80 | 3.25 | 3.35 | 11.62 | 12.14 | +9.6% | +14.5% | 72.9% |
+
+**Approved quantities.** Basic forestry now gives 1.70 MU in extra materials per successful harvest and Basic geological gives 3.35 MU. Each change adds 0.5148 MU per trip on average at the reference share. Keep the existing D02 success check, single D47 resource roll, prices, practice, shared capacity and public access. The bonus grants whole items of the rolled resource only.
+
+**Crowding check.** When the finder gets 70% of the attempts, ordinary gathering over the same time earns 9.64 MU. With the approved yields, Forestry earns 10.09 MU and Geological earns 9.02 MU. The Geological map costs more upfront and needs about 72.9% of attempts to break even. Track this in playtests. The first three resources in each pool are accessible at skill 20. The two later resources require their ordinary skill unlocks.
 
 ## D05 · General rule
 
@@ -207,40 +562,58 @@ For each proposal, record the gameplay problem, exact scope, exclusions, progres
 
 **Economy.** Retain the existing one-unit yield and 1 MU allocation per hide for the first playtest. The meat receives the balance of the batch value under D04. A sheep yields 5.3 MU of mutton and one Light Hide worth 1 MU, for 6.3 MU total. Review the allocation if demand makes one type scarce.
 
-### Hide assignments for the first playtest
+### Practice from pooled hides
 
-EX01 establishes the three hide types. D52B approves three Vellum recipes separately. Of the 20 other uses below, EX04 specifies the belt used in tools and machinery. F05A fixes three more assignments. The audit applies the other 16 as first-playtest assignments. They introduce no new substitutions.
+**EX01 × D43B · Approved December 28, 2026.** Use the lowest qualifying Butchery unlock for each hide type in every downstream recipe. Light Hide uses 30, Medium Hide 50 and Heavy Hide 80. The original cut earns practice at its own level.
+
+This applies to 20 other recipes and all three vellums. Calculate the factor from the hide type even for an unmixed stack from one high-level source. A purchased hide earns the same crafting practice as one obtained personally.
+
+| Hide type | Source and Butchery level | Recipes | Approved level | D43B material factor |
+| --- | --- | --- | --- | --- |
+| Light Hide | Sheep 30, Goats 50, Wild goat 50 | 6 | 30 | 1.10× |
+| Medium Hide | Wild boar 50, Cows 70, Deer 70 | 11 | 50 | 1.20× |
+| Heavy Hide | Moose 80, Elk 90, Bison 100, Highland Yak 100 | 6 | 80 | 1.35× |
+
+**Satchel.** One Wild boar hide and one Deer hide are two Medium Hides. Both use level 50, giving 1.20×. Two Deer hides give the same result.
+
+**Quick-release harness.** Two Heavy Hides contribute 1.35× each. Door hinges and Plain linen each contribute 1.10×. The quantity-weighted material factor is (2 × 1.35 + 1.10 + 1.10) ÷ 4 = 1.225×.
+
+Apply D43B once, weighting each material by quantity. Source animal, trade and stack order cannot change the hide factor. D35, P01, ingredient eligibility and quantities are unchanged. Finished goods used in later recipes contribute their own levels.
+
+### Fixed hide assignments
+
+EX01 establishes the three hide types. D52B approves three Vellum recipes separately. Of the 20 other uses below, EX04 specifies the belt used in tools and machinery. F05A fixes three more assignments. The audit fixes the remaining 16 under EX01. They introduce no new substitutions.
 
 | Hide | Product | Units | Crafting skill | Status |
 | --- | --- | ---: | --- | --- |
-| Light | Hide work gloves | 1 | Leatherworking 30 | Audit trial |
-| Light | Hide quiver | 1 | Leatherworking 20 | Audit trial |
+| Light | Hide work gloves | 1 | Leatherworking 30 | Fixed |
+| Light | Hide quiver | 1 | Leatherworking 20 | Fixed |
 | Light | Padded picking bag | 1 | Leatherworking 50 | F05A · Approved |
 | Light | Padded restraint | 1 | Leatherworking 50 | F05A · Approved |
-| Light | Balanced carving set | 1 | Blacksmithing 80 | Audit trial |
+| Light | Balanced carving set | 1 | Blacksmithing 80 | Fixed |
 | Medium | Hide leather belt | 1 | Leatherworking 0 | EX04 · Tool and machine belts |
-| Medium | Straps | 1 | Leatherworking 20 | Audit trial |
-| Medium | Satchel | 2 | Leatherworking 50 | Audit trial |
-| Medium | Divided quiver | 2 | Leatherworking 50 | Audit trial |
+| Medium | Straps | 1 | Leatherworking 20 | Fixed |
+| Medium | Satchel | 2 | Leatherworking 50 | Fixed |
+| Medium | Divided quiver | 2 | Leatherworking 50 | Fixed |
 | Medium | Quick-draw quiver | 2 | Leatherworking 80 | F05A · Approved |
-| Medium | Heat mitts | 1 | Leatherworking 0 | Audit trial |
-| Medium | Hide fan | 1 | Leatherworking 0 | Audit trial |
-| Medium | Pocket bellows | 1 | Leatherworking 30 | Audit trial |
-| Medium | Waterproof seals | 2 | Leatherworking 60 | Audit trial |
-| Medium | Gaskets | 3 | Leatherworking 80 | Audit trial |
-| Heavy | Bellows | 2 | Leatherworking 70 | Audit trial |
-| Heavy | Double-chamber bellows | 3 | Leatherworking 90 | Audit trial |
-| Heavy | Quick-release harness | 2 | Leatherworking 80 | Audit trial |
-| Heavy | Leather fittings | 2 | Leatherworking 90 | Audit trial |
-| Heavy | Travel trunk | 4 | Leatherworking 100 | Audit trial |
+| Medium | Heat mitts | 1 | Leatherworking 0 | Fixed |
+| Medium | Hide fan | 1 | Leatherworking 0 | Fixed |
+| Medium | Pocket bellows | 1 | Leatherworking 30 | Fixed |
+| Medium | Waterproof seals | 2 | Leatherworking 60 | Fixed |
+| Medium | Gaskets | 3 | Leatherworking 80 | Fixed |
+| Heavy | Bellows | 2 | Leatherworking 70 | Fixed |
+| Heavy | Double-chamber bellows | 3 | Leatherworking 90 | Fixed |
+| Heavy | Quick-release harness | 2 | Leatherworking 80 | Fixed |
+| Heavy | Leather fittings | 2 | Leatherworking 90 | Fixed |
+| Heavy | Travel trunk | 4 | Leatherworking 100 | Fixed |
 
 ### Progression checks
 
 - Both routes can supply Medium Hide by Butchery 80, when Leatherworking opens. A hunter can use wild boar or deer. A livestock keeper can use cows.
 - Before the Expedition Lodge, hunters need to buy Light Hide or use the Animal husbandry route. Sheep supply it at Butchery 30. After the Lodge, wild goats provide a hunting source at Butchery 50.
 - Hunters can supply Heavy Hide from moose at Butchery 80. Livestock keepers need Butchery 100 and Animal husbandry 100 for Highland yak or can buy Heavy Hide. Do not raise personal crafting requirements for a purchased hide.
-- Under the trial assignments, a satchel accepts one cow hide and one deer hide. Reject one goat hide plus one deer hide, two bison hides, or a hide paired with a rabbit pelt.
-- At Hunting 80 and Butchery 80, a hunter without the Lodge can craft a trial Light Hide item using traded materials if all other recipe requirements are met.
+- A satchel accepts one cow hide and one deer hide. Reject one goat hide plus one deer hide, two bison hides, or a hide paired with a rabbit pelt.
+- At Hunting 80 and Butchery 80, a hunter without the Lodge can craft a Light Hide item using traded materials if all other recipe requirements are met.
 
 ## EX02 · Wild and pond-raised fish
 
@@ -1162,7 +1535,7 @@ Hemp sailcloth and Heavy alpaca cloth each cost 68.2 MU. Ordinary sails use 204.
 - For S01, accept two finished Hemp sails and one finished Alpaca sail. Reject a batch of two Hemp sailcloth and one Heavy alpaca cloth for a single sail.
 - For each windmill, accept ten ordinary sails in any permitted mix. Reject nine sails and any amount of loose cloth.
 - For S02, accept two Reinforced hemp sails and two Reinforced alpaca sails. Reject four ordinary sails. Reinforced sails cannot fill an ordinary slot.
-- Preserve the S07 and S11 requirements. The audit below includes the D52C and D52E working bills.
+- Preserve the S07 and S11 requirements. The audit below includes the fixed D52C and D52E bills.
 
 ## D52 · Writing materials
 
@@ -1178,7 +1551,7 @@ Hemp sailcloth and Heavy alpaca cloth each cost 68.2 MU. Ordinary sails use 204.
 
 The same fish cannot also yield food. Reject fry, prepared stock, preserved portions and other species. The 19 other fishskin drafts stay on hold. Food Preservation now lists 46 catalog entries, including 22 fish foods, 13 game foods, eight forest sales and these three sheets.
 
-**Earlier estimates.** The D52E working trial retains these three fishing assignments.
+**Historical estimates.** D52E keeps these three sheets for Basic, Detailed and Master fishing maps. The current levels and offers appear in D52E.
 
 | Cartography | Map draft | Proposed sheet | Previous MU | Revised MU |
 | --- | --- | --- | --- | --- |
@@ -1198,7 +1571,7 @@ The same fish cannot also yield food. Reject fry, prepared stock, preserved port
 
 **Access and sourcing.** A butcher can buy the specified hide. Any source approved for that type under EX01 qualifies. The Expedition Lodge requirement applies to producing a hide from Wild goat. Reject other hide types and Rabbit Pelt. Buying a hide does not waive the butcher’s own skill requirements. A cartographer can buy finished sheets.
 
-**Historical estimates.** The D52E trial now uses Medium vellum for Detailed hunting and Hemp paper for Detailed geological. The previous values below are retained for comparison.
+**Historical estimates.** D52E uses Medium vellum for Detailed hunting and Hemp paper for Detailed geological. The previous values below are retained for comparison.
 
 | Cartography | Map draft | Proposed sheet | Previous MU | Revised MU |
 | --- | --- | --- | --- | --- |
@@ -1208,29 +1581,33 @@ The same fish cannot also yield food. Reject fry, prepared stock, preserved port
 
 **Checks.** Verify each sheet at its exact unlock and reject one level below. Test purchased hides through both routes. Confirm the ten source batches each produce one correctly typed hide, and a single hide cannot yield two sheets. The retired generic recipe must be unavailable.
 
-### D52C · Plant-fiber paper · Working trial
+### D52C · Plant-fiber paper
 
-**Working trial.** Keep Linen paper. Add one distinct Hemp paper and one distinct Cotton paper recipe. Each uses its own crop. All 13 writing materials now supply a single map each.
+**Applied under existing rules · December 28, 2026.** Retain Linen paper from Flax. Hemp paper and Cotton paper each use one named crop. The recipes preserve the sheet costs and map yields used in D53D.
+
+All 13 sheet types have a use across 22 map recipes. The eight intermediate maps follow the fixed assignments under D52E.
 
 | Textile production | Farming required | Sheet | Exact input | Input MU | Work MU | Offer MU | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 30 | 80 | Linen paper | 1 × Flax | 3 | 6.6 | 10.6 | Existing |
-| 70 | 80 | Hemp paper | 1 × Hemp | 7 | 15.4 | 23.4 | Audit trial |
-| 90 | 90 | Cotton paper | 1 × Cotton | 9 | 19.8 | 29.8 | Audit trial |
+| 70 | 80 | Hemp paper | 1 × Hemp | 7 | 15.4 | 23.4 | Fixed |
+| 90 | 90 | Cotton paper | 1 × Cotton | 9 | 19.8 | 29.8 | Fixed |
 
 One batch consumes one unit of the specified crop, takes 14 seconds and produces one inedible sheet. Each offer includes 1 MU of setup. Count the crop value once and pay for the full 14 seconds at the recipe level. D35 quality rules apply. Purchased crops qualify at the same required scores. D40B forest finds, thread, finished fabric and other crops cannot fill these slots.
 
 **Progression.** Flax, Hemp and Cotton unlock as crops at Farming 30, 70 and 90. The papermaker still needs Farming 80 for the first two sheets and 90 for the third. A cartographer who buys a finished sheet meets the map requirements independently.
 
-**D52E trial.** Use each crop at the matching geological map level. The higher sheet unlock increases the D43B factor. Charge only the sheet and seven seconds of work.
+**D52E · Geological maps.** Each recipe takes a specific sheet. Cotton paper gives Master maps their own input. Hemp paper supplies the middle of the progression. The sheet's unlock score determines the material factor for Cartography practice. Practical uses Linen paper and Meticulous uses Hemp paper.
 
-| Cartography | Map | Exact sheet | Material factor | Sheet MU | Map work MU | Estimated offer MU |
+| Cartography | Map | Exact sheet | Material factor | Sheet MU | Map work MU | Offer MU |
 | --- | --- | --- | --- | --- | --- | --- |
-| 30 | Geological map | Linen paper | 1.10× | 10.6 | 3.3 | 13.9 |
-| 70 | Detailed geological map | Hemp paper | 1.30× | 23.4 | 7.7 | 31.1 |
-| 90 | Master geological map | Cotton paper | 1.40× | 29.8 | 9.9 | 39.7 |
+| 20 | Basic geological map | Linen paper | 1.10× | 10.6 | 2.2 | 12.8 |
+| 40 | Practical geological map | Linen paper | 1.10× | 10.6 | 4.4 | 15 |
+| 60 | Detailed geological map | Hemp paper | 1.30× | 23.4 | 6.6 | 30 |
+| 80 | Meticulous geological map | Hemp paper | 1.30× | 23.4 | 8.8 | 32.2 |
+| 100 | Master geological map | Cotton paper | 1.40× | 29.8 | 11 | 40.8 |
 
-The working trial replaces the earlier single-paper proposal below. Neither thread nor finished fabric can replace the crop.
+The three-paper design replaces the earlier single-paper proposal below. Neither thread nor finished fabric can replace the crop.
 
 #### Historical comparison before F01 and F02
 
@@ -1308,7 +1685,7 @@ Flax unlocks at Farming 30. Linen thread remains at Textile production 0 with on
 
 **On hold.** Poplar, Birch, Spruce, Maple, Oak and Cedar bark paper have no proposed map use. The six drafts remain inactive. They cannot replace any approved sheet. The Poplar tool changes are listed in the audit.
 
-**Earlier estimates.** These draft estimates include one sheet and seven seconds of Cartography work with no setup charge. The Forestry map estimate stays at 4.3 MU because Pine still unlocks at Fletchery 0.
+**Historical estimates.** These draft estimates include one sheet and seven seconds of Cartography work with no setup charge. The Forestry map estimate stays at 4.3 MU because Pine still unlocks at Fletchery 0.
 
 | Cartography | Map draft | Proposed sheet | Previous MU | Revised MU |
 | --- | --- | --- | --- | --- |
@@ -1319,27 +1696,52 @@ Flax unlocks at Farming 30. Linen thread remains at Textile production 0 with on
 
 **Checks.** Test each Fletchery and Logging requirement separately. Confirm one matching log makes one sheet. Purchased logs qualify. Reject other species, boards and all six drafts on hold.
 
-### D52E · Cartography working trial
+### D52E · Cartography progression
 
-Thirteen unique bills cover all thirteen writing materials. Each map takes one sheet, seven seconds and no ink or setup. D35 rolls once. A cartographer must meet the listed skill and parent checks even with a purchased sheet. A parent choice means one of the two at the listed minimum. The papermaker’s skills do not transfer to the cartographer.
+**Approved December 28, 2026.** One Local map starts the skill. Fishing, Hunting, Forestry and Geological maps each have five levels of detail. Master and Expedition share the level 100 unlock. Expedition stays separate while its use is undecided.
 
-| Skill and score | Parent and score | Output | Exact ingredients | Seconds | Work MU | Offer MU |
-| --- | --- | --- | --- | --- | --- | --- |
-| Cartography 0 | Fishing 80 | Fishing map | 1 × Perch fishskin parchment | 7 | 1.1 | 5.3 |
-| Cartography 0 | Hunting 80 | Hunting map | 1 × Light vellum | 7 | 1.1 | 5.4 |
-| Cartography 20 | Fishing or Hunting 80 | Forestry map | 1 × Pine bark paper | 7 | 2.2 | 4.3 |
-| Cartography 30 | Fishing or Hunting 80 | Geological map | 1 × Linen paper | 7 | 3.3 | 13.9 |
-| Cartography 50 | Fishing 80 | Detailed fishing map | 1 × Carp fishskin parchment | 7 | 5.5 | 22.5 |
-| Cartography 50 | Hunting 80 | Detailed hunting map | 1 × Medium vellum | 7 | 5.5 | 12 |
-| Cartography 60 | Fishing or Hunting 80 | Detailed forestry map | 1 × Ash bark paper | 7 | 6.6 | 19.2 |
-| Cartography 70 | Fishing or Hunting 80 | Detailed geological map | 1 × Hemp paper | 7 | 7.7 | 31.1 |
-| Cartography 80 | Fishing 80 | Master fishing map | 1 × Salmon fishskin parchment | 7 | 8.8 | 35.4 |
-| Cartography 80 | Hunting 80 | Master hunting map | 1 × Heavy vellum | 7 | 8.8 | 18.6 |
-| Cartography 90 | Fishing or Hunting 90 | Master forestry map | 1 × Walnut bark paper | 7 | 9.9 | 28.8 |
-| Cartography 90 | Fishing or Hunting 90 | Master geological map | 1 × Cotton paper | 7 | 9.9 | 39.7 |
-| Cartography 100 | Fishing or Hunting 100 | Expedition map | 1 × Ironwood bark paper | 7 | 11 | 32 |
+| Cartography | Detail | Maps | D43B factor for eligible Navigation practice |
+| --- | --- | --- | --- |
+| 0 | Local | Nearby area | 1.00× |
+| 20 | Basic | Fishing, Hunting, Forestry, Geological | 1.05× |
+| 40 | Practical | Fishing, Hunting, Forestry, Geological | 1.15× |
+| 60 | Detailed | Fishing, Hunting, Forestry, Geological | 1.25× |
+| 80 | Meticulous | Fishing, Hunting, Forestry, Geological | 1.35× |
+| 100 | Master | Fishing, Hunting, Forestry, Geological | 1.45× |
+| 100 | Expedition | Reserved | Open |
 
-Keep the existing two level 0 routes. No global rule requires an item at every ten points in every skill. Level 10 and 40 gaps do not justify duplicate maps. Changing the forestry and geology gates outright would leave a Logging-only or Mining-only cartographer without a level 0 recipe. Keep these trial checks until that progression is redesigned.
+**Using a map.** D53A covers the 21 resource maps. The Navigation practice factor is separate from the discovery radius and number of views. Expedition use remains open.
+
+**Making a map.** Meet the listed Cartography level and one eligible parent at the minimum shown. “Any of five” means Fishing, Hunting, Logging, Mining or Navigation. The minimum is the greater of 80 and the map level. A qualifying parent never replaces the Cartography check. All five parent skills lead to one Cartography score.
+
+**Recipe rules.** One exact sheet plus seven seconds of work produces one graded map. No setup or ink. Roll D35 once. Manufacturing trains Cartography. Apply the material factor of the sheet to eligible Cartography practice and the map factor separately to eligible Navigation practice. Buying a sheet requires no papermaking skill. Reusing a type of sheet across recipes never permits substitution.
+
+| Cartography | Map | Eligible parent | Minimum | One exact sheet | Sheet MU | Work MU | Offer MU |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | Local map | Any of five | 80 | Pine bark paper | 2.1 | 1.1 | 3.2 |
+| 20 | Basic fishing map | Fishing or Navigation | 80 | Perch fishskin parchment | 4.2 | 2.2 | 6.4 |
+| 20 | Basic hunting map | Hunting or Navigation | 80 | Light vellum | 4.3 | 2.2 | 6.5 |
+| 20 | Basic forestry map | Logging or Navigation | 80 | Pine bark paper | 2.1 | 2.2 | 4.3 |
+| 20 | Basic geological map | Mining or Navigation | 80 | Linen paper | 10.6 | 2.2 | 12.8 |
+| 40 | Practical fishing map | Fishing or Navigation | 80 | Perch fishskin parchment | 4.2 | 4.4 | 8.6 |
+| 40 | Practical hunting map | Hunting or Navigation | 80 | Light vellum | 4.3 | 4.4 | 8.7 |
+| 40 | Practical forestry map | Logging or Navigation | 80 | Pine bark paper | 2.1 | 4.4 | 6.5 |
+| 40 | Practical geological map | Mining or Navigation | 80 | Linen paper | 10.6 | 4.4 | 15 |
+| 60 | Detailed fishing map | Fishing or Navigation | 80 | Carp fishskin parchment | 17 | 6.6 | 23.6 |
+| 60 | Detailed hunting map | Hunting or Navigation | 80 | Medium vellum | 6.5 | 6.6 | 13.1 |
+| 60 | Detailed forestry map | Logging or Navigation | 80 | Ash bark paper | 12.6 | 6.6 | 19.2 |
+| 60 | Detailed geological map | Mining or Navigation | 80 | Hemp paper | 23.4 | 6.6 | 30 |
+| 80 | Meticulous fishing map | Fishing or Navigation | 80 | Carp fishskin parchment | 17 | 8.8 | 25.8 |
+| 80 | Meticulous hunting map | Hunting or Navigation | 80 | Medium vellum | 6.5 | 8.8 | 15.3 |
+| 80 | Meticulous forestry map | Logging or Navigation | 80 | Ash bark paper | 12.6 | 8.8 | 21.4 |
+| 80 | Meticulous geological map | Mining or Navigation | 80 | Hemp paper | 23.4 | 8.8 | 32.2 |
+| 100 | Master fishing map | Fishing or Navigation | 100 | Salmon fishskin parchment | 26.6 | 11 | 37.6 |
+| 100 | Master hunting map | Hunting or Navigation | 100 | Heavy vellum | 9.8 | 11 | 20.8 |
+| 100 | Master forestry map | Logging or Navigation | 100 | Walnut bark paper | 18.9 | 11 | 29.9 |
+| 100 | Master geological map | Mining or Navigation | 100 | Cotton paper | 29.8 | 11 | 40.8 |
+| 100 | Expedition map | Any of five | 100 | Ironwood bark paper | 21 | 11 | 32 |
+
+**Fixed sheet assignments.** The eight Practical and Meticulous recipes reuse the Basic and Detailed sheets respectively. This preserves all 13 writing materials and requires no new grade of paper. All 22 map levels are approved. The Expedition recipe keeps Ironwood bark paper. Its destination, gameplay effect and use rules remain open.
 
 #### Historical comparison before the production audit
 
@@ -1371,7 +1773,7 @@ Each estimate assumes one purchased or self-made sheet, seven seconds of Cartogr
 
 **Trade-off.** Under B, the Detailed hunting estimate falls by 4.1 MU and the Detailed geological estimate rises by 4.1 MU. The cartographer earns the same work amount under either option. Both use all 11 sheets. The three geological maps share a fixed input, so Cartography level and the map’s eventual use distinguish them. No recipe allows substitutions.
 
-The working table above supersedes both alternatives. D53 remains inactive.
+The 22-map progression above supersedes both alternatives. D53 removes the manufactured routes and establishes Navigation at Tier 1.
 
 ## EX03 · Construction textiles
 
@@ -1492,3 +1894,83 @@ One 28-second batch produces one dish. The municipal offer is **47 MU**, includi
 - T86 · Make Carp and greens with purchased ingredients. Reject fresh carp in place of Pickled carp and Watercress in place of Water spinach. Reject Water spinach in the two Watercress dishes.
 
 **References.** D04 and R03 cover Butchery outputs. R06 and R07 distinguish aquaponics, stock preparation and pond rearing. D35 governs quality. R02 defines the tailoring routes. D37, D42B and D49A identify the tool and construction requirements. D29 covers recurring orders. T18 and T86 cover testing orders and permitted alternatives. The earlier optional meal and clothing examples were balance trials.
+
+### December 28, 2026 · Application of existing production rules
+
+Fixed the two additional paper recipes, eight map inputs, sixteen hide assignments, five household and commission products, the Copper wire loop and five Poplar or Aspen recipes. The 37 catalog entries retain their quantities and prices. The Logging summary includes Poplar at 10. Historical comparisons are unchanged. The subsequent EX01 and D43B approval settles practice for all 23 direct hide recipes.
+
+## Submarine operator
+
+**D48 · S04 · Approved December 28, 2026.** A builder needs Shipbuilding earned through Boatbuilding, the S04 blueprint, Boatbuilding 100, Alloying 90 and Deep-sea fishing 80. The operator needs Deep-sea fishing 80 and Navigation 80.
+
+| Requirement | Builder | Operator |
+| --- | --- | --- |
+| Shipbuilding Mastery | Earned through Boatbuilding | — |
+| S04 blueprint | Learned | — |
+| Boatbuilding | 100 | — |
+| Alloying | 90 | — |
+| Deep-sea fishing | 80 | 80 |
+| Navigation | — | 80 |
+| Port | Required | Required |
+
+Navigation is required only at the helm. A qualified buyer can pilot without Boatbuilding, Alloying, Shipbuilding or the blueprint. A builder who takes the helm must satisfy both checks. Both roles require Port access. The fishing chain requires Fishing 80, Aquaculture 80 and Canals and Waterworks. Only the Deep Mining path to Alloying requires Mountain Mines.
+
+### Minimum investment for S04
+
+| Skill chain | Builder | Operator | Both |
+| --- | ---: | ---: | ---: |
+| Logging 80, Sawmilling 80, Boatbuilding 100 | 260 | — | 260 |
+| Mining 80, either Smelting 80 or Deep Mining 80, Alloying 90 | 250 | — | 250 |
+| Fishing 80, Aquaculture 80, Deep-sea fishing 80 | 240 | 240 | 240 |
+| Navigation 80 | — | 80 | 80 |
+| **Total points** | **750** | **320** | **830** |
+| **Trained slots** | **9** | **4** | **10** |
+
+Count shared skills once. The Shipbuilding route and blueprint use no skill slots. These totals assume the builder can buy all components. Making parts personally can require additional skills and higher scores. Buying materials never waives the builder’s personal requirements.
+
+Both D49A variants keep their existing parts values of 199,900 MU for the Steel beam variant and 199,892.4 MU for Lightweight casing. The same builder and operator checks apply to both. Navigation 80 grants no exception to a resource’s gathering requirements.
+
+## Icebreaker qualifications
+
+**D48 · S10 · Option A approved December 28, 2026.** The Icebreaker operator needs Navigation 80, Deep-sea fishing 80 and Port access. The fishing chain also requires Fishing 80, Aquaculture 80 and Canals and Waterworks.
+
+**Passage to Frozen Waters.** A player who lacks either skill can reach Frozen Waters as a passenger aboard an Icebreaker piloted by a qualified captain. Check the player taking the helm, including after a handoff. The trip grants no piloting or harvesting qualifications. Each player uses their own gathering skills. A passenger with Navigation 80 and a captain with only Deep-sea fishing 80 cannot combine their scores. One person must meet both thresholds at the helm.
+
+**Construction.** The existing builder specification stays unchanged. Earn Shipbuilding through Alloying, learn the S10 blueprint and meet Alloying 100, Boatbuilding 90 and Port access. D49A parts retain their value of 150,013.2 MU. Building an Icebreaker does not itself authorize the builder to pilot it.
+
+| Role | Personal scores | Trained slots | Points |
+| --- | --- | ---: | ---: |
+| Builder | Alloying 100 and Boatbuilding 90 | 6 | 510 |
+| Operator | Navigation 80 and Deep-sea fishing 80 | 4 | 320 |
+| Both | All four scores | 10 | 830 |
+
+The totals include each prerequisite once and assume purchased parts. The builder may qualify for Alloying through Smelting or Deep Mining. Only the latter requires Mountain Mines. Passengers have no minimum score in either operating skill to ride.
+
+## Offshore trawler qualifications
+
+**D48 · S11 · Revised Option A approved December 28, 2026.** The Offshore trawler operator needs Deep-sea fishing 80 and Food Preservation 80. Navigation is optional. It helps locate mapped fishing grounds.
+
+**Mastery I · Prosperity.** Trawling lands ordinary catches in bulk. It does not automatically preserve the catch, bypass species or recipe requirements, or grant entry to Frozen Waters. At the minimum operating scores, a player can catch Swordfish and make Cured swordfish. Tuna and Tuna reserve retain their separate level 90 requirements.
+
+The builder needs the Deep-sea fishing route into Shipbuilding, the S11 blueprint, Deep-sea fishing 80 and Boatbuilding 90. Food Preservation is required only for operation. A qualified buyer can operate without Shipbuilding, Boatbuilding or the blueprint. Both roles require Port access, Canals and Waterworks, Fishing 80 and Aquaculture 80. Fishing 80 also opens the fish preservation branch and counts once.
+
+| Role | Required personal scores | Trained slots | Points |
+| --- | --- | ---: | ---: |
+| Builder | Deep-sea fishing 80 and Boatbuilding 90 | 6 | 490 |
+| Operator | Deep-sea fishing 80 and Food Preservation 80 | 4 | 320 |
+| Both | Deep-sea fishing 80, Boatbuilding 90 and Food Preservation 80 | 7 | 570 |
+
+The totals include all prerequisites and assume purchased parts. The builder’s wood chain adds Logging 80 and Sawmilling 80. The approved components cost 75,405.2 MU. EX03 still accepts any combination of 20 finished Linen fishing nets and Wool fishing nets.
+
+## Sailing vessel role
+
+**D48 · S01 · For review.** Should the Sailing vessel let players travel independently on existing sea routes or open new destinations?
+
+| Option | Classification | What the player gains |
+| --- | --- | --- |
+| A · Recommended | Mastery I · Prosperity | Independent travel on ordinary sea routes with Port access. Navigation remains optional. |
+| B | Mastery II · Discovery | Access to a new destination. Its location and entry rules would need to be defined. |
+
+The Port already opens ocean travel. S01 gives its owner control over departure times. The Icebreaker still carries travelers to Frozen Waters, and the submarine retains its diving role. Under Option A, operating requires no fishing, manufacturing or Navigation score. Existing destination restrictions still apply.
+
+**Builder.** Keep the Tailoring route into Shipbuilding, Tailoring 80, Carpentry 70, Port access and the S01 blueprint. Purchased components remain eligible. Both approved variants retain three ordinary sails under EX03. The Cast bracket parts list costs 25,115 MU and the Weatherproof plate parts list costs 25,156.6 MU.

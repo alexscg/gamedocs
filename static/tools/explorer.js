@@ -319,7 +319,7 @@ function plan(){
   if(route.size&&market.has(n)){traded.add(n);items.set(n,(items.get(n)||0)+mult);return}
   if(route.size)names.add(n);
   if(x.k)x.k.split(' + ').forEach(k=>village.add(k));
-  if(x.u!=null){train(x.s,x.u);if(x.r)train(x.r,x.w)}
+  if(x.u!=null){train(x.s,x.u);if(x.r){const parents=x.r.split(" or ");train(parents.find(a=>toTrain.has(a))||parents[0],x.w)}}
   if(x.req)for(let [s,u]of Object.entries(x.req))train(s,u);
   if(x.grade)train(Object.keys(x.req).sort((a,b)=>x.req[b]-x.req[a])[0],x.grade);
   let parts=dry.has(n)?x.v[dry.get(n)][1]:inputs(x);
@@ -338,7 +338,7 @@ function plan(){
   }
  }
  for(let [skill] of toTrain)if(prior[skill]){
-  let options=skill==='Food preservation'?['Fishing','Hunting']:skill==='Butchery'?['Animal husbandry','Hunting']:skill==='Textile production'?['Farming','Animal husbandry']:[prior[skill]];
+  let options=skill==='Food preservation'?['Fishing','Hunting']:skill==='Butchery'?['Animal husbandry','Hunting']:skill==='Textile production'?['Farming','Animal husbandry']:skill==='Cartography'?['Fishing','Hunting','Logging','Mining','Navigation']:[prior[skill]];
   train(options.find(a=>toTrain.has(a))||options[0],80);
   if(skill==='Deep Mining')village.add('Mountain Mines');
   if(skill==='Aquaculture')village.add('Canals and Waterworks')

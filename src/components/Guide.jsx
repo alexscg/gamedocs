@@ -16,7 +16,7 @@ const tools=[
   ['Skill tree','Trace dependencies and compare production paths with a limited number of skill slots.',GitFork,'skill-tree'],
   ['Harvest explorer','Follow resources and harvests from their sources to the products that use them.',Sprout,'harvest-explorer'],
   ['Manufacturing explorer','Trace ingredients and compare the skills needed to make or buy each part.',Factory,'manufacturing-explorer'],
-  ['Production audit','Review the current 597 working entries, exact recipes and pending decisions.',NotebookTabs,'production-audit'],
+  ['Production audit','Review the current 614 working entries, exact recipes and pending decisions.',NotebookTabs,'production-audit'],
   ['Extraction success','See how experience changes the chance of coming away empty-handed.',Pickaxe,'extraction'],
   ['Resource odds','Compare the mix of resources a successful attempt can yield.',Shapes,'resource-odds'],
   ['Earnings calculator','Compare municipal earnings, input costs and time spent working.',ChartNoAxesCombined,'earnings'],

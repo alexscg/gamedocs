@@ -92,7 +92,7 @@ const audit=JSON.parse(read('data/Rimebridge-D05.json'));
 const working=audit.entries.filter(e=>e.scope!=='Design draft');
 const recipes=JSON.parse(read('tools/explorer-catalog.js').split('const explorerCatalog = ')[1].trim().slice(0,-1));
 const byName=new Map(recipes.map(item=>[item.n,item]));
-if(working.length!==597||audit.audit.items.length!==601||audit.entries.length-working.length!==26||audit.audit.downstream.length!==132)issues.add('Incomplete audit');
+if(working.length!==614||audit.audit.items.length!==618||audit.entries.length-working.length!==25||audit.audit.downstream.length!==132)issues.add('Incomplete audit');
 if(byName.size!==recipes.length)issues.add('Duplicate explorer entry');
 for(const e of working){
   const r=byName.get(e.name);
@@ -156,6 +156,6 @@ if(issues.size){
     appendFileSync(process.env.GITHUB_STEP_SUMMARY, '### Rimebridge '+build.release+' · ['+build.label+']('+build.runUrl+') · ['+build.shortSha+']('+build.commitUrl+')\n\nVerified the build footer on '+versionedPages+' pages.\n');
   }
   console.log('Verified '+entries.size+' design log entries, 75 machines, 124 tool upgrades and 3 formula pages.');
-  console.log('Verified '+byName.size+' explorer entries, 597 working audit entries, 601 items and 132 downstream bills.');
+  console.log('Verified '+byName.size+' explorer entries, 614 working audit entries, 618 items and 132 downstream bills.');
   console.log('Checked '+sourceDocs.length+' documents, '+frames.size+' interactive tools, '+results.length+' search entries and '+links+' local references at '+base);
 }

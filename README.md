@@ -14,7 +14,7 @@ The compiled preview in `build/` says **Local build**. GitHub Actions regenerate
 
 ## Publish from your existing checkout
 
-Start with a clean checkout of `main`. For the v1.2.0 to v1.3.0 update, merge the ZIP contents into the folder that contains `package.json`. Overwrite matching files and keep the rest of each folder, including the existing deployment workflow. Keep the ZIP outside your repository. Run the local rebuild below to clear obsolete generated assets before staging your changes.
+Start with a clean checkout of `main`. For the v1.3.0 to v1.4.0 update, merge the ZIP contents into the folder that contains `package.json`. Overwrite matching files and keep the rest of each folder, including the existing deployment workflow. Keep the ZIP outside your repository. Run the local rebuild below to clear obsolete generated assets before staging your changes.
 
 Run these commands in Bash or Git Bash from the directory containing `package.json`.
 
@@ -27,7 +27,7 @@ git diff --cached --stat -- . ':(exclude)build/**'
 Check the branch, workflow and staged changes before you publish. Keep ZIP archives and personal files out of the commit.
 
 ```bash
-git commit -m "Publish Rimebridge v1.3.0 production audit" &&
+git commit -m "Publish Rimebridge v1.4.0 production audit" &&
 git push origin main
 ```
 
@@ -88,6 +88,6 @@ Keep pages in the top level of `docs/`. Use double-quoted titles, unique slash-p
 
 For a different host, set `SITE_URL` to its origin and `BASE_URL` to its mount path, including both slashes. Keep the same settings when building, checking and previewing. The default deployment has no external search dependency. All published design notes are visible to site visitors.
 
-## v1.3.0 · December 27 production audit
+## v1.4.0 · December 28 production audit
 
-Use the new Production audit tool for 597 working entries, 601 items, exact recipes, care cycles, food, current municipal values and 132 downstream bills. Navigation and the 27 revised machine quantity proposals remain pending. The original catalog PDFs, skill tree, resource-odds simulator and earlier calculator examples are retained as v1.2.0 references. Merge the update ZIP into the existing v1.2.0 root and run `npm ci && npm run verify && npm audit` prior to staging. The build removes obsolete compiled assets.
+Use the new Production audit tool for 614 working entries, 618 items, exact recipes, care cycles, food, current municipal values and 132 downstream bills. Navigation and 22 map recipes are approved; 21 resource maps are enabled. All 75 machine bills reconcile. Expedition map use and remaining Mastery decisions are open. The original catalog PDFs, skill tree, resource-odds simulator and earlier calculator examples are retained as v1.2.0 references. Merge the update ZIP into the existing v1.3.0 root and run `npm ci && npm run verify && npm audit` prior to staging. The build removes obsolete compiled assets.
