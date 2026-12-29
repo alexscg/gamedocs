@@ -4,8 +4,6 @@ slug: /work-time
 sidebar_label: "Work time & profitability"
 ---
 
-**v1.4.0 working design.** The [December 28 production audit](./production-audit.mdx#interactive) defines the current recipes, prices, unlocks and approved machinery quantities. [Cartography and Navigation](./cartography.mdx) records the latest skill mechanics. Earlier examples and printable catalogs are historical comparisons wherever they differ.
-
 import Jump from '@site/src/components/Jump';
 
 | Tier | Output at score 50 | Sales (MU) | Inputs | Wear | Net (MU) |
@@ -55,32 +53,34 @@ The 84-second comparison assumes materials on hand. The cakes earn 129.6 MU afte
 
 <Jump id="r06-aquaponics-trial" />
 
-**R06 · Aquaponics trial.** Fishing 80, Aquaculture 50 and Canals and Waterworks open the combined bed. Supply one carp stock and one wheat per harvest. The bed produces carp and watercress even at Farming 0. Watercress grown in a field still requires Farming 50 and Canals and Waterworks. Carp and watercress still sell for 5 MU each. Spreading the 360 MU purchase over 120 harvests allocates 3 MU per harvest. The bed remains usable indefinitely. Carp stock costs 17 MU, including the work to prepare it, and wheat feed costs 2 MU.
+**R06 · Aquaponics.** Fishing 80, Aquaculture 50 and Canals and Waterworks unlock a bed using one Carp stock and one Wheat. Water spinach is a distinct crop. Field Watercress cannot replace it in Carp and greens.
 
 | Average 35-second harvest | MU |
 | --- | --- |
-| 8.9 carp and 1 watercress at 5 each | 49.5 |
+| 8.9 carp and 1 Water spinach at 5 each | 49.5 |
 | Stock and feed | −19 |
 | Setup allocation | −3 |
 | Tier 2 net for 14 seconds of handling and 21 seconds of growth | **27.5** |
 | Tier 1 comparison for five directly caught carp | **25** |
 
-Four carp plus one watercress cover costs. Test **89 carp and 10 watercress over 10 harvests** to pay for work at the tier 2 rate. The setup recovers its price after 120 harvests at that rate. Recovering the investment over 60 harvests reduces the trial net to 24.5 MU, **10.9% below target**. If half the growth time earns money elsewhere at the same rate, combined net rises to 35.75 MU, **30% above target**.
-
-**If half the growth time is consistently productive**, try 42 seconds of growth plus 14 seconds of handling. The player has 21 seconds for other work worth 16.5 MU. With the bed’s 27.5 MU, that gives **44 MU in 56 seconds**, exactly the tier 2 target. If players cannot use the wait, keep 21 seconds of growth.
+Compare 89 Carp plus 10 Water spinach in ten bed harvests with 95 Carp from ten ordinary pond cycles. Never sell the plant twice.
 
 ## Pond yields to test {#pond-yields-to-test}
 
-**One pond cycle takes 35 seconds in the trial.** Spend seven seconds stocking and feeding, wait 21 and spend seven collecting. Use one batch of [prepared stock](./livestock.mdx#r07-preparing-stock-and-raising-fish), one wheat worth 2 MU and a 1 MU share of the 120 MU pond setup spread across 120 harvests. Target five steps at the stock recipe’s tier 2 rate with no earnings during the wait. Fish sell individually at wild prices. Round up the break-even count. Carry fractions between harvests to meet the average yield.
+**One pond cycle takes 35 seconds.** Stock and feed for seven seconds, wait 21 and collect for seven. Purchased stock requires Fishing 80, the listed Aquaculture score and Canals and Waterworks. Preparing stock also checks the matching fish requirement. Each cycle consumes one named stock and one Wheat. Setup costs 1 MU.
 
-| Stock used | Cost with feed and setup share | MU per fish | Fish to cover costs | Target net (MU) | Average fish per harvest |
-| --- | --- | --- | --- | --- | --- |
-| Perch fry | 7.2 | 1 | 8 | 5.5 | 12.7 |
-| Bluegill stock | 10.4 | 2 | 6 | 11 | 10.7 |
-| Trout stock | 13.6 | 3 | 5 | 16.5 | 10 + 1/30 |
-| Carp stock | 20 | 5 | 4 | 27.5 | 9.5 |
-| Salmon stock | 27.4 | 8 | 4 | 38.5 | 8.2375 |
-| Whitefish stock | 27.8 | 4 | 7 | 49.5 | 19.325 |
-| Sturgeon stock | 36 | 10 | 4 | 55 | 9.1 |
+| Aquaculture | Stock | Adult | Fish per cycle, exact average | Net MU |
+| --- | --- | --- | --- | --- |
+| 0 | Perch fry | Perch | 127/10 | 5.5 |
+| 10 | Bluegill stock | Bluegill | 341/30 | 8.25 |
+| 20 | Flounder stock | Flounder | 107/10 | 11.0 |
+| 30 | Trout stock | Trout | 301/30 | 16.5 |
+| 40 | Whitefish stock | Whitefish | 97/10 | 22.0 |
+| 50 | Carp stock | Carp | 19/2 | 27.5 |
+| 60 | Pike stock | Pike | 281/30 | 33.0 |
+| 70 | Bass stock | Bass | 649/70 | 38.5 |
+| 80 | Salmon stock | Salmon | 46/5 | 44.0 |
+| 90 | Chinook stock | Chinook | 823/90 | 49.5 |
+| 100 | Sturgeon stock | Sturgeon | 91/10 | 55.0 |
 
-**Whitefish need a yield test.** Stock unlocks at Aquaculture 90, but each fish sells for only 4 MU. The target requires an average of 19.325 fish every 35 seconds. Test whether a pond can support that output without flooding the market or making preservation too easy.
+Test 97 Whitefish over ten cycles and 341 Bluegill over 30. These figures describe averages across repeated trials.

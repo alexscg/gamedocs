@@ -13,7 +13,7 @@ const paths = [
 ];
 const tools=[
   ['Skill & recipe planner','Allocate points and test individual blueprints, builder qualifications and operating skills.',SlidersHorizontal,'skill-planner'],
-  ['Skill tree','Trace dependencies and compare production paths with a limited number of skill slots.',GitFork,'skill-tree'],
+  ['Skill tree','Explore 32 skills and four Masteries. Trace dependencies and compare production paths with a limited number of skill slots.',GitFork,'skill-tree'],
   ['Harvest explorer','Follow resources and harvests from their sources to the products that use them.',Sprout,'harvest-explorer'],
   ['Manufacturing explorer','Trace ingredients and compare the skills needed to make or buy each part.',Factory,'manufacturing-explorer'],
   ['Production audit','Review the current 614 working entries, exact recipes and pending decisions.',NotebookTabs,'production-audit'],
@@ -51,8 +51,8 @@ export function Tools({full=false}){
  return <div className="rb-tool-links">{tools.map(([label,,Icon,path])=><Link key={path} to={'/docs/'+path+'/#interactive'}><Icon size={17}/>{label}<ArrowRight size={15}/></Link>)}</div>;
 }
 export function CatalogDownload(){
- return <a className="rb-download" href={useBaseUrl('/Rimebridge-Machine-Catalog.pdf')} download><NotebookTabs size={22}/> <span>Download the machinery catalog <small>PDF · 31 pages</small></span><Download size={18}/></a>;
+ return <a className="rb-download" href={useBaseUrl('/Rimebridge-Machine-Catalog.pdf')} download><NotebookTabs size={22}/> <span>Download the machinery catalog <small>PDF · 31 pages · 75 builds</small></span><Download size={18}/></a>;
 }
 export function ToolDownloads(){
- return <a className="rb-download" href={useBaseUrl('/Rimebridge-Tools.pdf')} download><NotebookTabs size={22}/> <span>Download Tools of the trades <small>PDF · 27 pages</small></span><Download size={18}/></a>;
+ return <a className="rb-download" href={useBaseUrl('/Rimebridge-Tools.pdf')} download><NotebookTabs size={22}/> <span>Download Tools of the trades <small>PDF · 27 pages · 124 upgrades</small></span><Download size={18}/></a>;
 }

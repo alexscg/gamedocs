@@ -8,8 +8,6 @@ sidebar_label: "Professions & skill access"
 
 Seven starter skills share 100 points at up to 30 each. Navigation at zero uses deliberate wayfinding or NPC tasks; it takes one slot when trained. [Cartography](./cartography.mdx) has five eligible Tier 1 parents. See the current Tier 1 resource schedules for Lead, Poplar, Aspen and shared starters. Below, old worked examples are preserved for comparison.
 
-**v1.4.0 working design.** The [December 28 production audit](./production-audit.mdx#interactive) defines the current recipes, prices, unlocks and approved machinery quantities. [Cartography and Navigation](./cartography.mdx) records the latest skill mechanics. Earlier examples and printable catalogs are historical comparisons wherever they differ.
-
 import Jump from '@site/src/components/Jump';
 
 **A profession is how a player makes a living.** A farmer might grow wheat, raise cattle or do both. Skills are the individual abilities the player trains. Every resident has the same starting skills available and the same basic tools. Infrastructure can open new skills or give the whole village new ways to use existing skills. Each resident chooses which ones to train.
@@ -20,14 +18,14 @@ import Jump from '@site/src/components/Jump';
 
 **Character creation.** Divide **100 starting points** among the seven level 1 skills. Each can receive **0–30** in any combination totaling 100. That means at least four skills get points. All seven have an available activity at 0, including skills that received no points. Every skill has a score from 0 to 100.
 
-**Example starting build.** Four skills receive all 100 points. This historical resource example predates D53D-2 and Navigation.
+**Example starting build.** Four of seven skills share 100 points. A skill with zero points uses no slot.
 
 | Level 1 skill | Starting points | Available immediately | Next output |
 | --- | --- | --- | --- |
-| Mining | 30 | Stone, Tin ore, Iron ore | Copper ore at 40 |
-| Logging | 30 | Pine logs, Poplar logs, Birch logs | Spruce logs at 40 |
-| Fishing | 30 | Perch, Bluegill, Trout | Whitefish at 40 |
-| Hunting | 10 | Rabbit | Wild quail at 20 |
+| Mining | 30 | Stone, Lead ore, Tin ore, Iron ore | Copper ore at 40 |
+| Logging | 30 | Pine logs, Poplar logs, Aspen logs, Birch logs | Spruce logs at 40 |
+| Fishing | 30 | Perch, Bluegill, Flounder, Trout | Whitefish at 40 |
+| Hunting | 10 | Rabbit, Partridge | Wild quail at 20 |
 | Farming | 0 | Apples | Wheat at 20 |
 | Animal husbandry | 0 | Chickens | Domestic quail at 20 |
 | Navigation | 0 | NPC wayfinding | Cartography access at 80 |
@@ -72,13 +70,14 @@ import Jump from '@site/src/components/Jump';
 
 ### Mining and Smelting {#mining-and-smelting}
 
-Players can gather stone at Mining 0, tin ore at 20, iron ore at 30 and copper ore at 40. At Mining 80 the player can gather platinum, start smelting iron at Smelting 0, and start shaping stone at Stoneworking 0. Stone never enters the smelter.
+Mining starts with Stone. Lead ore opens at 10, Tin at 20, Iron at 30 and Copper at 40. Mining 80 opens Smelting, where Lead ingot requires Smelting 10.
 
 <Jump id="material-mining-to-gather-smelting-to-process-mining-needed" />
 
 | Material | Mining to gather | Smelting to process | Mining needed to smelt |
 | --- | --- | --- | --- |
 | Stone | 0 | Cannot be smelted | Stoneworking instead |
+| Lead ore | 10 | 10 | 80 |
 | Tin ore | 20 | 20 | 80 |
 | Iron ore | 30 | 0 | 80 |
 | Copper ore | 40 | 30 | 80 |

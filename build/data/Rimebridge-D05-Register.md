@@ -1,11 +1,13 @@
 # Rimebridge · D05 recipe rules and exception register
 
-**D48 · Shipbuilding.** Operator requirements are approved for [S04](#submarine-operator), [S10](#icebreaker-qualifications) and [S11](#offshore-trawler-qualifications). [S01 Sailing vessel](#sailing-vessel-role) is next for review.
+**D48 · Shipbuilding.** [S01](#sailing-vessel-role), [S02](#ocean-cutter-role), [S03](#passenger-ferry-role), [S04](#submarine-operator), [S10](#icebreaker-qualifications) and [S11](#offshore-trawler-qualifications) have approved roles. S05 Timber barge is next for review.
+
+**Documentation reconciliation · T187.** The Port requires 280 Hemp cord at 37 MU each. Its materials cost 37,240 MU in addition to 35,000 MU cash. Machinery retains the D42B split after predecessor credit. T23 covers the Water spinach bed and eleven ponds. T108 covers the 22 edible adult fish. All 109 Mastery bills include the named variants. S05 remains open.
 
 **General rule adopted December 22, 2026** · Tiers 1–3  
 **Substitution review complete · 6 of 6 decisions recorded.** EX01–EX03 approved. EX04 and EX06 rejected. EX05 approved under the municipal economy rules. The revised R06 crop and Cooking recipe are approved for playtesting.
 
-## Production audit · Updated December 28, 2026
+## Production audit · Updated December 29, 2026
 
 The working design covers **614 entries and 618 distinct items**. Of the 32 skills, 31 have production entries. The seventh Tier 1 skill, Navigation, trains through active exploration. The catalog includes gathering, care, equipment, the combined carp bed and its separately indexed plant. It excludes 25 deferred papers and the 13 eliminated route recipes. The eleven ordinary pond cycles link to existing adult species.
 
@@ -168,7 +170,7 @@ For example, M10-2 credits the Mechanical grain mill at 50,000 MU. Its approved 
 | Character creation | Share 100 points across seven Tier 1 skills, up to 30 each. Score 0 costs no slot. Starting points or later training use one ordinary slot. Players can cap practice at 0. |
 | First activity | Take a village NPC clue and identify a local landmark on foot. No map, land, infrastructure or equipment is required. |
 | Practice | Apply D43B to deliberate wayfinding, first discoveries and NPC tasks. Mapless practice stays at 1× and can continue to 100. No automatic credit for walking, fast travel, reopening a map or repeating a solved trip. |
-| Ship operators | D48 requires Navigation 80 and Deep-sea fishing 80 at the helm of S04 and S10. An Icebreaker passenger can ride with a qualified captain without either score. Navigation is optional for S11. |
+| Ship operators | S01 requires Navigation 50, S02 requires 70 and S03 requires 60. S04 and S10 each require Navigation 80 and Deep-sea fishing 80. Icebreaker passengers may ride with a qualified captain. Navigation is optional for S11. |
 | Map use | Apply the map factor to eligible exploration. Movement hides the map. A higher Navigation score increases the distance at which its holder reveals the resource. |
 | Limits | Keep ordinary travel, resource requirements and destination restrictions intact. Navigation alone never multiplies yield. See the D53D-1 trial for mapped sites. |
 
@@ -1964,13 +1966,48 @@ The totals include all prerequisites and assume purchased parts. The builder’s
 
 ## Sailing vessel role
 
-**D48 · S01 · For review.** Should the Sailing vessel let players travel independently on existing sea routes or open new destinations?
+**D48 · S01 · Option A approved December 28, 2026.** Mastery I · Prosperity. S01 gives its owner independent travel on ordinary sea routes, including visits to coastal settlements and transport of personal goods. The operator needs Navigation 50 and Port access.
 
-| Option | Classification | What the player gains |
-| --- | --- | --- |
-| A · Recommended | Mastery I · Prosperity | Independent travel on ordinary sea routes with Port access. Navigation remains optional. |
-| B | Mastery II · Discovery | Access to a new destination. Its location and entry rules would need to be defined. |
+The builder must earn Shipbuilding through Tailoring, learn the S01 blueprint and have Tailoring 80, Carpentry 70 and Port access. Navigation 50 applies at the helm. A qualified buyer can sail without the blueprint, Shipbuilding or a fishing qualification. A builder needs Navigation 50 only if they also sail the vessel. Existing destination and harvesting rules apply. S01 cannot enter Frozen Waters or reach submarine dive sites.
 
-The Port already opens ocean travel. S01 gives its owner control over departure times. The Icebreaker still carries travelers to Frozen Waters, and the submarine retains its diving role. Under Option A, operating requires no fishing, manufacturing or Navigation score. Existing destination restrictions still apply.
+| Role | Personal scores | Trained slots | Points |
+| --- | --- | ---: | ---: |
+| Builder | Tailoring 80 and Carpentry 70 | 6 | 470 |
+| Operator | Navigation 50 | 1 | 50 |
+| Both | Tailoring 80, Carpentry 70 and Navigation 50 | 7 | 520 |
 
-**Builder.** Keep the Tailoring route into Shipbuilding, Tailoring 80, Carpentry 70, Port access and the S01 blueprint. Purchased components remain eligible. Both approved variants retain three ordinary sails under EX03. The Cast bracket parts list costs 25,115 MU and the Weatherproof plate parts list costs 25,156.6 MU.
+These minimums assume purchased parts. Farming 80 or Animal husbandry 80 opens Textile production. Textile production 80 opens Tailoring. Logging 80 leads to either Sawmilling 80 or Fletchery 80 for Carpentry. A builder on the Fletchery route can fit purchased timber frames.
+
+Both approved variants use three ordinary finished sails under EX03. The Cast bracket parts list costs 25,115 MU and the Weatherproof plate parts list costs 25,156.6 MU. The same qualifications apply to both.
+
+## Ocean cutter role
+
+**D48 · S02 · Option A approved December 29, 2026.** Mastery I · Prosperity. The Ocean cutter carries one operator and up to three passengers, for four players aboard. It crosses the same ordinary sea routes faster than the S01 Sailing vessel.
+
+The operator needs Navigation 70 and Port access. Passengers may ride without Navigation. A passenger taking the helm must meet the operator requirements. The builder earns Shipbuilding through Tailoring and needs the S02 blueprint, Tailoring 90, Boatbuilding 70 and Port access. Navigation applies only when operating the cutter. No new destination access. Frozen Waters and submarine dive sites retain their existing restrictions. The exact speed advantage is open for playtesting.
+
+| Role | Personal scores | Trained slots | Points |
+| --- | --- | ---: | ---: |
+| Builder | Tailoring 90 and Boatbuilding 70 | 6 | 480 |
+| Operator | Navigation 70 | 1 | 70 |
+| Both | Tailoring 90, Boatbuilding 70 and Navigation 70 | 7 | 550 |
+
+Both builder paths include Textile production 80 through Farming 80 or Animal husbandry 80. Logging 80 and Sawmilling 80 open Boatbuilding. The minimum totals assume purchased parts. A qualified buyer can operate without fishing, manufacturing, Shipbuilding or the blueprint.
+
+The approved parts list costs 50,541 MU. EX03 allows any mix of four finished Reinforced hemp sails and Reinforced alpaca sails. The speed comparison uses the same passage and travel conditions with each vessel within its passenger limit.
+
+## Passenger ferry role
+
+**D48 · S03 · Option A approved December 29, 2026.** Mastery I · Prosperity. The Passenger ferry carries up to seven passengers plus one operator, for eight players aboard. It travels between established ports more slowly than S01.
+
+The operator needs Navigation 60 and Port access. Passengers may ride without Navigation. When the helm changes hands, check the new operator and count the previous operator as a passenger if still aboard. The builder needs Shipbuilding earned through Boatbuilding, the S03 blueprint, Boatbuilding 80, Carpentry 80 and Port access. Navigation applies only at the helm. S03 grants no special destination access. The exact speed difference remains open for playtesting.
+
+| Role | Personal scores | Trained slots | Points |
+| --- | --- | ---: | ---: |
+| Builder | Boatbuilding 80 and Carpentry 80 | 4 | 320 |
+| Operator | Navigation 60 | 1 | 60 |
+| Both | Boatbuilding 80, Carpentry 80 and Navigation 60 | 5 | 380 |
+
+The minimum builder path shares Logging 80 and Sawmilling 80 across both trades. The totals assume purchased parts. Shipbuilding and its blueprint take no trained slots. A qualified buyer can operate without building skills or the blueprint. The approved parts list stays at 24,960.2 MU.
+
+Six passengers travel together in one crossing. One Ocean cutter needs two loaded crossings for that group, excluding any empty return trip.

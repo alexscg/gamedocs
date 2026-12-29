@@ -14,7 +14,7 @@ The compiled preview in `build/` says **Local build**. GitHub Actions regenerate
 
 ## Publish from your existing checkout
 
-Start with a clean checkout of `main`. For the v1.3.0 to v1.4.0 update, merge the ZIP contents into the folder that contains `package.json`. Overwrite matching files and keep the rest of each folder, including the existing deployment workflow. Keep the ZIP outside your repository. Run the local rebuild below to clear obsolete generated assets before staging your changes.
+Start with a clean checkout of `main`. For the v1.4.0 to v1.5.0 update, merge the ZIP contents into the folder that contains `package.json`. Overwrite matching files and keep the rest of each folder, including the existing deployment workflow. Keep the ZIP outside your repository. Run the local rebuild below to clear obsolete generated assets before staging your changes.
 
 Run these commands in Bash or Git Bash from the directory containing `package.json`.
 
@@ -27,7 +27,7 @@ git diff --cached --stat -- . ':(exclude)build/**'
 Check the branch, workflow and staged changes before you publish. Keep ZIP archives and personal files out of the commit.
 
 ```bash
-git commit -m "Publish Rimebridge v1.4.0 production audit" &&
+git commit -m "Publish Rimebridge v1.5.0 guide reconciliation" &&
 git push origin main
 ```
 
@@ -39,7 +39,7 @@ Run `node preview.mjs` and open [http://127.0.0.1:3000/gamedocs/](http://127.0.0
 
 ## Rebuild locally
 
-Use Node.js 24 and npm in the updated checkout. Run the following commands from the project root.
+Use Python 3.9 or later, Node.js 24 and npm in the updated checkout. Run the following commands from the project root.
 
 ```bash
 npm ci &&
@@ -49,7 +49,7 @@ npm audit
 
 The verify command runs `npm run build` followed by `npm run check`. The build replaces `build/` and keeps all editable content in the source directories. The audit checks the locked dependencies against the registry at the time of the check.
 
-## Recipe explorers · v1.2.0 reference
+## Recipe explorers
 
 - In **Gathering → Harvest explorer**, choose Copper ore and trace a route to Submarine. Switch between harvesting, manufacturing and construction without leaving the explorer.
 - In **Items & recipes → Manufacturing explorer**, compare making every part with buying the seals and gaskets. The submarine example needs 15 trained skills from scratch, 12 with those two purchases and nine when buying all inputs.
@@ -88,6 +88,10 @@ Keep pages in the top level of `docs/`. Use double-quoted titles, unique slash-p
 
 For a different host, set `SITE_URL` to its origin and `BASE_URL` to its mount path, including both slashes. Keep the same settings when building, checking and previewing. The default deployment has no external search dependency. All published design notes are visible to site visitors.
 
-## v1.4.0 · December 28 production audit
+## v1.5.0 · December 29, 2026
 
-Use the new Production audit tool for 614 working entries, 618 items, exact recipes, care cycles, food, current municipal values and 132 downstream bills. Navigation and 22 map recipes are approved; 21 resource maps are enabled. All 75 machine bills reconcile. Expedition map use and remaining Mastery decisions are open. The original catalog PDFs, skill tree, resource-odds simulator and earlier calculator examples are retained as v1.2.0 references. Merge the update ZIP into the existing v1.3.0 root and run `npm ci && npm run verify && npm audit` prior to staging. The build removes obsolete compiled assets.
+The audit JSON in static/data supplies the 614 working entries, 618 inventory items, 132 downstream bills and six D48 role approvals. Review S05 next. No S05 operator rule or Expedition map effect is assumed.
+
+Before each build, scripts/sync.py updates the item catalog and the embedded simulator data. Keep operator benefits, model lifetimes and interface copy in their respective tool templates. The build uses the Python standard library. Set PYTHON to the interpreter path if necessary. Superseded tables remain in collapsed history sections and are omitted from default search. Design IDs retain their links.
+
+After editing the production data or print sources, install Playwright for Python and its Chromium browser. Run npm run catalogs before npm run verify. Set CHROMIUM if using a system Chromium. The committed PDFs and their manifest let the normal site build verify both print catalogs without installing a browser. The release checks cover approved roles, recipe inputs, gathering probabilities, project gates, planner paths, the checklist and the built search index.

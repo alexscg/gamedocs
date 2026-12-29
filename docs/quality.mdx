@@ -4,8 +4,6 @@ slug: /quality
 sidebar_label: "Manufacturing & quality"
 ---
 
-**v1.4.0 working design.** The [December 28 production audit](./production-audit.mdx#interactive) defines the current recipes, prices, unlocks and approved machinery quantities. [Cartography and Navigation](./cartography.mdx) records the latest skill mechanics. Earlier examples and printable catalogs are historical comparisons wherever they differ.
-
 import Jump from '@site/src/components/Jump';
 
 import Simulator from '@site/src/components/Simulator';
@@ -38,9 +36,9 @@ Only **Artisan** work can produce a Superior item. [Compare all three methods](#
 
 **Material quality in Tier 3.** Count each graded Tier 2 unit once. Give Inferior units a weight of **0.70**, Normal **1.00** and Superior **1.30**. The material factor **M** is the sum of these weights divided by the number of graded units. Leave ungraded ingredients out of both totals. Use **M = 1** when no graded Tier 2 units qualify, including when producing Tier 2 goods.
 
-**Mixed ingredients.** A canoe made with two Normal spruce boards and one Superior board has M = (1 + 1 + 1.30) / 3 = **1.10**. One board of each grade gives **1.00**. For a farmer’s hearty stew, only the beef counts. The ungraded corn leaves the beef’s effect unchanged.
+**Mixed ingredients.** A canoe made with two Normal spruce boards and one Superior board has M = (1 + 1 + 1.30) / 3 = **1.10**. One board of each grade gives **1.00**. For a Farmer’s beef and corn stew, only the beef counts. The ungraded corn leaves the beef’s effect unchanged.
 
-**Only Artisan work can produce Superior goods.** A potter can make [bowls](./tier-3.mdx#pottery) in a Standard run for the village or shape one by hand for a customer. The village pays 4.4 MU for an unused bowl of any grade. The buyer can negotiate a premium for longer life.
+**Only Artisan work can produce Superior goods.** A potter can make [bowls](./tier-3.mdx#audit-pottery) in a Standard run for the village or shape one by hand for a customer. The village pays 4.4 MU for an unused bowl of any grade. The buyer can negotiate a premium for longer life.
 
 | Name in inventory | Apparent Quality | Durability | Uses | Village offer |
 | --- | --- | --- | --- | --- |
@@ -94,7 +92,7 @@ $$
 | Bowl | 0 | 90 | 0.062% | 99.938% | 0% |
 | Glazed Crock | 90 | 90 | 0.062% | 99.938% | 0% |
 | Glazed Crock | 90 | 95 | 0.050% | 99.950% | 0% |
-| Embroidered Cloak | 100 | 100 | 0.040% | 99.960% | 0% |
+| Embroidered cotton cloak | 100 | 100 | 0.040% | 99.960% | 0% |
 
 <Jump id="from-skill-25-through-75-over-90-of-graded-items-are-normal" />
 
@@ -128,7 +126,7 @@ Start with the canoe. Change the three spruce boards to Superior and raise Boatb
 
 **Why barter matters.** A buyer choosing between two fresh bowls made from the same clay gets 50 more uses from a Superior Bowl than an Inferior Bowl. A potter can sell the Inferior Bowl to the village for cash and offer the Superior Bowl to a neighbor. Both players can see the item’s materials, grade and remaining uses.
 
-**Mastery and Apparent Quality.** All [99 current Mastery designs](./other-mastery.mdx#mastery-materials-24-proposed-recipes-beyond-machinery) are ungraded, including meals and voyage provisions. A design may [require Superior parts](./ingredient-rules.mdx#ingredient-choices) without passing that grade to the finished item. Mastery has no numerical skill score. A machine’s design sets its equipment grade and the [base odds for fully automated output](./machinery.mdx#automated-output). For example, a Grade 3 loom can produce an Inferior cloak. When the machine only assists a player, the player’s Standard or Artisan rules apply.
+**Mastery and Apparent Quality.** All 109 [Mastery bills](./other-mastery.mdx#current-mastery), including variants, yield ungraded outputs. Check explicit component grades at assembly. Automated products still roll their own grades.
 
 ## Fixed recipes and item properties · D34 {#properties-affected-by-ingredients}
 

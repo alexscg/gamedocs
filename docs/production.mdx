@@ -4,11 +4,9 @@ slug: /production
 sidebar_label: "Production chains"
 ---
 
-**v1.4.0 working design.** The [December 28 production audit](./production-audit.mdx#interactive) defines the current recipes, prices, unlocks and approved machinery quantities. [Cartography and Navigation](./cartography.mdx) records the latest skill mechanics. Earlier examples and printable catalogs are historical comparisons wherever they differ.
-
 import Jump from '@site/src/components/Jump';
 
-The village can produce **15 product categories with 27 skills** before building infrastructure. Only the six level 1 skills take starting points. Routes leading to the same product count once. Residents can sell intermediate goods or use them in their own workshops. Higher Farming yields more grain, Milling extracts more flour and Baking turns it into better bread.
+The following 15 examples illustrate local production. There are 29 trainable skills before projects. All seven Tier 1 skills accept starting points. A further path uses named sheets to produce [maps](./cartography.mdx). Reading one trains Navigation independently of Cartography.
 
 | Product | Skills for production from scratch | Decisions for the producer |
 | --- | --- | --- |
@@ -17,8 +15,8 @@ The village can produce **15 product categories with 27 skills** before building
 | Meat dishes | Hunting or Animal husbandry → Butchery → Cooking | Hunters can also take game and fowl directly to Food preservation, then Cooking. |
 | Live animals | Hunting → Catching | Sell live animals to players who raise livestock. |
 | Leather goods | Hunting or Animal husbandry → Butchery → Leatherworking | Turn hides from game or livestock into bellows or other leather goods. |
-| Clothing | Farming or Animal husbandry → Textile production → Tailoring | Grow flax for linen or shear sheep for wool. Both fabrics use the same two crafting skills. |
-| Fish dishes | Fishing → Food preservation → Cooking | Eat the catch raw at quarter nourishment, sell it, preserve it or cook a meal from the preserved fish. |
+| Clothing | Farming or Animal husbandry → Textile production → Tailoring | Grow Flax, Hemp or Cotton, or allocate Sheep and Alpaca care to fiber. Each finished product requires its named fabric. |
+| Fish dishes | Fishing → Food preservation → Cooking | Raw adult fish give fresh MU + 3.2 minutes. Preserve the named species for full prepared relief or a matching dish. |
 | Furniture and handles | Logging → Sawmilling or Fletchery → Carpentry | Use planks for furniture and frames or carved parts for handles. Trade planks to local boatbuilders. |
 | Tools and weapons | Mining → Smelting → Blacksmithing | Make tools and weapons, supply fittings for Machinery, or set ingots aside for Alloying. |
 | Stone tools and masonry | Mining → Stoneworking → Masonry | Make inexpensive tools first. Later, cut building stone and construct foundations, walls, and arches. |
@@ -34,7 +32,7 @@ The village can produce **15 product categories with 27 skills** before building
 
 ### Recipe requirements {#recipe-requirements}
 
-**Ingredients and recipes.** One ingredient can appear in many recipes, and one recipe can combine several ingredients. The same item can have several recipes of its own, even when it serves as an ingredient in another craft. One recipe might use only materials the player can already produce, another might use materials they unlock later, and a third might combine both.
+**Ingredients and recipes.** One ingredient can appear in many recipes, and one recipe can combine several ingredients. Use the exact named bill. A different material produces a distinct product unless the register explicitly allows the substitution.
 
 **Each recipe unlocks separately.** A player can make an item as soon as they meet the requirements of any one recipe for it and have its ingredients. Other recipes for the same item can stay locked. Higher tiers draw on more skills. A level 1 item checks its own skill score. Level 2 adds the source skill. Level 3 builds on that chain and can add another trade. For a Mastery recipe, check that the player has learned it, earned the qualifying route and still meets its project and skill requirements. Each arrow into a skill shows a possible dependency. Each recipe lists the qualifying route, the skills required together and their minimum scores.
 
@@ -58,17 +56,18 @@ The village can produce **15 product categories with 27 skills** before building
 
 **Culinary.** The University opens Culinary. Ordinary cooking, baking and cheesemaking remain available before it opens. For the proposed standard feast, Cooking supplies a meat or fish dish, Baking supplies bread, and Cheesemaking supplies cheese. The full recipe takes **eight slots** when Animal husbandry supplies both meat and milk, or **nine** with game or fish. Buying the foods saves production work. The cook still needs the skills and scores listed for that feast.
 
-**How much can one player make?** Making a grain mill and upgrading it to a windmill entirely from raw materials takes **12 slots**. Add Stoneworking and Masonry for hand mills and the foundation, then Farming, Textile production and Tailoring for linen cord and sails. Making the sailing vessel too would add Boatbuilding plus a source of hides, Butchery and Leatherworking. That brings the combined route to 16 slots. A player can stay within 12 by buying all Boatbuilding parts and leather fittings. The vessel alone needs six builder slots with traded parts, or 12–13 from scratch depending on the source of cloth and hides.
+**How much can one player make?** Making a grain mill and upgrading it to a windmill entirely from raw materials takes **12 slots**. Add Stoneworking and Masonry for hand mills and the foundation, then Farming, Textile production and Tailoring for Hemp cord and Hemp sails. Making the sailing vessel too would add Boatbuilding plus a source of hides, Butchery and Leatherworking. That brings the combined route to 16 slots. A player can stay within 12 by buying all Boatbuilding parts and leather fittings. The vessel alone needs six builder slots with traded parts, or 12–13 from scratch depending on the source of cloth and hides.
 
 **Ocean ingredients and personal skills.** Fishing 80 and Canals and Waterworks open Aquaculture. Aquaculture 80 and the Port open Deep-sea fishing. Residents may buy ocean catches for food and provisions. A recipe that explicitly requires Deep-sea fishing still checks the player’s own qualification. Ordinary feasts and sailing vessels need no ocean catch.
 
 | Additional recipe | Mastery | Requirements | Slots from scratch |
 | --- | --- | --- | ---: |
-| Seafood feast | Culinary | University. Serve an ocean catch with bread and cheese. A baker can buy the fish. | 9 |
-| Voyage provisions | Shipbuilding | Port. Pack a bought or personally caught ocean fish for an existing ship. | 3 |
+| Seafood feast | Culinary | University, Baking 50 and Cheesemaking 50. Mackerel, Wheat bread and Fresh curds. | 9 |
+| Coastal provisions | Shipbuilding | Port, any earned route and one Snapper. | 3 |
+| Offshore provisions | Shipbuilding | Port, any earned route and one Mackerel. | 3 |
 
-**Making the catch yourself.** Both ocean recipes add Canals and Waterworks and the Port when the player catches the fish. Voyage provisions take three slots if the fisher earns Shipbuilding through Deep-sea fishing. The seafood feast takes nine with the fishing, bread and cheese chains. The cook also needs Culinary and the recipe.
+A player can buy either catch. Catching it requires Fishing 80, Aquaculture 80, Canals and Waterworks, Port access and Deep-sea fishing at 0 for Snapper or 40 for Mackerel.
 
 <Jump id="submarine" />
 
-**Submarine.** The builder must have earned Shipbuilding through **Boatbuilding** and must personally know **Deep-sea fishing**. The proposed design adds Alloying for the metalwork. Buying a hull, a catch or a finished metal part cannot replace those qualifications. A tailor who earns the Boatbuilding route later can use the new route once they learn the recipe and meet its requirements.
+**Submarine.** The S04 blueprint requires the Boatbuilding route, Boatbuilding 100, Alloying 90, Deep-sea fishing 80 and Port access. The operator needs Navigation 80 and Deep-sea fishing 80. Both require the fishing chain. See the [slot test](./shipbuilding.mdx#submarine-slot-test).

@@ -178,10 +178,10 @@ function skillPaths(z){
  if(z.by)return skillPaths(map.get(inputs(z)[0][0]));
  if(z.req){
   if(z.grade)return [Object.keys(z.req).join(' or ')+' · earn a listed route at '+z.grade,...Object.entries(z.req).map(([s,v])=>s+' '+v)];
-  return ['Earned route · '+(z.via==='Any'?'Any Shipbuilding route':z.via),...Object.entries(z.req).map(([s,v])=>s+' '+v)]
+  return ['Earned route · '+(z.via==='Any'?'Any Shipbuilding route':z.via),...Object.entries(z.req).map(([s,v])=>s+' '+v),...(z.operator?['At the helm · '+Object.entries(z.operator).map(([s,v])=>s+' '+v).join(' + ')+' · Port'+(z.operator['Deep-sea fishing']?' + fishing chain and Waterworks':'')]:[])]
  }
  if(!z.r)return [requirement(z)];
- const prev={'Smelting':'Mining','Stoneworking':'Mining','Sawmilling':'Logging','Fletchery':'Logging','Food preservation':'Fishing or Hunting','Butchery':'Animal husbandry or Hunting','Milling':'Farming','Dairying':'Animal husbandry','Textile production':'Farming or Animal husbandry','Aquaculture':'Fishing','Cartography':'Fishing or Hunting','Deep Mining':'Mining'};
+ const prev={'Smelting':'Mining','Stoneworking':'Mining','Sawmilling':'Logging','Fletchery':'Logging','Food preservation':'Fishing or Hunting','Butchery':'Animal husbandry or Hunting','Milling':'Farming','Dairying':'Animal husbandry','Textile production':'Farming or Animal husbandry','Aquaculture':'Fishing','Cartography':'Fishing or Hunting or Logging or Mining or Navigation','Deep Mining':'Mining'};
  let chain=[z.r+' '+z.w,z.s+' '+z.u];if(z.t===3&&prev[z.r])chain.unshift(prev[z.r]+' 80');return chain
 }
 function details(z){

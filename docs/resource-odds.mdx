@@ -4,8 +4,6 @@ slug: /resource-odds
 sidebar_label: "Resource odds"
 ---
 
-**v1.4.0 working design.** The [December 28 production audit](./production-audit.mdx#interactive) defines the current recipes, prices, unlocks and approved machinery quantities. [Cartography and Navigation](./cartography.mdx) records the latest skill mechanics. Earlier examples and printable catalogs are historical comparisons wherever they differ.
-
 import Jump from '@site/src/components/Jump';
 
 import Simulator from '@site/src/components/Simulator';
@@ -14,7 +12,7 @@ import Simulator from '@site/src/components/Simulator';
 
 | Position | Base chance | Rocky | Metallic | Radiant |
 | --- | ---: | --- | --- | --- |
-| 1 · Primary | Remainder | Stone | Copper | Gold |
+| 1 · Primary | Remainder | Stone and Lead from 10 | Copper | Gold |
 | 2 | 25% | Tin | Nickel | Platinum |
 | 3 | 10% | Iron | Silver | Titanium |
 | 4 | 4% | Copper | Gold | Tungsten |
@@ -30,22 +28,22 @@ $$
 
 **Roll once for the resource.** Give each item a range proportional to its share and draw one random number. Keep full precision until display. For the chance per attempt, multiply the item’s share by the extraction success rate.
 
-**At Mining 100**, stone still accounts for 11.08% of finds on Enriched Rocky deposits. On Radiant deposits, tungsten accounts for 2.8% on Poor, 4% on Normal and 5.2% on Enriched. A Normal deposit averages one tungsten per 25 attempts across multiple rocks.
+**At Mining 100**, Stone and Lead each account for 5.54% of finds on Enriched Rocky deposits. On Radiant deposits, tungsten accounts for 2.8% on Poor, 4% on Normal and 5.2% on Enriched. A Normal deposit averages one tungsten per 25 attempts across multiple rocks.
 
 <Jump id="starting-income-at-mining-30" />
 
-**Starting income at Mining 30.** On a Normal Rocky deposit, tin gets 25% × 1.10 = **27.5%** of successful finds. Iron has just unlocked at **10%**. Copper is locked, so stone gets the remaining **62.5%**. With 70% extraction success, all attempts break down into 43.75% stone, 19.25% tin, 7% iron and 30% empty. At 1, 2 and 3 MU respectively, ten attempts average **10.325 MU in 70 seconds**, or **531 MU/hour** before expenses. That is 3.25% above the 1 MU per seven seconds pricing reference. Compare actual farm income using the [field trial](./earnings.mdx).
+**Starting income at Mining 30.** On Normal Rocky deposits, Tin receives 27.5% and Iron 10% of successful finds. The remainder splits equally between Stone and Lead. Below score 10 the first starter receives the whole remainder. The same split applies on mapped sites.
 
-**One success gives one sale unit.** Each row below uses skill 30 and Normal richness. In ten attempts, expect 4.375 of the first item, 1.925 of the second, 0.7 of the third and three misses. All four trades average **531 MU/hour** before expenses if each attempt takes five seconds plus two for movement and search.
+| Target at 30 | 31.25% · 1 MU | 31.25% · 1.5 MU | 27.5% · 2 MU | 10% · 3 MU |
+| --- | --- | --- | --- | --- |
+| Mining · Rocky | Stone | Lead ore | Tin ore | Iron ore |
+| Logging · Common | Pine logs | Poplar logs | Aspen logs | Birch logs |
+| Fishing · Ordinary | Perch | Bluegill | Flounder | Trout |
+| Hunting · Ordinary | Rabbit | Partridge | Wild quail | Duck |
 
-| Target at 30 | 1 MU | 2 MU | 3 MU |
-| --- | --- | --- | --- |
-| Mining · Rocky | Stone | Tin ore | Iron ore |
-| Logging · Common | Pine log | Poplar log | Birch log |
-| Fishing · Ordinary | Perch | Bluegill | Trout |
-| Hunting · Ordinary | Rabbit | Wild quail | Duck |
+Each success averages **1.63125 MU**. At 70% success, ten attempts yield 2.1875 of each starter, 1.925 of the level-20 resource and 0.7 of the level-30 resource on average. Seven seconds per attempt gives **587.25 MU/hour** before expenses.
 
-**Choose one use for each find.** A log can go to the store, Sawmilling or Fletchery. Eat an eligible food fish raw, sell it, preserve it or prepare it as pond stock when its recipe opens. A hunter can take game or use an unlocked Catching recipe on that encounter. A live capture replaces the kill. Only [Butchery](./tier-2.mdx#butchery) produces hides and pelts.
+**Choose one use for each find.** A log can go to the store, Sawmilling or Fletchery. Eat an eligible food fish raw, sell it, preserve it or prepare it as pond stock when its recipe opens. A hunter can take game or use an unlocked Catching recipe on that encounter. A live capture replaces the kill. Only [Butchery](./tier-2.mdx#audit-butchery) produces hides and pelts.
 
 ### Compare resource odds by richness {#compare-resource-odds-by-richness}
 

@@ -19,7 +19,7 @@ Use the exact ingredients and quantities in the [production audit](./production-
 - **EX05 approved.** Municipal flexible orders use explicit product lists. The rule does not change manufacturing.
 - **EX06 rejected.** Each Cooking recipe uses its named species and separate inputs. No generic food substitution.
 
-The audit lists 23 hide-related bills and includes the revised R06 bed and the Cooking menu. An audit trial can be tested without approving a new exception. Earlier R01–R07 comparisons below retain their original values.
+The working catalog covers 23 hide-related bills. Only EX01–EX03 permit the listed equivalences. The municipality may also post explicitly curated flexible orders under EX05. Those orders never alter production recipes.
 
 import Jump from '@site/src/components/Jump';
 
@@ -31,7 +31,7 @@ For reference prices, multiply each step by the number of input units handled. T
 | --- | --- | --- | --- | --- |
 | Mining, Logging, Fishing, Hunting | 1 | 0 | 0 | 0 |
 | Farming (price only), Animal husbandry | 0 | 1 | 0 | 0 |
-| Stoneworking, Fletchery, Butchery, Catching, Dairying | 1 | 0 | 0 | 0 |
+| Stoneworking, Fletchery, Butchery, Catching, Dairying, Cartography | 1 | 0 | 0 | 0 |
 | Milling | 0 | 1 | 0 | 0 |
 | Smelting, Textile production, Aquaculture | 1 | 1 | 120 | 1 |
 | Sawmilling | 1 | 0 | 120 | 1 |
@@ -45,13 +45,16 @@ For reference prices, multiply each step by the number of input units handled. T
 
 **Mastery equipment.** Count parts at their [municipal values](./tier-1.mdx) and add the fee. For the [windmill (M10-2)](./catalog.mdx#profession-grade-1-grade-2-grade-3), convert a 50,000 MU mechanical grain mill with 25,000 MU of parts and 25,000 MU in cash. The finished windmill represents 100,000 MU. Use 50,000 MU for the upgrade decision and 100,000 MU for the entire investment. Owners earn a return through production, services or a negotiated sale.
 
-**Shared outputs.** Split the listed sale value once. A pestle batch pays 1.10 MU for the pestle and 1 MU for clay. A [Butchery recipe](./tier-2.mdx#butchery) that lists hides or pelts yields one at 1 MU and a meat batch worth the remainder. Other meat recipes pay the full value for the meat alone. Catching replaces the hunt. Each milk or wool care input replaces one young animal of the same species and leaves the adult in the pen. Deduct feed once when measuring the keeper’s whole session.
+**Shared outputs.** Split the listed sale value once. A pestle batch pays 1.10 MU for the pestle and 1 MU for clay. A [Butchery recipe](./tier-2.mdx#audit-butchery) that lists hides or pelts yields one at 1 MU and a meat batch worth the remainder. Other meat recipes pay the full value for the meat alone. Catching replaces the hunt. Each milk or wool care input replaces one young animal of the same species and leaves the adult in the pen. Deduct feed once when measuring the keeper’s whole session.
 
 ## Recipe variations and trade (D05) {#recipe-variations-and-trade-d05}
 
 <Jump id="ingredient-choices" />
 
-**Ingredient choices.** When several recipes make the same item, choose one [available recipe](./production.mdx#recipe-requirements) and follow its ingredient list and quantities. An ingredient from another recipe can substitute only if the chosen recipe lists that option. An allowed material can come from several [Apparent Quality](./quality.mdx#material-quality) grades. Mixing species or material types still requires explicit permission. An advanced recipe, including a Mastery design, may specify which components must be Superior and how many are required. Enforce those requirements even when the player chooses **Any available**. Use these choices for the first trial and review them again in the running prototype. The [earnings calculator](./earnings.mdx) prices each permitted combination.
+A purchased ingredient has the same identity as a self-produced one. Use the [current bills](./production-audit.mdx#interactive) for each recipe. For example, Salted bluegill takes Bluegill, and Carp and greens takes Pickled carp and Water spinach. Keep field Watercress separate.
+
+<details className="rb-archive">
+<summary>History · R01–R07 comparisons · superseded before v1.5.0</summary>
 
 **R01 · Fletchery.** Each bow and arrow set takes one log of the wood named in the [Fletchery table](./tier-2.mdx#fletchery). A purchased log works at the same skill thresholds as one the fletcher cut.
 
@@ -114,3 +117,6 @@ For reference prices, multiply each step by the number of input units handled. T
 <Jump id="trial-inputs" />
 
 **Trial inputs.** The [Tier 1](./tier-1.mdx), [Tier 2](./tier-2.mdx) and [Tier 3](./tier-3.mdx) tables show one reference batch per catalog entry. Value any other permitted choice using its own municipal price. The examples use the linen option for Tailoring, hides for Leatherworking, rabbit cuts for meat dishes and basic dried perch for preserved dishes. Existing recipes that specify dried perch still require that species. Optional grain porridge would sell for 6.5 MU with one wheat flour. Fish pie would sell for 9.9 MU with one wheat flour and one perch. Both are trial orders outside the catalog.
+
+</details>
+

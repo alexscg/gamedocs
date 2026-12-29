@@ -1,7 +1,7 @@
 {
   "title": "Rimebridge · Tier 1–3 production audit",
-  "date": "2026-12-28",
-  "status": "December 28, 2026 · Seven Tier 1 skills including Navigation. Cartography has five qualifying paths and 22 map recipes. 21 maps reveal public resource sites. Expedition stays reserved at 100. All 75 machine bills retain D42B. D53B durability is approved. D53C spherical radius and ±5% map grade adjustment approved. D53D site assignments approved. D53D-1 profitability targets and quantities approved for initial playtesting. D53D-2 starter probabilities approved for all four skills. D53D-3 approved with Poplar at 10 and Aspen at 20. D53D-4 approved with Lead ore. All 25 final upgrades are rebalanced. Lead ore and Poplar logs at 10, Aspen logs at 20. D53D-5 approved. D53D-6 approved for Basic forestry and geological maps. D53E condition thresholds approved. D53F transfers and reconnection approved. D52C and D52E applied under existing production rules. All 22 maps have fixed sheet requirements. EX01 × D43B approved. Tier 1–3 production review complete. D48 · S04 builder and operator qualifications approved. S10 Option A approved. Players can ride to Frozen Waters with a qualified Icebreaker captain. S11 revised Option A approved. S01 Sailing vessel role and operator requirements are under review.",
+  "date": "2026-12-29",
+  "status": "December 29, 2026 · Seven Tier 1 skills including Navigation. Cartography has five qualifying paths and 22 map recipes. 21 maps reveal public resource sites. Expedition stays reserved at 100. All 75 machine bills retain D42B. D53B durability is approved. D53C spherical radius and ±5% map grade adjustment approved. D53D site assignments approved. D53D-1 profitability targets and quantities approved for initial playtesting. D53D-2 starter probabilities approved for all four skills. D53D-3 approved with Poplar at 10 and Aspen at 20. D53D-4 approved with Lead ore. All 25 final upgrades are rebalanced. Lead ore and Poplar logs at 10, Aspen logs at 20. D53D-5 approved. D53D-6 approved for Basic forestry and geological maps. D53E condition thresholds approved. D53F transfers and reconnection approved. D52C and D52E applied under existing production rules. All 22 maps have fixed sheet requirements. EX01 × D43B approved. Tier 1–3 production review complete. D48 · S04 builder and operator qualifications approved. S10 Option A approved. Players can ride to Frozen Waters with a qualified Icebreaker captain. S11 revised Option A approved. S01 Option A approved with Navigation 50 and Port access for operators. S02 Option A approved with Navigation 70, faster crossings and three passengers plus the operator. S03 Option A approved with Boatbuilding 80 and Carpentry 80 to build, Navigation 60 to operate and seven passenger seats. S05 is queued after the documentation audit.",
   "baseline": "v1.2.0",
   "cases": [
     {
@@ -3640,7 +3640,7 @@
     {
       "skill": "Navigation",
       "tier": 1,
-      "finding": "Exploration skill. Start with NPC tasks or deliberate wayfinding at 0. Maps improve training. No manufactured output or Cartography prerequisite. S04 and S10 require Navigation 80 at the helm. Icebreaker passengers can ride without training Navigation. Navigation is optional for S11.",
+      "finding": "Exploration skill. Start with NPC tasks or deliberate wayfinding at 0. Maps improve training. No manufactured output or Cartography prerequisite. S04 and S10 require Navigation 80 at the helm. Icebreaker passengers can ride without training Navigation. Navigation is optional for S11. Helm requirements are Navigation 50 for S01, 70 for S02 and 60 for S03.",
       "original": 0,
       "families": 0,
       "proposed": 0,
@@ -26699,6 +26699,18 @@
     [
       "D48 · S11 Offshore trawler",
       "T183 · Test both 80 thresholds independently at Navigation 0 and 100. Verify the builder and operator separately, count Fishing once and keep catch and preservation rules intact."
+    ],
+    [
+      "D48 · S01 Sailing vessel",
+      "T184 · With Port access, reject Navigation 49.9 and allow 50 on both S01 variants. Check the builder separately. Do not apply the S02 proposal."
+    ],
+    [
+      "D48 · S02 Ocean cutter",
+      "T185 · Test Navigation 69.9 and 70 at the helm, three passenger seats in addition to the operator, a handoff, faster crossings than S01 and unchanged destination restrictions."
+    ],
+    [
+      "D48 · S03 Passenger ferry",
+      "T186 · Check Boatbuilding 80 and Carpentry 80 independently, Navigation 60 at the helm, seven passengers plus one operator, a handoff and slower travel than S01."
     ]
   ],
   "settings": {
@@ -27601,6 +27613,46 @@
       "Should the Sailing vessel let players travel independently on existing sea routes or open new destinations?",
       "Make S01 a personal vessel for ordinary sea routes. A player with Port access can sail on their own schedule. Navigation is optional. No fishing or shipbuilding score is required to operate it.",
       "D52 review"
+    ],
+    [
+      "28 Dec",
+      "D48 · S01 Sailing vessel",
+      "Approved · Option A",
+      "S01 gives its owner independent travel on ordinary sea routes, including visits to coastal settlements and transport of personal goods. The operator needs Navigation 50 and Port access.",
+      "Navigation 50 supersedes the optional score in the draft. The builder must earn Shipbuilding through Tailoring, learn the S01 blueprint and have Tailoring 80, Carpentry 70 and Port access. Existing destination and harvesting rules apply. S01 cannot enter Frozen Waters or reach submarine dive sites.",
+      "D52 review"
+    ],
+    [
+      "28 Dec",
+      "D48 · S02 Ocean cutter",
+      "For review",
+      "What should the Ocean cutter offer beyond the Sailing vessel?",
+      "Make S02 a faster vessel for long crossings on existing sea routes. Require Navigation 70 and Port access to operate it. Keep the Tailoring route into Shipbuilding, Tailoring 90, Boatbuilding 70, Port access and the S02 blueprint.",
+      "D52 review"
+    ],
+    [
+      "29 Dec",
+      "D48 · S02 Ocean cutter",
+      "Approved · Option A",
+      "The Ocean cutter carries one operator and up to three passengers, for four players aboard. It crosses the same ordinary sea routes faster than the S01 Sailing vessel.",
+      "The operator needs Navigation 70 and Port access. Passengers may ride without Navigation. A passenger taking the helm must meet the operator requirements. No new destination access. Frozen Waters and submarine dive sites retain their existing restrictions. The exact speed advantage is open for playtesting.",
+      "D52 review"
+    ],
+    [
+      "29 Dec",
+      "D48 · S03 Passenger ferry",
+      "For review",
+      "How many passengers should the ferry carry, and what should its operator need?",
+      "Use a slower ferry for groups on established port routes. Try seven passenger seats plus one operator, with Navigation 60 and Port access at the helm. Keep the Boatbuilding route into Shipbuilding, Boatbuilding 80, Carpentry 50, Port access and the S03 blueprint.",
+      "D52 review"
+    ],
+    [
+      "29 Dec",
+      "D48 · S03 Passenger ferry",
+      "Approved · Option A",
+      "The Passenger ferry carries up to seven passengers plus one operator, for eight players aboard. It travels between established ports more slowly than S01.",
+      "The builder needs Shipbuilding earned through Boatbuilding, the S03 blueprint, Boatbuilding 80, Carpentry 80 and Port access. Navigation applies only at the helm. Carpentry 80 supersedes the proposed 50. The operator needs Navigation 60 and Port access. Passengers may ride without Navigation. When the helm changes hands, check the new operator and count the previous operator as a passenger if still aboard. S03 grants no special destination access. The exact speed difference remains open for playtesting.",
+      "D48"
     ]
   ],
   "exceptions": [
@@ -44382,7 +44434,7 @@
       {
         "skill": "Navigation",
         "tier": 1,
-        "finding": "Exploration skill. Start with NPC tasks or deliberate wayfinding at 0. Maps improve training. No manufactured output or Cartography prerequisite. S04 and S10 require Navigation 80 at the helm. Icebreaker passengers can ride without training Navigation. Navigation is optional for S11.",
+        "finding": "Exploration skill. Start with NPC tasks or deliberate wayfinding at 0. Maps improve training. No manufactured output or Cartography prerequisite. S04 and S10 require Navigation 80 at the helm. Icebreaker passengers can ride without training Navigation. Navigation is optional for S11. Helm requirements are Navigation 50 for S01, 70 for S02 and 60 for S03.",
         "working": 0,
         "items": 0,
         "draft": 0,
@@ -71011,7 +71063,7 @@
       "prior_hemp_cord": 4270,
       "current_hemp_cord": 3966
     },
-    "current_review": "D48 · S01 Sailing vessel",
+    "current_review": "D48 · S05 Timber barge",
     "review_2": {
       "status": "D53D-1 profitability targets and quantities approved for initial playtesting. D53D-2 starter probabilities approved for all four skills. D53D-3 approved with Poplar at 10 and Aspen at 20. D53D-4 approved with Lead ore. All 25 final upgrades are rebalanced. D53D-5 approved. D53D-6 approved for Basic forestry and geological maps. D53E condition thresholds approved. D53F transfers and reconnection approved. D52C and D52E applied under existing production rules. All 22 maps have fixed sheet requirements.",
       "current": "Complete",
@@ -71031,7 +71083,7 @@
       "resource_maps": 21,
       "wear": "D53B · D35"
     },
-    "updated_on": "2026-12-28",
+    "updated_on": "2026-12-29",
     "poplar_alignment": {
       "date": "2026-12-28",
       "status": "Approved",
@@ -72582,50 +72634,14 @@
       "scope": "Tier 1–3 production rules"
     },
     "mastery_review": {
-      "current": "D48 · S01 Sailing vessel",
+      "current": "D48 · S05 Timber barge",
       "id": "D48",
-      "design": "S01",
-      "status": "For review",
-      "question": "Should the Sailing vessel let players travel independently on existing sea routes or open new destinations?",
-      "proposal": "Make S01 a personal vessel for ordinary sea routes. A player with Port access can sail on their own schedule. Navigation is optional. No fishing or shipbuilding score is required to operate it.",
-      "reason": "The Port already opens ocean travel. S01 gives its owner control over departure times. The Icebreaker still carries travelers to Frozen Waters, and the submarine retains its diving role.",
-      "role_options": [
-        {
-          "option": "A",
-          "recommended": true,
-          "classification": "Mastery I · Prosperity",
-          "title": "Independent travel",
-          "description": "Sail existing routes with Port access alone. No minimum Navigation score or fishing qualification."
-        },
-        {
-          "option": "B",
-          "recommended": false,
-          "classification": "Mastery II · Discovery",
-          "title": "New destinations",
-          "description": "Reserve a new destination for S01. This would require a distinct location and its own access rules."
-        }
-      ],
-      "builder_proposal": {
-        "route": "Tailoring",
-        "mastery": "Shipbuilding",
-        "blueprint": "S01",
-        "scores": {
-          "Tailoring": 80,
-          "Carpentry": 70
-        },
-        "port": true,
-        "summary": "Keep the Tailoring route into Shipbuilding, Tailoring 80, Carpentry 70, Port access and the S01 blueprint. Purchased components remain eligible."
-      },
-      "operator_proposal": {
-        "option": "A",
-        "port": true,
-        "scores": {},
-        "optional_skills": [
-          "Navigation"
-        ]
-      },
-      "bill_code": "S01",
-      "materials": "D49A and F05C · Both parts lists are unchanged. Each build uses three ordinary finished sails under EX03."
+      "design": "S05",
+      "status": "Queued",
+      "name": "Timber barge",
+      "bill_code": "S05",
+      "materials": "D49A · Unchanged parts list valued at 25,104.8 MU.",
+      "scope": "Review after the documentation audit. No new role or qualification approved."
     },
     "mastery_approvals": {
       "S04": {
@@ -73105,6 +73121,497 @@
         ],
         "bill_code": "S11",
         "materials": "D49A and EX03 · Keep 20 finished fishing nets in any approved mix. Parts cost 75,405.2 MU."
+      },
+      "S01": {
+        "id": "D48",
+        "design": "S01",
+        "name": "Sailing vessel",
+        "status": "Approved",
+        "option": "A",
+        "approved_on": "2026-12-28",
+        "scope": "Independent travel and operator minimum",
+        "classification": "Mastery I · Prosperity",
+        "summary": "S01 gives its owner independent travel on ordinary sea routes, including visits to coastal settlements and transport of personal goods. The operator needs Navigation 50 and Port access.",
+        "access": "Port access for both roles.",
+        "role_rule": "Navigation 50 applies at the helm. A qualified buyer can sail without the blueprint, Shipbuilding or a fishing qualification. A builder needs Navigation 50 only if they also sail the vessel.",
+        "limits": "Existing destination and harvesting rules apply. S01 cannot enter Frozen Waters or reach submarine dive sites.",
+        "builder": {
+          "masteries": [
+            "Shipbuilding"
+          ],
+          "route": "Tailoring",
+          "blueprint": "S01",
+          "scores": {
+            "Tailoring": 80,
+            "Carpentry": 70
+          },
+          "required_projects": [
+            "Port"
+          ]
+        },
+        "operator": {
+          "masteries": [],
+          "route": null,
+          "blueprint": null,
+          "scores": {
+            "Navigation": 50
+          },
+          "required_projects": [
+            "Port"
+          ]
+        },
+        "minimum_profiles": [
+          {
+            "role": "Builder",
+            "direct": {
+              "Tailoring": 80,
+              "Carpentry": 70
+            },
+            "slots": 6,
+            "points": 470,
+            "paths": {
+              "Farming + Sawmilling": {
+                "skills": {
+                  "Farming": 80,
+                  "Textile production": 80,
+                  "Logging": 80,
+                  "Sawmilling": 80,
+                  "Tailoring": 80,
+                  "Carpentry": 70
+                },
+                "slots": 6,
+                "points": 470,
+                "projects": [
+                  "Port"
+                ]
+              },
+              "Farming + Fletchery": {
+                "skills": {
+                  "Farming": 80,
+                  "Textile production": 80,
+                  "Logging": 80,
+                  "Fletchery": 80,
+                  "Tailoring": 80,
+                  "Carpentry": 70
+                },
+                "slots": 6,
+                "points": 470,
+                "projects": [
+                  "Port"
+                ]
+              },
+              "Animal husbandry + Sawmilling": {
+                "skills": {
+                  "Animal husbandry": 80,
+                  "Textile production": 80,
+                  "Logging": 80,
+                  "Sawmilling": 80,
+                  "Tailoring": 80,
+                  "Carpentry": 70
+                },
+                "slots": 6,
+                "points": 470,
+                "projects": [
+                  "Port"
+                ]
+              },
+              "Animal husbandry + Fletchery": {
+                "skills": {
+                  "Animal husbandry": 80,
+                  "Textile production": 80,
+                  "Logging": 80,
+                  "Fletchery": 80,
+                  "Tailoring": 80,
+                  "Carpentry": 70
+                },
+                "slots": 6,
+                "points": 470,
+                "projects": [
+                  "Port"
+                ]
+              }
+            }
+          },
+          {
+            "role": "Operator",
+            "direct": {
+              "Navigation": 50
+            },
+            "slots": 1,
+            "points": 50,
+            "paths": {
+              "Navigation": {
+                "skills": {
+                  "Navigation": 50
+                },
+                "slots": 1,
+                "points": 50,
+                "projects": [
+                  "Port"
+                ]
+              }
+            }
+          },
+          {
+            "role": "Both",
+            "direct": {
+              "Tailoring": 80,
+              "Carpentry": 70,
+              "Navigation": 50
+            },
+            "slots": 7,
+            "points": 520,
+            "paths": {
+              "Farming + Sawmilling": {
+                "skills": {
+                  "Farming": 80,
+                  "Textile production": 80,
+                  "Logging": 80,
+                  "Sawmilling": 80,
+                  "Tailoring": 80,
+                  "Carpentry": 70,
+                  "Navigation": 50
+                },
+                "slots": 7,
+                "points": 520,
+                "projects": [
+                  "Port"
+                ]
+              },
+              "Farming + Fletchery": {
+                "skills": {
+                  "Farming": 80,
+                  "Textile production": 80,
+                  "Logging": 80,
+                  "Fletchery": 80,
+                  "Tailoring": 80,
+                  "Carpentry": 70,
+                  "Navigation": 50
+                },
+                "slots": 7,
+                "points": 520,
+                "projects": [
+                  "Port"
+                ]
+              },
+              "Animal husbandry + Sawmilling": {
+                "skills": {
+                  "Animal husbandry": 80,
+                  "Textile production": 80,
+                  "Logging": 80,
+                  "Sawmilling": 80,
+                  "Tailoring": 80,
+                  "Carpentry": 70,
+                  "Navigation": 50
+                },
+                "slots": 7,
+                "points": 520,
+                "projects": [
+                  "Port"
+                ]
+              },
+              "Animal husbandry + Fletchery": {
+                "skills": {
+                  "Animal husbandry": 80,
+                  "Textile production": 80,
+                  "Logging": 80,
+                  "Fletchery": 80,
+                  "Tailoring": 80,
+                  "Carpentry": 70,
+                  "Navigation": 50
+                },
+                "slots": 7,
+                "points": 520,
+                "projects": [
+                  "Port"
+                ]
+              }
+            }
+          }
+        ],
+        "bill_code": "S01",
+        "materials": "D49A and F05C · Both parts lists are unchanged. Each build uses three ordinary finished sails under EX03."
+      },
+      "S02": {
+        "id": "D48",
+        "design": "S02",
+        "name": "Ocean cutter",
+        "status": "Approved",
+        "option": "A",
+        "approved_on": "2026-12-29",
+        "scope": "Faster travel, operator qualifications and passenger capacity",
+        "classification": "Mastery I · Prosperity",
+        "summary": "The Ocean cutter carries one operator and up to three passengers, for four players aboard. It crosses the same ordinary sea routes faster than the S01 Sailing vessel.",
+        "access": "The builder earns Shipbuilding through Tailoring and needs the S02 blueprint, Tailoring 90, Boatbuilding 70 and Port access. Navigation applies only when operating the cutter.",
+        "role_rule": "The operator needs Navigation 70 and Port access. Passengers may ride without Navigation. A passenger taking the helm must meet the operator requirements.",
+        "limits": "No new destination access. Frozen Waters and submarine dive sites retain their existing restrictions. The exact speed advantage is open for playtesting.",
+        "builder": {
+          "masteries": [
+            "Shipbuilding"
+          ],
+          "route": "Tailoring",
+          "blueprint": "S02",
+          "scores": {
+            "Tailoring": 90,
+            "Boatbuilding": 70
+          },
+          "required_projects": [
+            "Port"
+          ]
+        },
+        "operator": {
+          "masteries": [],
+          "route": null,
+          "blueprint": null,
+          "scores": {
+            "Navigation": 70
+          },
+          "required_projects": [
+            "Port"
+          ]
+        },
+        "capacity": {
+          "operators": 1,
+          "passengers": 3,
+          "total_players": 4
+        },
+        "speed": {
+          "relative_to": "S01",
+          "comparison": "faster",
+          "multiplier": null
+        },
+        "minimum_profiles": [
+          {
+            "role": "Builder",
+            "direct": {
+              "Tailoring": 90,
+              "Boatbuilding": 70
+            },
+            "slots": 6,
+            "points": 480,
+            "paths": {
+              "Farming + Sawmilling": {
+                "skills": {
+                  "Farming": 80,
+                  "Textile production": 80,
+                  "Logging": 80,
+                  "Sawmilling": 80,
+                  "Tailoring": 90,
+                  "Boatbuilding": 70
+                },
+                "slots": 6,
+                "points": 480,
+                "projects": [
+                  "Port"
+                ]
+              },
+              "Animal husbandry + Sawmilling": {
+                "skills": {
+                  "Animal husbandry": 80,
+                  "Textile production": 80,
+                  "Logging": 80,
+                  "Sawmilling": 80,
+                  "Tailoring": 90,
+                  "Boatbuilding": 70
+                },
+                "slots": 6,
+                "points": 480,
+                "projects": [
+                  "Port"
+                ]
+              }
+            }
+          },
+          {
+            "role": "Operator",
+            "direct": {
+              "Navigation": 70
+            },
+            "slots": 1,
+            "points": 70,
+            "paths": {
+              "Navigation": {
+                "skills": {
+                  "Navigation": 70
+                },
+                "slots": 1,
+                "points": 70,
+                "projects": [
+                  "Port"
+                ]
+              }
+            }
+          },
+          {
+            "role": "Both",
+            "direct": {
+              "Tailoring": 90,
+              "Boatbuilding": 70,
+              "Navigation": 70
+            },
+            "slots": 7,
+            "points": 550,
+            "paths": {
+              "Farming + Sawmilling": {
+                "skills": {
+                  "Farming": 80,
+                  "Textile production": 80,
+                  "Logging": 80,
+                  "Sawmilling": 80,
+                  "Tailoring": 90,
+                  "Boatbuilding": 70,
+                  "Navigation": 70
+                },
+                "slots": 7,
+                "points": 550,
+                "projects": [
+                  "Port"
+                ]
+              },
+              "Animal husbandry + Sawmilling": {
+                "skills": {
+                  "Animal husbandry": 80,
+                  "Textile production": 80,
+                  "Logging": 80,
+                  "Sawmilling": 80,
+                  "Tailoring": 90,
+                  "Boatbuilding": 70,
+                  "Navigation": 70
+                },
+                "slots": 7,
+                "points": 550,
+                "projects": [
+                  "Port"
+                ]
+              }
+            }
+          }
+        ],
+        "bill_code": "S02",
+        "materials": "D49A and F05C · The existing 50,541 MU parts list uses four reinforced sails. EX03 allows any mix of the two approved finished models."
+      },
+      "S03": {
+        "id": "D48",
+        "design": "S03",
+        "name": "Passenger ferry",
+        "status": "Approved",
+        "option": "A",
+        "approved_on": "2026-12-29",
+        "scope": "Builder and operator qualifications, passenger capacity and relative speed",
+        "classification": "Mastery I · Prosperity",
+        "summary": "The Passenger ferry carries up to seven passengers plus one operator, for eight players aboard. It travels between established ports more slowly than S01.",
+        "access": "The builder needs Shipbuilding earned through Boatbuilding, the S03 blueprint, Boatbuilding 80, Carpentry 80 and Port access. Navigation applies only at the helm.",
+        "role_rule": "The operator needs Navigation 60 and Port access. Passengers may ride without Navigation. When the helm changes hands, check the new operator and count the previous operator as a passenger if still aboard.",
+        "limits": "S03 grants no special destination access. The exact speed difference remains open for playtesting.",
+        "builder": {
+          "masteries": [
+            "Shipbuilding"
+          ],
+          "route": "Boatbuilding",
+          "blueprint": "S03",
+          "scores": {
+            "Boatbuilding": 80,
+            "Carpentry": 80
+          },
+          "required_projects": [
+            "Port"
+          ]
+        },
+        "operator": {
+          "masteries": [],
+          "route": null,
+          "blueprint": null,
+          "scores": {
+            "Navigation": 60
+          },
+          "required_projects": [
+            "Port"
+          ]
+        },
+        "capacity": {
+          "operators": 1,
+          "passengers": 7,
+          "total_players": 8
+        },
+        "speed": {
+          "relative_to": "S01",
+          "comparison": "slower",
+          "multiplier": null
+        },
+        "minimum_profiles": [
+          {
+            "role": "Builder",
+            "direct": {
+              "Boatbuilding": 80,
+              "Carpentry": 80
+            },
+            "slots": 4,
+            "points": 320,
+            "paths": {
+              "Sawmilling": {
+                "skills": {
+                  "Logging": 80,
+                  "Sawmilling": 80,
+                  "Boatbuilding": 80,
+                  "Carpentry": 80
+                },
+                "slots": 4,
+                "points": 320,
+                "projects": [
+                  "Port"
+                ]
+              }
+            }
+          },
+          {
+            "role": "Operator",
+            "direct": {
+              "Navigation": 60
+            },
+            "slots": 1,
+            "points": 60,
+            "paths": {
+              "Navigation": {
+                "skills": {
+                  "Navigation": 60
+                },
+                "slots": 1,
+                "points": 60,
+                "projects": [
+                  "Port"
+                ]
+              }
+            }
+          },
+          {
+            "role": "Both",
+            "direct": {
+              "Boatbuilding": 80,
+              "Carpentry": 80,
+              "Navigation": 60
+            },
+            "slots": 5,
+            "points": 380,
+            "paths": {
+              "Sawmilling": {
+                "skills": {
+                  "Logging": 80,
+                  "Sawmilling": 80,
+                  "Boatbuilding": 80,
+                  "Carpentry": 80,
+                  "Navigation": 60
+                },
+                "slots": 5,
+                "points": 380,
+                "projects": [
+                  "Port"
+                ]
+              }
+            }
+          }
+        ],
+        "bill_code": "S03",
+        "materials": "D49A · Unchanged parts list valued at 24,960.2 MU."
       }
     }
   },
@@ -75596,6 +76103,36 @@
         "projects": [
           "Port",
           "Canals and Waterworks"
+        ]
+      },
+      {
+        "id": "D48",
+        "design": "S01",
+        "role": "Operator",
+        "minimum": 50,
+        "also_required": {},
+        "projects": [
+          "Port"
+        ]
+      },
+      {
+        "id": "D48",
+        "design": "S02",
+        "role": "Operator",
+        "minimum": 70,
+        "also_required": {},
+        "projects": [
+          "Port"
+        ]
+      },
+      {
+        "id": "D48",
+        "design": "S03",
+        "role": "Operator",
+        "minimum": 60,
+        "also_required": {},
+        "projects": [
+          "Port"
         ]
       }
     ]

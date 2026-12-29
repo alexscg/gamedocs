@@ -1,3 +1,5 @@
+import {execFileSync} from 'node:child_process';
+execFileSync(process.env.PYTHON || (process.platform==='win32'?'python':'python3'),['-X','utf8','scripts/sync.py'],{stdio:'inherit'});
 import {readFileSync,writeFileSync,readdirSync,mkdirSync,copyFileSync} from 'node:fs';
 import {createElement} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
@@ -21,7 +23,9 @@ for(const family of ['inter','manrope']){
 const clean = text=>text.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/<[^>]*>/g,' ').replace(/[|*~#]/g,' ').replace(/\s+/g,' ').trim();
 const index=[];
 for(const filename of readdirSync('docs').sort().filter(x=>/\.mdx?$/.test(x))){
- const data=readFileSync('docs/'+filename,'utf8');
+ let data=readFileSync('docs/'+filename,'utf8').replace(/<details className="rb-archive">[\s\S]*?<\/details>/g,'');
+ if(filename==='production-audit.mdx')data=data.split('## Decision history')[0];
+ if(filename==='history.mdx')data=data.split('\n').map(line=>line.startsWith('- [')?line.replace(/(\*\*\w+\*\*).*/,'$1 Historical record. See the working register for current rules.'):line.startsWith('- ')||line.startsWith('| ')?'':line).join('\n');
  const title=JSON.parse(data.match(/^title: (.+)$/m)[1]);
  const slug=data.match(/^slug: (.+)$/m)[1];
  const path='/docs'+slug+(slug.endsWith('/')?'':'/');

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Compare resource odds by richness</title><link rel="stylesheet" href="./tools.css"><script defer src="./frame.js"></script></head>
-<body><main><p class="text-small"><strong>v1.2.0 reference simulation.</strong> Use the <a href="../docs/production-audit/#interactive" target="_top">current production audit</a> for updated recipe, prices and unlocks. The original model remains available for comparison.</p>
+<body><script src="gather.js"></script><main>
 <div id="rb-select-d47" class="tabular-nums">
   <style>
     #rb-select-d47 {display:grid;gap:var(--font-size-base);grid-template-columns:minmax(0,1fr)}
@@ -54,23 +54,10 @@
   const root=document.getElementById('rb-select-d47');
   const el=k=>root.querySelector('#d47-'+k);
   const trade=el('trade'),target=el('type'),score=el('score');
-  const resources=[{"s":"Mining","u":0,"n":"Stone","price":1},{"s":"Mining","u":20,"n":"Tin ore","price":2},{"s":"Mining","u":30,"n":"Iron ore","price":3},{"s":"Mining","u":40,"n":"Copper ore","price":4},{"s":"Mining","u":50,"n":"Nickel ore","price":5},{"s":"Mining","u":60,"n":"Silver ore","price":6},{"s":"Mining","u":70,"n":"Gold ore","price":7},{"s":"Mining","u":80,"n":"Platinum ore","price":8},{"s":"Mining","u":90,"n":"Titanium ore","price":9},{"s":"Mining","u":100,"n":"Tungsten ore","price":10},{"s":"Logging","u":0,"n":"Pine logs","price":1},{"s":"Logging","u":20,"n":"Poplar logs","price":2},{"s":"Logging","u":30,"n":"Birch logs","price":3},{"s":"Logging","u":40,"n":"Spruce logs","price":4},{"s":"Logging","u":50,"n":"Maple logs","price":5},{"s":"Logging","u":60,"n":"Ash logs","price":6},{"s":"Logging","u":70,"n":"Oak logs","price":7},{"s":"Logging","u":80,"n":"Cedar logs","price":8},{"s":"Logging","u":90,"n":"Walnut logs","price":9},{"s":"Logging","u":100,"n":"Ironwood logs","price":10},{"s":"Fishing","u":0,"n":"Perch","price":1},{"s":"Fishing","u":20,"n":"Bluegill","price":2},{"s":"Fishing","u":30,"n":"Trout","price":3},{"s":"Fishing","u":40,"n":"Whitefish","price":4},{"s":"Fishing","u":50,"n":"Carp","price":5},{"s":"Fishing","u":60,"n":"Pike","price":6},{"s":"Fishing","u":70,"n":"Bass","price":7},{"s":"Fishing","u":80,"n":"Salmon","price":8},{"s":"Fishing","u":90,"n":"Chinook","price":9},{"s":"Fishing","u":100,"n":"Sturgeon","price":10},{"s":"Hunting","u":0,"n":"Rabbit","price":1},{"s":"Hunting","u":20,"n":"Wild quail","price":2},{"s":"Hunting","u":30,"n":"Duck","price":3},{"s":"Hunting","u":40,"n":"Turkey","price":4},{"s":"Hunting","u":50,"n":"Goose","price":5},{"s":"Hunting","u":50,"n":"Wild goat","price":5,"gate":"Expedition Lodge"},{"s":"Hunting","u":60,"n":"Deer","price":6},{"s":"Hunting","u":70,"n":"Wild boar","price":7},{"s":"Hunting","u":80,"n":"Moose","price":8},{"s":"Hunting","u":80,"n":"Wild pheasant","price":8,"gate":"Expedition Lodge"},{"s":"Hunting","u":90,"n":"Elk","price":9},{"s":"Hunting","u":100,"n":"Bison","price":10}];
+  const resources=[{"n":"Stone","s":"Mining","u":0,"price":1,"gate":""},{"n":"Lead ore","s":"Mining","u":10,"price":1.5,"gate":""},{"n":"Tin ore","s":"Mining","u":20,"price":2,"gate":""},{"n":"Iron ore","s":"Mining","u":30,"price":3,"gate":""},{"n":"Copper ore","s":"Mining","u":40,"price":4,"gate":""},{"n":"Nickel ore","s":"Mining","u":50,"price":5,"gate":""},{"n":"Silver ore","s":"Mining","u":60,"price":6,"gate":""},{"n":"Gold ore","s":"Mining","u":70,"price":7,"gate":""},{"n":"Platinum ore","s":"Mining","u":80,"price":8,"gate":""},{"n":"Titanium ore","s":"Mining","u":90,"price":9,"gate":""},{"n":"Tungsten ore","s":"Mining","u":100,"price":10,"gate":""},{"n":"Pine logs","s":"Logging","u":0,"price":1,"gate":""},{"n":"Poplar logs","s":"Logging","u":10,"price":1.5,"gate":""},{"n":"Aspen logs","s":"Logging","u":20,"price":2,"gate":""},{"n":"Birch logs","s":"Logging","u":30,"price":3,"gate":""},{"n":"Spruce logs","s":"Logging","u":40,"price":4,"gate":""},{"n":"Maple logs","s":"Logging","u":50,"price":5,"gate":""},{"n":"Ash logs","s":"Logging","u":60,"price":6,"gate":""},{"n":"Oak logs","s":"Logging","u":70,"price":7,"gate":""},{"n":"Cedar logs","s":"Logging","u":80,"price":8,"gate":""},{"n":"Walnut logs","s":"Logging","u":90,"price":9,"gate":""},{"n":"Ironwood logs","s":"Logging","u":100,"price":10,"gate":""},{"n":"Rabbit","s":"Hunting","u":0,"price":1,"gate":""},{"n":"Partridge","s":"Hunting","u":10,"price":1.5,"gate":""},{"n":"Wild quail","s":"Hunting","u":20,"price":2,"gate":""},{"n":"Duck","s":"Hunting","u":30,"price":3,"gate":""},{"n":"Turkey","s":"Hunting","u":40,"price":4,"gate":""},{"n":"Goose","s":"Hunting","u":50,"price":5,"gate":""},{"n":"Wild goat","s":"Hunting","u":50,"price":5,"gate":"Expedition Lodge"},{"n":"Deer","s":"Hunting","u":60,"price":6,"gate":""},{"n":"Wild boar","s":"Hunting","u":70,"price":7,"gate":""},{"n":"Moose","s":"Hunting","u":80,"price":8,"gate":""},{"n":"Wild pheasant","s":"Hunting","u":80,"price":8,"gate":"Expedition Lodge"},{"n":"Elk","s":"Hunting","u":90,"price":9,"gate":""},{"n":"Bison","s":"Hunting","u":100,"price":10,"gate":""},{"n":"Perch","s":"Fishing","u":0,"price":1,"gate":""},{"n":"Bluegill","s":"Fishing","u":10,"price":1.5,"gate":""},{"n":"Flounder","s":"Fishing","u":20,"price":2,"gate":""},{"n":"Trout","s":"Fishing","u":30,"price":3,"gate":""},{"n":"Whitefish","s":"Fishing","u":40,"price":4,"gate":""},{"n":"Carp","s":"Fishing","u":50,"price":5,"gate":""},{"n":"Pike","s":"Fishing","u":60,"price":6,"gate":""},{"n":"Bass","s":"Fishing","u":70,"price":7,"gate":""},{"n":"Salmon","s":"Fishing","u":80,"price":8,"gate":""},{"n":"Chinook","s":"Fishing","u":90,"price":9,"gate":""},{"n":"Sturgeon","s":"Fishing","u":100,"price":10,"gate":""}];
   const targetNames={Mining:["Rocky","Metallic","Radiant"],Logging:["Common","Scarce","Exotic"],Fishing:["Ordinary","Elusive","Exotic"],Hunting:["Ordinary","Elusive","Exotic"]};
   const bands=[[0,20,30,40],[40,50,60,70,80],[70,80,90,100]];
   const richnessNames=["Poor","Normal","Enriched"],factors=[.7,1,1.3];
-  function distribution(pool,trade,band,score,richness,lodge){
-    const positions=bands[band];
-    if(score<positions[0])return [];
-    const shares=positions.map((unlock,k)=>k===0||score<unlock?0:[0,.25,.10,.04,.016][k]*(1+(score-unlock)/100)*richness);
-    shares[0]=1-shares.reduce((a,v)=>a+v,0);
-    const results=[];
-    for(const [k,u] of positions.entries()){
-      if(u>score)continue;
-      const group=pool.filter(x=>x.s===trade&&x.u===u&&(!x.gate||lodge&&x.gate==="Expedition Lodge"));
-      group.forEach((x,j)=>results.push({name:x.n,price:x.price,k,j,share:shares[k]/group.length}));
-    }
-    return results;
-  }
   const skills=[0,10,20,30,40,50,95],rates=[50,40,35,30,15,10,0];
   const slopes=[-1.25,-2/3,-0.5,-0.75,-0.75,-66/197,0];
   function miss(s){
@@ -97,7 +84,7 @@
     score.setAttribute('aria-valuetext',s+' points, '+pct(100-loss)+' success');
     el('basis').textContent=all?'All attempts':'Successful extractions';
     el('unit').textContent=all?'MU / attempt':'MU / find';
-    const next=bands[band].find(u=>u>s);
+    const next=(band===0?[0,10,20,30,40]:bands[band]).find(u=>u>s);
     const nextNames=resources.filter(x=>x.s===trade.value&&x.u===next&&(!x.gate||lodge)).map(x=>x.n);
     el('next').textContent=next===undefined?'All levels unlocked':nextNames.join(' + ')+' at '+next;
     const matrix=factors.map(r=>distribution(resources,trade.value,band,s,r,lodge));
